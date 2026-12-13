@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitores XR18 · Manual de uso</title>
+<meta name="description" content="Manual de Monitores XR18: cada músico controla su mezcla de in-ears desde el móvil; el técnico, la mesa completa desde el navegador.">
+<meta property="og:title" content="Monitores XR18 · Manual de uso">
+<meta property="og:description" content="Cada músico, su propia mezcla de in-ears. Desde su móvil.">
+<meta property="og:image" content="video/poster.jpg">
+<style>
+  :root {
+    --marfil: #f0eee6; --papel: #faf9f5; --tinta: #1f1e1d; --gris: #5f5e5a; --linea: #dcd8cd;
+    --barro: #d97757; --barro-o: #b45a3c; --suave: #e8e4d8;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--marfil); color: var(--tinta); font: 18px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--barro-o); text-underline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; line-height: 1.12; }
+  code, kbd { font: .88em var(--mono); background: var(--suave); padding: .12em .4em; border-radius: 6px; }
+  kbd { border: 1px solid var(--linea); border-bottom-width: 2px; background: var(--papel); }
+
+  .hero { max-width: 1180px; margin: 0 auto; padding: 72px 28px 40px; }
+  .eti { font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--barro-o); }
+  .hero h1 { font-size: clamp(46px, 7vw, 88px); margin: 18px 0 14px; }
+  .hero p.lead { font-size: clamp(20px, 2.2vw, 25px); color: var(--gris); max-width: 760px; margin: 0 0 34px; }
+  .video { position: relative; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 70px rgba(31,30,29,.18); aspect-ratio: 16 / 9; }
+  .video video { width: 100%; height: 100%; display: block; }
+  .atajos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .atajos a { text-decoration: none; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 16px; }
+  .atajos a.pri { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+  .atajos a:hover { border-color: var(--barro); }
+
+  .doc { max-width: 1180px; margin: 0 auto; padding: 30px 28px 90px; display: grid; grid-template-columns: 240px 1fr; gap: 56px; }
+  nav.indice { position: sticky; top: 24px; align-self: start; font-size: 15px; }
+  nav.indice b { display: block; font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gris); margin-bottom: 12px; }
+  nav.indice a { display: block; color: var(--tinta); text-decoration: none; padding: 6px 0 6px 14px; border-left: 2px solid var(--linea); }
+  nav.indice a:hover, nav.indice a.activo { border-left-color: var(--barro); color: var(--barro-o); }
+  main { min-width: 0; }
+  section { padding-top: 26px; }
+  section + section { border-top: 1px solid var(--linea); margin-top: 52px; }
+  h2 { font-size: clamp(34px, 4vw, 46px); margin: 10px 0 18px; }
+  h3 { font-size: 27px; margin: 38px 0 10px; }
+  p, li { color: #34332f; }
+  ul, ol { padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--barro); }
+  .nota { background: var(--papel); border: 1px solid var(--linea); border-left: 4px solid var(--barro); border-radius: 12px; padding: 16px 20px; margin: 22px 0; font-size: 17px; }
+  .nota b:first-child { color: var(--barro-o); }
+  figure { margin: 28px 0; }
+  figure img { width: 100%; display: block; border-radius: 16px; box-shadow: 0 18px 44px rgba(31,30,29,.14); background: #111; }
+  figcaption { font-size: 15px; color: var(--gris); margin-top: 10px; }
+  .moviles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 22px; align-items: start; }
+  .moviles img { border-radius: 26px; border: 6px solid #141413; }
+  .pasos { counter-reset: paso; list-style: none; padding: 0; }
+  .pasos > li { counter-increment: paso; position: relative; padding-left: 58px; margin: 22px 0; }
+  .pasos > li::before { content: counter(paso); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%; background: var(--barro); color: #fff; display: grid; place-items: center; font: 600 17px var(--sans); }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 16px; margin: 18px 0; }
+  .tabla th, .tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  .tabla th { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+  details { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 4px 20px; margin: 12px 0; }
+  details summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details[open] summary { border-bottom: 1px solid var(--linea); margin-bottom: 8px; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  footer { border-top: 1px solid var(--linea); padding: 34px 28px 60px; text-align: center; color: var(--gris); font-size: 15px; }
+  @media (max-width: 900px) {
+    .doc { grid-template-columns: 1fr; gap: 0; }
+    nav.indice { position: static; columns: 2; margin-bottom: 20px; }
+    nav.indice b { column-span: all; }
+    .dos { grid-template-columns: 1fr; }
+    .hero { padding-top: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eti">Manual de uso · Behringer XR18</div>
+  <h1>Monitores XR18</h1>
+  <p class="lead">Cada músico controla su propia mezcla de in-ears desde el móvil, y el técnico tiene la mesa completa en el navegador. Sin instalar apps: solo hace falta un PC con Windows conectado a la consola.</p>
+  <div class="video">
+    <video controls playsinline preload="metadata" poster="video/poster.jpg">
+      <source src="video/intro.mp4" type="video/mp4">
+      Tu navegador no puede reproducir el video. <a href="video/intro.mp4">Descárgalo aquí</a>.
+    </video>
+  </div>
+  <div class="atajos">
+    <a class="pri" href="#instalar">Instalar en Windows</a>
+    <a href="#musicos">Soy músico</a>
+    <a href="#tecnico">Soy el técnico</a>
+    <a href="#problemas">Algo no funciona</a>
+  </div>
+</header>
+
+<div class="doc">
+  <nav class="indice" id="indice">
+    <b>Contenido</b>
+    <a href="#que-es">Qué es</a>
+    <a href="#instalar">Instalación</a>
+    <a href="#servicio">El día del servicio</a>
+    <a href="#musicos">Para los músicos</a>
+    <a href="#tecnico">Para el técnico</a>
+    <a href="#editor">Editor de canal</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#acoples">Acoples</a>
+    <a href="#escenas">Escenas</a>
+    <a href="#servidor">Vista del servidor</a>
+    <a href="#actualizar">Actualizaciones</a>
+    <a href="#problemas">Problemas frecuentes</a>
+    <a href="#desinstalar">Desinstalar</a>
+  </nav>
+
+  <main>
+    <!-- ====================================================== -->
+    <section id="que-es">
+      <div class="eti">Para empezar</div>
+      <h2>Qué es y qué necesitas</h2>
+      <p>La XR18 ya se puede manejar desde una tableta, pero con la app oficial cualquiera puede tocarlo todo. <b>Monitores XR18</b> separa los papeles:</p>
+      <ul>
+        <li><b>Músicos</b>: cada uno abre una página en su móvil y mueve <em>solo</em> su mezcla de in-ears. No pueden tocar el PA, los nombres ni la mezcla de otro: el servidor lo impide.</li>
+        <li><b>Técnico</b>: con un PIN, tiene la mesa completa (mezcla, EQ, dinámica, envíos, escenas) y herramientas pensadas para el servicio en vivo.</li>
+      </ul>
+      <h3>Lo que hace falta</h3>
+      <table class="tabla">
+        <tr><th>Equipo</th><th>Para qué</th></tr>
+        <tr><td>Consola <b>Behringer XR18</b></td><td>La mesa. Su Wi-Fi propia (modo punto de acceso) es la red de todos.</td></tr>
+        <tr><td><b>PC con Windows 10 u 11</b></td><td>Hace de puente entre la consola y los móviles. Arranca solo con Windows. Vale un portátil modesto.</td></tr>
+        <tr><td>Móviles y tabletas</td><td>Cualquier navegador moderno (Safari, Chrome…). No hay que instalar nada.</td></tr>
+      </table>
+      <div class="nota"><b>Consejo.</b> La Wi-Fi de la XR18 admite pocos equipos a la vez y tiene poco alcance. Si sois muchos músicos o el escenario es grande, conecta un router Wi-Fi a la consola por cable y usa esa red en su lugar.</div>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="instalar">
+      <div class="eti">Una sola vez</div>
+      <h2>Instalación en Windows</h2>
+      <ol class="pasos">
+        <li><b>Descarga el paquete</b> <code>XR18Web-Windows-…zip</code> de la página <i>Releases</i> del repositorio de GitHub (hace falta tener acceso: pídeselo a quien lo administra).</li>
+        <li><b>Descomprímelo entero</b>: clic derecho → <i>Extraer todo…</i>. No lo ejecutes desde dentro del ZIP.</li>
+        <li>Doble clic en <b>Instalar.cmd</b> y acepta el aviso de permisos de administrador. Si Windows dice «Windows protegió su PC», pulsa <i>Más información → Ejecutar de todas formas</i>.</li>
+        <li>Responde a las preguntas:
+          <ul>
+            <li><b>PIN del técnico</b>: de 4 a 8 cifras. No uses 1234.</li>
+            <li><b>Nombre en la red</b>: por defecto <code>mezcla</code>, así se entra con <code>mezcla.local</code>.</li>
+            <li><b>Token de GitHub</b>: para recibir avisos de versiones nuevas (ver <a href="#actualizar">Actualizaciones</a>). Puedes dejarlo para después.</li>
+            <li><b>Evitar el reposo</b>: di que sí. Si el PC se duerme, las pantallas de los músicos se congelan.</li>
+            <li><b>Abrir la vista del servidor al iniciar sesión</b>: recomendado si el PC se usa solo para esto.</li>
+          </ul>
+        </li>
+        <li>Al terminar se abre la <a href="#servidor">vista del servidor</a> con la dirección y el código QR. Listo.</li>
+      </ol>
+      <h3>Qué queda instalado</h3>
+      <ul>
+        <li>Un <b>servicio que arranca con Windows</b>, incluso antes de iniciar sesión. Si se cae, se vuelve a levantar solo.</li>
+        <li>La app en <code>C:\Program Files\XR18Web</code>. La configuración, las escenas y el registro van en <code>C:\ProgramData\XR18Web</code>.</li>
+        <li>Una regla del cortafuegos que solo deja entrar a equipos de la red local.</li>
+        <li>El acceso directo <b>Monitores XR18 - Servidor</b> en el escritorio y en el menú Inicio.</li>
+      </ul>
+      <div class="nota"><b>Para cambiar el PIN</b> o añadir el token más tarde, vuelve a ejecutar <b>Instalar.cmd</b>. Se conservan la configuración, las escenas y los grupos.</div>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="servicio">
+      <div class="eti">Cada domingo</div>
+      <h2>El día del servicio</h2>
+      <ol class="pasos">
+        <li><b>Enciende la XR18.</b> Espera a que su Wi-Fi esté disponible.</li>
+        <li><b>Enciende el PC.</b> No hace falta abrir nada: el servidor arranca solo y busca la consola.</li>
+        <li>Mira la <b>vista del servidor</b>: en <i>Consola</i> debe poner <b>Conectada</b>.</li>
+        <li>Los músicos se conectan a la Wi-Fi de la consola y entran en <code>mezcla.local/</code> o escanean el QR.</li>
+        <li>El técnico entra en <code>mezcla.local/tecnico</code> con su PIN.</li>
+      </ol>
+      <p>Si apagas el PC durante el servicio, la consola <b>sigue sonando</b> con la última mezcla. Solo se pierde el control desde los móviles hasta que vuelva.</p>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="musicos">
+      <div class="eti">Músicos</div>
+      <h2>Tu mezcla, desde tu móvil</h2>
+      <h3>Entrar</h3>
+      <ol>
+        <li>Conecta el móvil a la <b>Wi-Fi de la consola</b>. Si el móvil avisa de que esa red no tiene internet, pulsa «Mantener conexión».</li>
+        <li>Abre el navegador y escribe <code>mezcla.local/</code> con la barra final, o la dirección con números que te den (por ejemplo <code>192.168.1.105</code>). También puedes escanear el QR de la vista del servidor.</li>
+        <li><b>Elige tu mezcla</b> (Batería, Bajo, Voz…). El navegador la recuerda para la próxima vez.</li>
+      </ol>
+      <div class="moviles">
+        <figure><img src="img/musico-elegir.jpg" alt="Pantalla para elegir la mezcla" loading="lazy"><figcaption>Elige tu mezcla.</figcaption></figure>
+        <figure><img src="img/musico-lista.jpg" alt="Mezcla del músico en el móvil" loading="lazy"><figcaption>Una fila por canal. Abajo, tu volumen general.</figcaption></figure>
+        <figure><img src="img/musico-mensaje.jpg" alt="Mensaje del técnico en pantalla completa" loading="lazy"><figcaption>Un aviso del técnico.</figcaption></figure>
+      </div>
+      <h3>Ajustar</h3>
+      <ul>
+        <li><b>Arrastra</b> el fader de cada canal para subirlo o bajarlo en <em>tus</em> oídos. Un toque accidental no cambia nada.</li>
+        <li>El fader de abajo es tu <b>volumen general</b>: sube o baja todo a la vez.</li>
+        <li>Toca la <b>★</b> de un canal para tenerlo siempre arriba, en «Mis canales» (tu voz, tu instrumento).</li>
+        <li>Toca el nombre de un grupo (Batería, Voces…) para plegarlo o desplegarlo.</li>
+        <li>En tableta, o con el móvil en horizontal, los canales salen como tiras verticales por páginas. Pasa de página con ‹ ›, deslizando o pulsando <b>Todos</b>.</li>
+      </ul>
+      <figure><img src="img/musico-tablet.jpg" alt="Vista del músico en tableta" loading="lazy"><figcaption>En tableta: tiras por páginas, con <b>Todos</b> para verlas todas a la vez.</figcaption></figure>
+      <div class="nota"><b>Truco.</b> En iPhone, pulsa Compartir → <i>Añadir a pantalla de inicio</i>: tendrás un icono que abre tu mezcla directamente y a pantalla completa.</div>
+      <h3>Mensajes del técnico</h3>
+      <p>Si el técnico te escribe («Siguiente canción», «Revisa tu volumen»…), el aviso ocupa toda la pantalla y el móvil vibra. Pulsa <b>Entendido</b> y el técnico verá que lo leíste.</p>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="tecnico">
+      <div class="eti">Técnico</div>
+      <h2>La mesa completa, con PIN</h2>
+      <p>Entra en <code>mezcla.local/tecnico</code> desde una tableta, un portátil o el móvil, y escribe el PIN que elegiste al instalar.</p>
+      <figure><img src="img/tecnico-pc.jpg" alt="Vista del técnico en el ordenador" loading="lazy"><figcaption>Vista del técnico: capas arriba, páginas de canales, grupos de mute y Main LR a la derecha.</figcaption></figure>
+      <h3>Capas y páginas</h3>
+      <ul>
+        <li>El selector de arriba elige qué controlan los faders: <b>Principal (LR)</b>, cada <b>Mezcla 1–6</b> o cada <b>FX 1–4</b>. Así ajustas también la mezcla de un músico desde la mesa.</li>
+        <li>Los canales van por <b>páginas</b>: cambia con ‹ ›, deslizando, con las flechas del teclado o tocando el nombre de un grupo. <b>Todos</b> muestra toda la mesa en una sola pantalla.</li>
+        <li>Cada tira tiene <b>M</b> (mute), <b>S</b> (solo) y panorama. En la capa Principal están además los buses, los envíos de FX y los <b>DCA</b>.</li>
+        <li><b>Grupos de mute</b>: botones 1–4 junto a las páginas. Un canal silenciado por un grupo se ve atenuado.</li>
+        <li><b>Aviso de saturación</b>: si un canal o una salida llega al máximo, aparece un <b>⚠</b> en la tira y en su página durante 15 segundos.</li>
+        <li><b>Compacta</b> estrecha las tiras para que quepan más, y ⛶ pone la página a pantalla completa.</li>
+      </ul>
+      <figure><img src="img/alerta-mute.jpg" alt="Aviso de saturación y grupos de mute" loading="lazy"><figcaption>Saturación (⚠ en Caja) y grupo de mute activo.</figcaption></figure>
+    </section>
+
+    <section id="editor">
+      <div class="eti">Técnico</div>
+      <h2>Editor de canal</h2>
+      <p>Toca el <b>nombre</b> de un canal para abrir su editor. A la izquierda queda siempre el fader de ese canal y abajo la <b>barra de canales</b>, para saltar a otro sin cerrar. También puedes usar ‹ › en la cabecera o <kbd>←</kbd> <kbd>→</kbd>.</p>
+      <figure><img src="img/editor-pc.jpg" alt="Editor de canal con EQ y analizador" loading="lazy"><figcaption>EQ con el analizador detrás. Los picos en rojo se pueden cortar con un toque.</figcaption></figure>
+      <table class="tabla">
+        <tr><th>Pestaña</th><th>Qué hay</th></tr>
+        <tr><td><b>Entrada</b></td><td>Ganancia, 48V, polaridad, paso alto y un medidor grande. Deja los picos entre −18 y −6 dB.</td></tr>
+        <tr><td><b>Gate</b></td><td>Puerta de ruido con su gráfica y el nivel en vivo.</td></tr>
+        <tr><td><b>EQ</b></td><td>4 bandas: arrastra los puntos de colores. <b>Analizador</b> muestra el espectro del canal y marca las resonancias. <b>EQ 1 / EQ 2</b> guarda dos ecualizaciones por canal, por ejemplo «Pastor» y «Ana» con el mismo micrófono.</td></tr>
+        <tr><td><b>Compresor</b></td><td>Umbral, ratio, ataque, relajación… con gráfica de transferencia.</td></tr>
+        <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voz cantada, coros, habla) y pulsa <i>Escuchar</i> mientras cantan. Propone paso alto, EQ y compresor. Aplicas lo que quieras y se puede deshacer.</td></tr>
+        <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si va a Main LR.</td></tr>
+      </table>
+      <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
+      <div class="dos">
+        <figure><img src="img/eq-resonancias.jpg" alt="Resonancias detectadas en la EQ" loading="lazy"><figcaption>Resonancias detectadas: «Cortar −5 dB» coloca una banda estrecha.</figcaption></figure>
+        <figure><img src="img/dca.jpg" alt="Página de DCA" loading="lazy"><figcaption>DCA en la capa Principal.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="herramientas">
+      <div class="eti">Técnico</div>
+      <h2>Herramientas para el directo</h2>
+      <p>En la cabecera, <b>Herramientas ▾</b> (☰ en el móvil):</p>
+      <h3>Mensajes a músicos</h3>
+      <p>Escribe un texto o usa una frase rápida y elige a quién: todos, una mezcla o un dispositivo concreto. Verás quién lo ha leído.</p>
+      <figure><img src="img/mensajes.jpg" alt="Mensajes a los músicos" loading="lazy"></figure>
+      <h3>Dispositivos</h3>
+      <p>Quién está conectado, con qué equipo, en qué mezcla y desde cuándo, y qué mezclas no tienen a nadie.</p>
+      <h3>Asistente de ganancia</h3>
+      <p>Pide a todos que toquen o canten como en el momento más fuerte de una canción, pulsa <b>Empezar</b> y después <b>Parar</b>. El asistente propone la ganancia de cada entrada para que los picos queden en −12 dB (o −18 dB si quieres más margen). <b>Aplicar a los marcados</b> solo cambia los canales marcados, y se puede deshacer desde el Historial.</p>
+      <figure><img src="img/ganancia.jpg" alt="Asistente de ganancia" loading="lazy"></figure>
+      <h3>Historial y deshacer</h3>
+      <p>Cada cambio aparece con quién lo hizo (el técnico o la mezcla de un músico) y un botón <b>Deshacer</b>. Sirve para saber quién subió el volumen o para volver atrás tras un error.</p>
+      <figure><img src="img/historial.jpg" alt="Historial de cambios" loading="lazy"></figure>
+      <h3>Grupos</h3>
+      <p>Crea y nombra los grupos de canales (Batería, Voces…) que ven técnico y músicos, y los nombres de los 4 grupos de mute.</p>
+    </section>
+
+    <section id="acoples">
+      <div class="eti">Técnico</div>
+      <h2>Detector de acoples</h2>
+      <p>El botón <b>Acoples</b> funciona como un <i>feedback destroyer</i> en cada salida (Main LR y Mezclas 1–6). Cuando algo empieza a pitar, encuentra la frecuencia y coloca un corte estrecho en la EQ de esa salida. Nunca toca las bandas que tú ya has ajustado.</p>
+      <figure><img src="img/acoples.jpg" alt="Detector de acoples" loading="lazy"><figcaption>Una fila por salida. Las bandas naranjas son cortes del detector; toca una para quitarla.</figcaption></figure>
+      <ul>
+        <li><b>Situación</b>: <i>Prueba de sonido</i> (sin música, más sensible) o <i>En vivo</i> (más exigente).</li>
+        <li><b>Modo</b>: <i>Proponer</i> (confirmas cada corte) o <i>Automático</i>.</li>
+        <li><b>Antes del servicio</b>: sin música, sube poco a poco una salida hasta que acople. El detector corta y tú sigues subiendo hasta tener margen. Repite salida por salida.</li>
+        <li>Desactiva las mezclas de in-ears: no acoplan por el aire, y así las demás se revisan más a menudo.</li>
+        <li>No abras el analizador (RTA) en la app oficial mientras el detector está activo: los dos se pelean por él.</li>
+      </ul>
+    </section>
+
+    <section id="escenas">
+      <div class="eti">Técnico</div>
+      <h2>Escenas</h2>
+      <p><b>Herramientas → Escenas</b> guarda la mezcla completa con un nombre («Culto domingo 11:00»). Puedes descargarla como archivo, subirla en otro momento y cargarla eligiendo qué partes aplicar:</p>
+      <ul>
+        <li>nombres y colores;</li>
+        <li>Main LR;</li>
+        <li>mezclas de monitores;</li>
+        <li>procesado de canales;</li>
+        <li>EQ de salidas;</li>
+        <li>ganancia y 48V (desmarcado por defecto, por seguridad);</li>
+        <li>los grupos de la app.</li>
+      </ul>
+      <p>Antes de cargar, se guarda sola una copia «Antes de cargar…» para poder volver atrás.</p>
+      <figure><img src="img/escenas.jpg" alt="Escenas" loading="lazy"></figure>
+      <div class="nota"><b>Ojo.</b> Son escenas de esta app. No son los snapshots internos de la XR18 ni los archivos de X AIR Edit.</div>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="servidor">
+      <div class="eti">El PC</div>
+      <h2>Vista del servidor</h2>
+      <p>Ábrela con el acceso <b>Monitores XR18 - Servidor</b> del escritorio. Desde otro equipo, entra en <code>mezcla.local/servidor</code> con el PIN del técnico.</p>
+      <figure><img src="img/servidor.jpg" alt="Vista del servidor" loading="lazy"></figure>
+      <ul>
+        <li><b>Para entrar</b>: la dirección en grande y un QR para músicos y otro para el técnico. Ponla en una pantalla visible o imprime el QR.</li>
+        <li><b>Consola</b>: si está conectada, su IP y su firmware.</li>
+        <li><b>Dispositivos conectados</b>: cada móvil con su mezcla.</li>
+        <li><b>Servicio</b>: versión, tiempo en marcha, puerto y si arranca solo. <b>Reiniciar servidor</b> lo reinicia en unos segundos.</li>
+        <li><b>Registro</b>: lo que va pasando, útil si algo falla.</li>
+      </ul>
+    </section>
+
+    <section id="actualizar">
+      <div class="eti">Mantenimiento</div>
+      <h2>Actualizaciones</h2>
+      <p>Cuando el PC tiene internet, el servidor mira cada 6 horas si hay una versión nueva en GitHub. Si la hay, aparece <b>«Nueva versión disponible en GitHub»</b> en la vista del técnico y en la del servidor, con la lista de cambios.</p>
+      <figure><img src="img/aviso-version.jpg" alt="Aviso de nueva versión" loading="lazy"><figcaption>El aviso, en una esquina para no tapar la mesa.</figcaption></figure>
+      <ul>
+        <li><b>Nunca se instala sola.</b> Pulsa <i>Actualizar ahora</i> cuando no haya servicio. Tarda unos segundos y todas las pantallas se recargan solas.</li>
+        <li>Si la versión nueva no consigue arrancar, el servidor <b>vuelve solo a la anterior</b> y avisa.</li>
+        <li>En la Wi-Fi de la consola no hay internet. Las versiones nuevas se ven cuando el PC tiene internet por otra vía, por ejemplo un cable a la red de la iglesia.</li>
+      </ul>
+      <h3>Token de GitHub (repositorio privado)</h3>
+      <p>Como el código está en un repositorio privado, el PC necesita un permiso de solo lectura para ver las versiones:</p>
+      <ol>
+        <li>En GitHub, con la cuenta que tiene acceso: <i>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</i>.</li>
+        <li>En <i>Repository access</i>, elige <b>Only select repositories</b> y marca el repositorio de Monitores XR18.</li>
+        <li>En <i>Permissions → Contents</i>, elige <b>Read-only</b>. No hace falta ningún otro permiso.</li>
+        <li>Copia el token (empieza por <code>github_pat_</code>), vuelve a ejecutar <b>Instalar.cmd</b> y pégalo cuando lo pida.</li>
+      </ol>
+      <p>Cuando caduque, la vista del servidor lo dirá: crea otro y repite el paso 4.</p>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="problemas">
+      <div class="eti">Ayuda</div>
+      <h2>Problemas frecuentes</h2>
+      <details><summary>El móvil no abre «mezcla.local»</summary>
+        <ul>
+          <li>Comprueba que el móvil está en la <b>Wi-Fi de la consola</b>, no en la de la iglesia ni con datos móviles. Si avisa «sin internet», elige mantener la conexión.</li>
+          <li>Escribe la barra final: <code>mezcla.local/</code>. Sin ella, algunos navegadores hacen una búsqueda.</li>
+          <li>En algunos Android los nombres <code>.local</code> no funcionan. Usa la dirección con números o el QR de la vista del servidor.</li>
+        </ul>
+      </details>
+      <details><summary>La vista del servidor dice «Buscando la consola…»</summary>
+        <ul>
+          <li>¿Está encendida la XR18? ¿El PC está conectado a su Wi-Fi o a su misma red por cable?</li>
+          <li>Si usas un router, la consola y el PC tienen que estar en la misma red.</li>
+          <li>Mira el <b>Registro</b> de la vista del servidor.</li>
+        </ul>
+      </details>
+      <details><summary>Las pantallas de los músicos se quedan congeladas</summary>
+        <p>El PC ha entrado en reposo o se ha desconectado de la Wi-Fi. Vuelve a ejecutar el instalador y acepta «evitar el reposo». Conectar el PC por cable también ayuda.</p>
+      </details>
+      <details><summary>He olvidado el PIN del técnico</summary>
+        <p>Vuelve a ejecutar <b>Instalar.cmd</b> en el PC y escribe un PIN nuevo. Las escenas y la configuración se conservan.</p>
+      </details>
+      <details><summary>La dirección lleva «:8099»</summary>
+        <p>Otro programa del PC usa el puerto 80, así que el servidor usa el 8099 y lo avisa en la vista del servidor. Funciona igual: escribe la dirección tal como aparece allí.</p>
+      </details>
+      <details><summary>Algo pita y no encuentro qué</summary>
+        <p>Abre <b>Acoples</b>, activa Main LR y las mezclas de cuñas en modo <i>Proponer</i>. El detector señalará la salida y la frecuencia. Mientras tanto, baja un poco esa salida.</p>
+      </details>
+      <details><summary>No aparecen versiones nuevas</summary>
+        <p>Hace falta internet en el PC y un token válido (ver <a href="#actualizar">Actualizaciones</a>). La vista del servidor muestra el motivo en <i>Actualizaciones</i>.</p>
+      </details>
+    </section>
+
+    <section id="desinstalar">
+      <div class="eti">Si hace falta</div>
+      <h2>Desinstalar</h2>
+      <p>Ve a <i>Configuración → Aplicaciones → Monitores XR18 → Desinstalar</i>, o ejecuta <b>Desinstalar.cmd</b>. Quita el servicio, el cortafuegos y los accesos. La configuración y las escenas solo se borran si lo confirmas.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Monitores XR18 · Manual de uso · Hecho para la XR18, sin relación oficial con Behringer.<br>
+  Manual y video creados con la ayuda de Claude.
+</footer>
+
+<script>
+  // Marca en el índice la sección visible.
+  const enlaces = [...document.querySelectorAll('#indice a')];
+  const obs = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) enlaces.forEach((a) => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach((s) => obs.observe(s));
+</script>
+</body>
+</html>

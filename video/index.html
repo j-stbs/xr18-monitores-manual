@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitores XR18 · Video de introducción (animación)</title>
+<!--
+  Fuente del video de introducción. Es una animación 1920×1080 dirigida por el tiempo:
+  verFotograma(t) dibuja el instante t (segundos), así que se puede grabar fotograma a fotograma
+  con herramientas/grabar-video.mjs (→ intro.mp4). Abierta en el navegador se reproduce sola.
+-->
+<style>
+  :root {
+    --marfil: #f0eee6; --papel: #faf9f5; --tinta: #1f1e1d; --gris: #6b6a65; --linea: #d9d5ca;
+    --barro: #d97757; --barro-o: #b85c3e; --oliva: #788c5d; --cielo: #6a9bcc; --noche: #141413;
+    --serif: "Iowan Old Style", "Palatino", "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d0d0c; overflow: hidden; }
+  #escenario { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%; transform-origin: 0 0;
+    background: var(--marfil); color: var(--tinta); font-family: var(--sans); overflow: hidden; }
+  .esc { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+  .ab { position: absolute; }
+  h1, h2, .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; margin: 0; }
+  .eti { font: 600 22px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--barro-o); }
+  .txt { font: 400 34px/1.35 var(--sans); color: var(--gris); }
+  .txt b { color: var(--tinta); font-weight: 600; }
+
+  /* Dispositivos dibujados */
+  .movil { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: var(--noche); padding: 16px;
+    box-shadow: 0 40px 80px rgba(31,30,29,.18), 0 0 0 2px #2b2a28 inset; }
+  .movil .pantalla { width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: #111214; position: relative; }
+  .movil .pantalla img { position: absolute; left: 0; top: 0; width: 100%; }
+  .movil .isla { position: absolute; left: 50%; top: 30px; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; z-index: 3; }
+  .portatil { position: absolute; }
+  .portatil .tapa { position: relative; border-radius: 22px 22px 8px 8px; background: var(--noche); padding: 18px 18px 22px; box-shadow: 0 40px 80px rgba(31,30,29,.16); }
+  .portatil .tapa .pantalla { position: relative; overflow: hidden; border-radius: 6px; background: #111214; }
+  .portatil .tapa .pantalla img { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; }
+  .portatil .base { height: 26px; margin: 0 -70px; border-radius: 0 0 26px 26px; background: linear-gradient(#cfcbc0, #b9b5aa); }
+  .navegador { position: absolute; left: 0; right: 0; top: 0; height: 132px; background: #f4f3ef; z-index: 2; padding: 74px 22px 0; }
+  .navegador .barra { height: 46px; border-radius: 14px; background: #e3e1da; font: 500 24px/46px var(--sans); color: var(--tinta); text-align: center; white-space: nowrap; overflow: hidden; }
+  .cursor { display: inline-block; width: 2px; height: 26px; background: var(--barro); vertical-align: -4px; margin-left: 2px; }
+  .dedo { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: rgba(217,119,87,.28); border: 3px solid var(--barro); z-index: 5;
+    box-shadow: 0 0 0 10px rgba(217,119,87,.10); }
+  .burbuja { position: absolute; background: var(--papel); border: 1.5px solid var(--linea); border-radius: 22px; padding: 22px 28px; font: 500 30px/1.3 var(--sans); color: var(--tinta);
+    box-shadow: 0 18px 40px rgba(31,30,29,.10); white-space: nowrap; }
+  .burbuja small { display: block; font-size: 22px; color: var(--gris); font-weight: 400; margin-top: 4px; }
+  .punto { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--barro); margin-right: 14px; vertical-align: 3px; }
+  .lista { font: 400 38px/1.25 var(--sans); color: var(--tinta); }
+  .lista div { margin: 0 0 30px; }
+  .lista small { display: block; color: var(--gris); font-size: 27px; margin: 6px 0 0 30px; }
+  .tarjeta { position: absolute; background: var(--papel); border-radius: 26px; overflow: hidden; border: 1.5px solid var(--linea); box-shadow: 0 24px 50px rgba(31,30,29,.10); }
+  .tarjeta .foto { height: 480px; overflow: hidden; background: #111214; }
+  .tarjeta .foto img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 45%; }
+  .tarjeta .pie { padding: 22px 26px; }
+  .tarjeta .pie b { display: block; font: 500 34px/1.1 var(--serif); }
+  .tarjeta .pie span { font: 400 24px/1.3 var(--sans); color: var(--gris); }
+  .ventana { position: absolute; border-radius: 18px; overflow: hidden; background: #111214; box-shadow: 0 40px 90px rgba(31,30,29,.20); border: 1.5px solid #2b2a28; }
+  .ventana .titulo { height: 44px; background: #2a2926; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+  .ventana .titulo i { width: 13px; height: 13px; border-radius: 50%; background: #55534e; }
+  .ventana .titulo span { margin-left: 14px; font: 500 18px var(--sans); color: #b9b6ad; }
+  .ventana img { display: block; width: 100%; }
+  .llamada { position: absolute; display: flex; align-items: center; gap: 16px; font: 600 30px/1.2 var(--sans); color: var(--tinta); white-space: nowrap; }
+  .llamada .num { width: 52px; height: 52px; border-radius: 50%; background: var(--barro); color: #fff; display: grid; place-items: center; font: 600 26px var(--sans); flex: none; }
+  /* Aviso de versión (como en la app) */
+  .aviso { position: absolute; width: 700px; padding: 34px; border-radius: 30px; background: #1a1b1e; color: #f1f2f4; border: 2px solid rgba(255,122,51,.6);
+    box-shadow: 0 0 0 8px rgba(255,122,51,.12), 0 40px 90px rgba(0,0,0,.35); font-family: var(--sans); }
+  .aviso small { color: #ff7a33; font: 800 19px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  .aviso h3 { margin: 14px 0 6px; font: 700 44px var(--sans); letter-spacing: -.01em; }
+  .aviso p { margin: 0 0 18px; color: #8e939c; font-size: 24px; }
+  .aviso .notas { background: #0b0c0e; border-radius: 16px; padding: 18px 22px; font-size: 24px; line-height: 1.5; }
+  .aviso .btns { display: flex; justify-content: flex-end; gap: 14px; margin-top: 26px; }
+  .aviso .btns span { padding: 16px 26px; border-radius: 16px; font: 700 26px var(--sans); background: rgba(255,255,255,.08); }
+  .aviso .btns .pri { background: #ff7a33; color: #1a0b02; }
+  .aviso .estado { position: absolute; inset: 0; border-radius: 28px; background: #1a1b1e; display: grid; place-items: center; text-align: center; font: 700 40px var(--sans); }
+  .aviso .estado small { display: block; margin-top: 14px; color: #8e939c; font: 400 24px var(--sans); letter-spacing: 0; text-transform: none; }
+  .gira { width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; border: 6px solid rgba(255,255,255,.12); border-top-color: #ff7a33; }
+  .check { width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 50%; background: #34d27b; display: grid; place-items: center; color: #0b2a17; font-size: 52px; }
+  #barra { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--barro); width: 0; opacity: .9; }
+  body.grabando #barra { display: none; }
+  .creditos { font: 400 24px var(--sans); color: var(--gris); }
+</style>
+</head>
+<body>
+<div id="escenario">
+
+  <!-- 1. Título -->
+  <section class="esc" id="e1">
+    <div class="ab" id="e1-fad" style="left:1160px; top:250px; width:620px; height:520px"></div>
+    <div class="ab" style="left:150px; top:300px; width:980px">
+      <div class="eti" id="e1-eti">Para la Behringer XR18</div>
+      <h1 id="e1-h" style="font-size:150px; line-height:1; margin-top:34px">Monitores XR18</h1>
+      <p class="txt" id="e1-p" style="margin-top:40px; font-size:44px">Cada músico, su propia mezcla de in-ears.<br>Desde su móvil.</p>
+    </div>
+  </section>
+
+  <!-- 2. Cómo funciona -->
+  <section class="esc" id="e2">
+    <div class="ab" style="left:150px; top:110px">
+      <div class="eti">Cómo funciona</div>
+      <h2 style="font-size:84px; margin-top:24px">Un PC hace de puente.</h2>
+    </div>
+    <svg class="ab" id="e2-svg" style="left:0; top:0" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+      <path id="e2-l1" d="M 560 620 L 820 620" stroke="#d97757" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 14"/>
+      <path id="e2-l2" d="M 1100 620 C 1200 620 1240 500 1360 500" stroke="#d97757" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 14"/>
+      <path id="e2-l3" d="M 1100 620 L 1360 620" stroke="#d97757" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 14"/>
+      <path id="e2-l4" d="M 1100 620 C 1200 620 1240 740 1360 740" stroke="#d97757" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 14"/>
+      <!-- Consola -->
+      <g id="e2-n1">
+        <rect x="180" y="520" width="380" height="200" rx="26" fill="#faf9f5" stroke="#1f1e1d" stroke-width="4"/>
+        <g stroke="#1f1e1d" stroke-width="4" stroke-linecap="round">
+          <line x1="232" y1="568" x2="232" y2="670"/><line x1="282" y1="568" x2="282" y2="670"/><line x1="332" y1="568" x2="332" y2="670"/><line x1="382" y1="568" x2="382" y2="670"/>
+        </g>
+        <g fill="#d97757"><rect x="220" y="610" width="24" height="14" rx="4"/><rect x="270" y="590" width="24" height="14" rx="4"/><rect x="320" y="630" width="24" height="14" rx="4"/><rect x="370" y="600" width="24" height="14" rx="4"/></g>
+        <path d="M 470 600 a 40 40 0 0 1 56 0 M 482 616 a 22 22 0 0 1 32 0" stroke="#1f1e1d" stroke-width="4" stroke-linecap="round"/><circle cx="498" cy="634" r="5" fill="#1f1e1d"/>
+        <text x="370" y="778" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="40" fill="#1f1e1d">Consola XR18</text>
+        <text x="370" y="822" text-anchor="middle" font-family="-apple-system, system-ui" font-size="26" fill="#6b6a65">crea la Wi-Fi</text>
+      </g>
+      <!-- PC -->
+      <g id="e2-n2">
+        <rect x="820" y="530" width="280" height="180" rx="16" fill="#faf9f5" stroke="#1f1e1d" stroke-width="4"/>
+        <rect x="842" y="552" width="236" height="136" rx="6" fill="#141413"/>
+        <path d="M 900 650 L 940 610 L 970 635 L 1020 585" stroke="#d97757" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="900" y="710" width="120" height="16" rx="4" fill="#1f1e1d"/>
+        <text x="960" y="778" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="40" fill="#1f1e1d">PC con Windows</text>
+        <text x="960" y="822" text-anchor="middle" font-family="-apple-system, system-ui" font-size="26" fill="#6b6a65">arranca solo · sirve la app</text>
+      </g>
+      <!-- Móviles -->
+      <g id="e2-n3" stroke="#1f1e1d" stroke-width="4" fill="#faf9f5">
+        <rect x="1360" y="450" width="60" height="104" rx="12"/><rect x="1360" y="568" width="60" height="104" rx="12"/><rect x="1360" y="688" width="60" height="104" rx="12"/>
+        <rect x="1446" y="500" width="150" height="110" rx="14"/><rect x="1446" y="632" width="150" height="110" rx="14"/>
+      </g>
+      <g id="e2-t3">
+        <text x="1520" y="850" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="40" fill="#1f1e1d">Móviles y tabletas</text>
+        <text x="1520" y="894" text-anchor="middle" font-family="-apple-system, system-ui" font-size="26" fill="#6b6a65">sin instalar nada: el navegador</text>
+      </g>
+      <g id="e2-pk" fill="#d97757"></g>
+    </svg>
+  </section>
+
+  <!-- 3. Entrar -->
+  <section class="esc" id="e3">
+    <div class="ab" style="left:150px; top:150px; width:820px">
+      <div class="eti">Entrar</div>
+      <h2 style="font-size:84px; margin-top:24px; line-height:1.05">Escribe una dirección corta.</h2>
+      <p class="txt" style="margin-top:36px">Conéctate a la Wi-Fi de la consola y abre<br>el navegador en <b>mezcla.local/</b></p>
+      <div id="e3-qr" style="margin-top:64px; display:flex; gap:34px; align-items:center">
+        <div id="e3-qrimg" style="background:#fff; padding:14px; border-radius:20px; line-height:0; border:1.5px solid var(--linea); position:relative; overflow:hidden">
+          <div id="e3-scan" style="position:absolute; left:0; right:0; height:6px; background:rgba(217,119,87,.75)"></div>
+        </div>
+        <div class="txt" style="font-size:30px">…o escanea el QR<br>de la vista del servidor.<br><span style="font-size:24px">(Funciona también en Android.)</span></div>
+      </div>
+    </div>
+    <div class="movil" id="e3-movil" style="left:1250px; top:100px">
+      <div class="pantalla">
+        <div class="isla"></div>
+        <div class="navegador"><div class="barra"><span id="e3-url"></span><span class="cursor" id="e3-cur"></span></div></div>
+        <img id="e3-img" src="../img/musico-elegir.jpg" alt="">
+        <div id="e3-blanco" style="position:absolute; inset:132px 0 0; background:#f4f3ef"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Músicos -->
+  <section class="esc" id="e4">
+    <div class="ab" style="left:150px; top:150px; width:900px">
+      <div class="eti">Para los músicos</div>
+      <h2 style="font-size:84px; margin-top:24px; line-height:1.05">Tu mezcla. Solo la tuya.</h2>
+      <div class="lista" style="margin-top:60px">
+        <div id="e4-i1"><span class="punto"></span>Eliges tu mezcla una vez<small>El navegador la recuerda para el próximo ensayo.</small></div>
+        <div id="e4-i2"><span class="punto"></span>Arrastras para cambiar el volumen<small>Un toque accidental no mueve nada.</small></div>
+        <div id="e4-i3"><span class="punto"></span>No puedes tocar el PA ni otras mezclas<small>El servidor lo bloquea.</small></div>
+        <div id="e4-i4"><span class="punto"></span>El técnico te puede escribir<small>«Sube tu volumen general», «Empezamos en 5 min»…</small></div>
+      </div>
+    </div>
+    <div class="movil" id="e4-movil" style="left:1250px; top:100px">
+      <div class="pantalla">
+        <img id="e4-img1" src="../img/musico-lista.jpg" alt="">
+        <img id="e4-img2" src="../img/musico-mensaje.jpg" alt="" style="opacity:0">
+      </div>
+    </div>
+    <div class="ab" id="e4-fila" style="left:1272px; top:522px; width:376px; height:58px; border:4px solid var(--barro); border-radius:16px; box-shadow:0 0 0 10px rgba(217,119,87,.18); opacity:0"></div>
+    <div class="burbuja" id="e4-bur" style="left:880px; top:500px; opacity:0">Arrastra el fader ↔<small>Así cambias tu volumen de Hi-Hat</small></div>
+  </section>
+
+  <!-- 5. Técnico -->
+  <section class="esc" id="e5">
+    <div class="ab" style="left:150px; top:96px">
+      <div class="eti">Para el técnico · con PIN</div>
+      <h2 style="font-size:76px; margin-top:20px">La mesa completa, en el navegador.</h2>
+    </div>
+    <div class="portatil" id="e5-pc" style="left:370px; top:250px; width:1180px">
+      <div class="tapa"><div class="pantalla" style="height:715px">
+        <img id="e5-img1" src="../img/tecnico-pc.jpg" alt="">
+        <img id="e5-img2" src="../img/editor-pc.jpg" alt="" style="opacity:0">
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <div class="burbuja" id="e5-b1" style="left:1460px; top:330px">Páginas de canales<small>Sin scroll: ‹ › o deslizar</small></div>
+    <div class="burbuja" id="e5-b2" style="left:110px; top:860px">Toca un canal<small>Entrada, gate, EQ y compresor</small></div>
+    <div class="burbuja" id="e5-b3" style="left:1450px; top:820px">Barra de canales<small>Salta de uno a otro sin cerrar</small></div>
+  </section>
+
+  <!-- 6. Herramientas -->
+  <section class="esc" id="e6">
+    <div class="ab" style="left:150px; top:96px">
+      <div class="eti">En pleno directo</div>
+      <h2 style="font-size:76px; margin-top:20px">Herramientas para el servicio.</h2>
+    </div>
+    <div class="tarjeta" id="e6-c1" style="left:150px; top:270px; width:780px"><div class="foto"><img src="../img/acoples.jpg" alt=""></div><div class="pie"><b>Detector de acoples</b><span>Encuentra y recorta la frecuencia que pita.</span></div></div>
+    <div class="tarjeta" id="e6-c2" style="left:990px; top:270px; width:780px"><div class="foto"><img src="../img/mensajes.jpg" alt=""></div><div class="pie"><b>Mensajes a los músicos</b><span>Aparecen en grande en su pantalla.</span></div></div>
+    <div class="tarjeta" id="e6-c3" style="left:150px; top:270px; width:780px"><div class="foto"><img src="../img/ganancia.jpg" alt=""></div><div class="pie"><b>Asistente de ganancia</b><span>Propone la ganancia de cada entrada.</span></div></div>
+    <div class="tarjeta" id="e6-c4" style="left:990px; top:270px; width:780px"><div class="foto"><img src="../img/escenas.jpg" alt=""></div><div class="pie"><b>Escenas e historial</b><span>Guarda la mezcla y deshace errores.</span></div></div>
+  </section>
+
+  <!-- 7. Servidor -->
+  <section class="esc" id="e7">
+    <div class="ab" style="left:150px; top:96px">
+      <div class="eti">El servidor</div>
+      <h2 style="font-size:76px; margin-top:20px">Arranca solo con Windows.</h2>
+    </div>
+    <div class="ventana" id="e7-win" style="left:150px; top:290px; width:1120px">
+      <div class="titulo"><i></i><i></i><i></i><span>Monitores XR18 · Servidor</span></div>
+      <img src="../img/servidor.jpg" alt="">
+    </div>
+    <div class="llamada" id="e7-c1" style="left:1340px; top:360px"><span class="num">1</span>Dirección y QR<br>para entrar</div>
+    <div class="llamada" id="e7-c2" style="left:1340px; top:560px"><span class="num">2</span>Consola y equipos<br>conectados</div>
+    <div class="llamada" id="e7-c3" style="left:1340px; top:760px"><span class="num">3</span>Si se cae,<br>se vuelve a levantar</div>
+  </section>
+
+  <!-- 8. Actualizaciones -->
+  <section class="esc" id="e8">
+    <div class="ab" style="left:150px; top:200px; width:760px">
+      <div class="eti">Actualizaciones</div>
+      <h2 style="font-size:80px; margin-top:24px; line-height:1.05">Mejoras desde GitHub, cuando tú digas.</h2>
+      <p class="txt" style="margin-top:40px">Nunca se instala sola en mitad del servicio.<br>Y si algo falla, vuelve a la versión anterior.</p>
+    </div>
+    <div class="aviso" id="e8-av" style="left:1060px; top:270px">
+      <small>Nueva versión disponible en GitHub</small>
+      <h3>Versión 1.1.0</h3>
+      <p>Tienes la 1.0.0</p>
+      <div class="notas">· Nuevas herramientas para el técnico<br>· Mejoras en la vista del servidor</div>
+      <div class="btns"><span>Más tarde</span><span class="pri" id="e8-btn">Actualizar ahora</span></div>
+      <div class="estado" id="e8-s1" style="opacity:0"><div><div class="gira" id="e8-gira"></div>Reiniciando…<small>Las pantallas se recargan solas</small></div></div>
+      <div class="estado" id="e8-s2" style="opacity:0"><div><div class="check">✓</div>Versión 1.1.0 lista<small>La consola nunca dejó de sonar</small></div></div>
+    </div>
+    <div class="dedo" id="e8-dedo" style="opacity:0"></div>
+  </section>
+
+  <!-- 9. Cierre -->
+  <section class="esc" id="e9">
+    <div class="ab" style="left:0; right:0; top:330px; text-align:center">
+      <h1 id="e9-h" style="font-size:130px">Monitores XR18</h1>
+      <p class="txt" id="e9-p" style="margin-top:34px; font-size:40px">Instala, conecta la Wi-Fi y que cada uno se escuche bien.</p>
+      <p class="txt" id="e9-m" style="margin-top:70px; font-size:32px; color:var(--barro-o)">El manual completo está debajo de este video ↓</p>
+    </div>
+  </section>
+
+  <div id="barra"></div>
+</div>
+<script src="qr.js"></script>
+<script>
+'use strict';
+// ---- Utilidades de animación
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const E = {
+  lin: (x) => x,
+  out: (x) => 1 - (1 - x) ** 3,
+  inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2),
+  back: (x) => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; },
+};
+const p = (t, a, b, e = E.out) => e(clamp((t - a) / (b - a)));
+const mix = (a, b, k) => a + (b - a) * k;
+// Aparece subiendo un poco (k: 0→1)
+function entra(el, k, dy = 40) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; }
+
+// ---- Escenas: [id, inicio, fin, dibujar(t local, duración)]
+const ESCENAS = [];
+const escena = (id, a, b, f) => ESCENAS.push({ el: $(id), a, b, f });
+
+// 1. Título con faders que suben
+const fad = $('e1-fad');
+const FAD = [0.62, 0.38, 0.75, 0.5, 0.85, 0.44];
+fad.innerHTML = FAD.map((_, i) => `<div style="position:absolute; left:${i * 100 + 30}px; top:0; width:6px; height:520px; border-radius:3px; background:#d9d5ca"></div>
+  <div class="fk" style="position:absolute; left:${i * 100 + 3}px; width:60px; height:30px; border-radius:9px; background:${i === 4 ? '#d97757' : '#1f1e1d'}"></div>`).join('');
+const knobs = [...fad.querySelectorAll('.fk')];
+escena('e1', 0, 7.2, (t) => {
+  entra($('e1-eti'), p(t, 0.2, 1.0));
+  entra($('e1-h'), p(t, 0.4, 1.4), 60);
+  entra($('e1-p'), p(t, 1.1, 2.0));
+  knobs.forEach((k, i) => {
+    const sube = p(t, 0.6 + i * 0.18, 2.2 + i * 0.18, E.back);
+    const vive = Math.sin((t + i * 0.7) * 1.6) * 0.04 * p(t, 2.6, 3.4);
+    k.style.top = (520 - 30) * (1 - (FAD[i] * sube + vive)) + 'px';
+  });
+  fad.style.opacity = p(t, 0.3, 1.0);
+});
+
+// 2. Diagrama: consola → PC → móviles, con paquetes que viajan
+const lineas = ['e2-l1', 'e2-l2', 'e2-l3', 'e2-l4'].map($);
+lineas.forEach((l) => { const L = l.getTotalLength(); l.dataset.L = L; });
+const pk = $('e2-pk');
+pk.innerHTML = Array.from({ length: 10 }, () => '<circle r="9"/>').join('');
+const paquetes = [...pk.children];
+escena('e2', 7.2, 16.4, (t) => {
+  const pop = (id, a) => { const k = p(t, a, a + 0.7, E.back); const el = $(id); el.style.opacity = clamp(k * 1.5); el.style.transformOrigin = 'center'; el.style.transformBox = 'fill-box'; el.style.transform = `scale(${0.6 + 0.4 * k})`; };
+  pop('e2-n1', 0.4); pop('e2-n2', 1.4); pop('e2-n3', 2.6);
+  $('e2-t3').style.opacity = p(t, 2.9, 3.6);
+  lineas.forEach((l, i) => {
+    const k = p(t, i === 0 ? 1.1 : 2.2 + i * 0.15, (i === 0 ? 2.0 : 3.0 + i * 0.15), E.inOut);
+    l.style.opacity = k > 0 ? 1 : 0;
+    l.style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`;
+  });
+  paquetes.forEach((c, j) => {
+    const linea = lineas[j % 4], L = +linea.dataset.L;
+    const ida = j % 2 === 0;
+    const fase = ((t - 3.4) * 0.45 + j * 0.37) % 1;
+    const vis = t > 3.4 ? 1 : 0;
+    const pt = linea.getPointAtLength((ida ? fase : 1 - fase) * L);
+    c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+    c.style.opacity = vis * Math.sin(Math.PI * fase);
+  });
+});
+
+// 3. Entrar: escribir mezcla.local/ y QR
+const qrBox = $('e3-qrimg');
+qrBox.insertAdjacentHTML('beforeend', XRQR.svg('http://192.168.1.105/', { tam: 230 }));
+const URL_TXT = 'mezcla.local/';
+escena('e3', 16.4, 26.6, (t) => {
+  entra($('e3-movil'), p(t, 0.2, 1.2), 80);
+  const n = Math.floor(clamp((t - 1.5) / 2.2) * URL_TXT.length);
+  $('e3-url').textContent = URL_TXT.slice(0, n);
+  $('e3-cur').style.opacity = t < 4.2 ? (Math.floor(t * 2.4) % 2 ? 0.2 : 1) : 0;
+  $('e3-blanco').style.opacity = 1 - p(t, 4.3, 5.0);
+  const img = $('e3-img'); img.style.top = '132px'; img.style.width = '100%';
+  entra($('e3-qr'), p(t, 5.2, 6.2));
+  $('e3-scan').style.top = (12 + (Math.sin((t - 5.2) * 2.2) * 0.5 + 0.5) * 230) + 'px';
+  $('e3-scan').style.opacity = t > 5.6 ? 1 : 0;
+});
+
+// 4. Músicos: arrastrar un fader y recibir un mensaje
+escena('e4', 26.6, 38.8, (t) => {
+  entra($('e4-movil'), p(t, 0.1, 1.0), 80);
+  ['e4-i1', 'e4-i2', 'e4-i3', 'e4-i4'].forEach((id, i) => entra($(id), p(t, 0.6 + i * 1.6, 1.4 + i * 1.6), 30));
+  // resaltar la fila de un canal mientras se explica el arrastre
+  const vis = p(t, 2.6, 3.2) * (1 - p(t, 6.6, 7.2));
+  const fila = $('e4-fila');
+  fila.style.opacity = vis;
+  fila.style.boxShadow = `0 0 0 ${8 + 6 * (0.5 + 0.5 * Math.sin(t * 5))}px rgba(217,119,87,.18)`;
+  entra($('e4-bur'), vis, 16);
+  $('e4-bur').style.opacity = vis;
+  $('e4-img2').style.opacity = p(t, 7.4, 8.0);
+});
+
+// 5. Técnico: mesa por páginas → editor de canal
+escena('e5', 38.8, 50.6, (t) => {
+  entra($('e5-pc'), p(t, 0.1, 1.1), 80);
+  const z = p(t, 1.0, 5.2, E.inOut);
+  const i1 = $('e5-img1');
+  i1.style.transform = `scale(${mix(1, 1.08, z)}) translate(${mix(0, -20, z)}px, 0)`;
+  $('e5-img2').style.opacity = p(t, 5.6, 6.3);
+  $('e5-img2').style.transform = `scale(${mix(1.06, 1, p(t, 5.6, 10, E.out))})`;
+  entra($('e5-b1'), p(t, 1.6, 2.4) * (1 - p(t, 5.2, 5.6)), 20);
+  entra($('e5-b2'), p(t, 3.2, 4.0) * (1 - p(t, 5.2, 5.6)), 20);
+  entra($('e5-b3'), p(t, 7.0, 7.8), 20);
+});
+
+// 6. Herramientas: dos parejas de tarjetas
+escena('e6', 50.6, 59.4, (t) => {
+  const a = p(t, 0.2, 1.0), b = p(t, 0.6, 1.4), fuera = p(t, 4.2, 4.8);
+  const c = p(t, 4.7, 5.5), d = p(t, 5.1, 5.9);
+  entra($('e6-c1'), a * (1 - fuera), 60); entra($('e6-c2'), b * (1 - fuera), 60);
+  entra($('e6-c3'), c, 60); entra($('e6-c4'), d, 60);
+});
+
+// 7. Servidor
+escena('e7', 59.4, 67.2, (t) => {
+  entra($('e7-win'), p(t, 0.1, 1.1), 80);
+  ['e7-c1', 'e7-c2', 'e7-c3'].forEach((id, i) => entra($(id), p(t, 1.4 + i * 1.3, 2.1 + i * 1.3), 24));
+});
+
+// 8. Actualizaciones: aviso → pulsar → reiniciando → listo
+escena('e8', 67.2, 75.4, (t) => {
+  const av = $('e8-av');
+  const k = p(t, 0.5, 1.3, E.back);
+  av.style.opacity = clamp(k * 1.4); av.style.transform = `translateY(${(1 - k) * 60}px)`;
+  const d = $('e8-dedo');
+  const llega = p(t, 2.0, 3.0, E.inOut);
+  d.style.opacity = p(t, 1.8, 2.1) * (1 - p(t, 3.6, 3.9));
+  d.style.left = mix(1700, 1563, llega) + 'px';
+  d.style.top = mix(820, 575, llega) + 'px';
+  const pulsa = t > 3.0 && t < 3.3;
+  d.style.transform = `scale(${pulsa ? 0.8 : 1})`;
+  $('e8-btn').style.filter = pulsa ? 'brightness(.85)' : 'none';
+  $('e8-s1').style.opacity = p(t, 3.4, 3.7) * (1 - p(t, 5.4, 5.7));
+  $('e8-gira').style.transform = `rotate(${t * 360}deg)`;
+  $('e8-s2').style.opacity = p(t, 5.5, 5.9);
+});
+
+// 9. Cierre
+escena('e9', 75.4, 81.5, (t) => {
+  entra($('e9-h'), p(t, 0.3, 1.3), 50);
+  entra($('e9-p'), p(t, 0.9, 1.8));
+  entra($('e9-m'), p(t, 1.8, 2.6));
+});
+
+const DURACION = 81.5;
+const FUNDIDO = 0.55;
+
+// Dibuja el instante t (segundos). Lo usa la grabación fotograma a fotograma.
+function verFotograma(t) {
+  for (const s of ESCENAS) {
+    const dentro = t >= s.a - 0.001 && t <= s.b + 0.001;
+    s.el.style.display = dentro ? '' : 'none';
+    if (!dentro) continue;
+    const local = t - s.a, dur = s.b - s.a;
+    const ini = s.a === 0 ? 1 : p(local, 0, FUNDIDO, E.inOut);
+    const fin = s.b >= DURACION ? 1 : 1 - p(local, dur - FUNDIDO, dur, E.inOut);
+    s.el.style.opacity = Math.min(ini, fin);
+    s.f(local, dur);
+  }
+  $('barra').style.width = (t / DURACION) * 100 + '%';
+}
+window.verFotograma = verFotograma;
+window.DURACION = DURACION;
+
+// Encajar 1920×1080 en la ventana
+function encajar() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const e = $('escenario');
+  e.style.transform = `scale(${s})`; e.style.left = (innerWidth - 1920 * s) / 2 + 'px'; e.style.top = (innerHeight - 1080 * s) / 2 + 'px';
+}
+addEventListener('resize', encajar);
+encajar();
+
+// Reproducción en vivo (si no se está grabando). ?t=40 empieza en el segundo 40.
+if (!location.search.includes('grabar')) {
+  const desde = Number(new URLSearchParams(location.search).get('t')) || 0;
+  const t0 = performance.now() - desde * 1000;
+  const bucle = (ahora) => { verFotograma(((ahora - t0) / 1000) % DURACION); requestAnimationFrame(bucle); };
+  requestAnimationFrame(bucle);
+} else { document.body.classList.add('grabando'); verFotograma(0); }
+</script>
+</body>
+</html>
