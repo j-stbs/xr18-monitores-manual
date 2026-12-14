@@ -220,6 +220,7 @@
         <li><b>Grupos de mute</b>: botones 1–4 junto a las páginas. Un canal silenciado por un grupo se ve atenuado.</li>
         <li><b>Aviso de saturación</b>: si un canal o una salida llega al máximo, aparece un <b>⚠</b> en la tira y en su página durante 15 segundos.</li>
         <li><b>Compacta</b> estrecha las tiras para que quepan más, y ⛶ pone la página a pantalla completa.</li>
+        <li>Faders y mandos solo se mueven <b>tocándolos o arrastrándolos</b>. La rueda del ratón y el deslizamiento con dos dedos en el trackpad no cambian nada, para evitar toques sin querer.</li>
       </ul>
       <figure><img src="img/alerta-mute.jpg" alt="Aviso de saturación y grupos de mute" loading="lazy"><figcaption>Saturación (⚠ en Caja) y grupo de mute activo.</figcaption></figure>
     </section>
@@ -235,10 +236,20 @@
         <tr><td><b>Gate</b></td><td>Puerta de ruido con su gráfica y el nivel en vivo.</td></tr>
         <tr><td><b>EQ</b></td><td>4 bandas: arrastra los puntos de colores. <b>Analizador</b> muestra el espectro del canal y marca las resonancias. <b>EQ 1 / EQ 2</b> guarda dos ecualizaciones por canal, por ejemplo «Pastor» y «Ana» con el mismo micrófono.</td></tr>
         <tr><td><b>Compresor</b></td><td>Umbral, ratio, ataque, relajación… con gráfica de transferencia.</td></tr>
-        <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voz cantada, coros, habla) y pulsa <i>Escuchar</i> mientras cantan. Propone paso alto, EQ y compresor. Aplicas lo que quieras y se puede deshacer.</td></tr>
+        <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voz cantada, coros, voz hablada) y pulsa <i>Escuchar</i> mientras cantan o hablan. Propone paso alto, EQ y compresor, y eliges si va a <b>EQ 1</b> o <b>EQ 2</b>. Aplicas lo que quieras y se puede deshacer. Más abajo, <a href="#asistente-habla">el asistente con voz hablada</a>.</td></tr>
         <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si va a Main LR.</td></tr>
       </table>
-      <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
+      <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre (hasta 16 letras) y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
+      <h3 id="asistente-habla">Asistente con voz hablada (predicación, avisos)</h3>
+      <p>Con el perfil <b>Voz hablada</b>, el asistente busca sobre todo que se <b>entienda</b> lo que se dice. Escucha 12 segundos: pide a la persona que hable con normalidad, con pausas entre frases y sin música de fondo.</p>
+      <ul>
+        <li><b>Mide la sala</b> en las pausas: cuánto baja el sonido entre frases y lo rápido que se apaga. Muestra si la sala es <i>seca</i>, <i>con algo de reverberación</i> o <i>muy reverberante</i>, con una barra por banda (rojo: esa zona se emborrona).</li>
+        <li>Si la sala es reverberante, sube un poco el paso alto, quita más graves-medios («barro y sala»), refuerza la zona de 2–4 kHz y alarga la relajación del compresor.</li>
+        <li>El <b>paso alto</b> se coloca justo por debajo de donde empieza la voz, para quitar los golpes de aire de la P y la B. Si aún se oyen, súbelo de 10 en 10 Hz o pon un antipop.</li>
+        <li>Puede proponer un <b>expansor suave</b> que baja el canal entre palabras. Llega desmarcado: márcalo si quieres probarlo y, si corta finales de palabra, baja su umbral.</li>
+        <li>Si dice «Sala: no se pudo medir», faltaron pausas claras o había música. El resto de la propuesta sigue siendo válida.</li>
+      </ul>
+      <p><b>Aplicar en EQ 1 / EQ 2</b>: la curva (bandas y paso alto) va a la EQ que elijas. Si no es la que suena, se activa al aplicar y la otra queda guardada. El compresor y el expansor son del canal, los mismos para las dos. <b>Deshacer</b> deja todo como estaba, también la EQ que sonaba.</p>
       <div class="dos">
         <figure><img src="img/eq-resonancias.jpg" alt="Resonancias detectadas en la EQ" loading="lazy"><figcaption>Resonancias detectadas: «Cortar −5 dB» coloca una banda estrecha.</figcaption></figure>
         <figure><img src="img/dca.jpg" alt="Página de DCA" loading="lazy"><figcaption>DCA en la capa Principal.</figcaption></figure>
@@ -272,7 +283,8 @@
       <ul>
         <li><b>Situación</b>: <i>Prueba de sonido</i> (sin música, más sensible) o <i>En vivo</i> (más exigente).</li>
         <li><b>Modo</b>: <i>Proponer</i> (confirmas cada corte) o <i>Automático</i>.</li>
-        <li><b>Antes del servicio</b>: sin música, sube poco a poco una salida hasta que acople. El detector corta y tú sigues subiendo hasta tener margen. Repite salida por salida.</li>
+        <li><b>Antes del servicio</b>: sin música, sube poco a poco una salida hasta que acople. El detector corta y tú sigues subiendo. Repite salida por salida.</li>
+        <li>Para tras <b>3 o 4 cortes</b> por salida y después trabaja unos <b>6 dB por debajo</b> del punto de acople. Más cortes ganan muy poco y dejan la voz hueca; justo en el límite, la voz suena metálica aunque no llegue a pitar.</li>
         <li>Desactiva las mezclas de in-ears: no acoplan por el aire, y así las demás se revisan más a menudo.</li>
         <li>No abras el analizador (RTA) en la app oficial mientras el detector está activo: los dos se pelean por él.</li>
       </ul>
@@ -291,7 +303,7 @@
         <li>ganancia y 48V (desmarcado por defecto, por seguridad);</li>
         <li>los grupos de la app.</li>
       </ul>
-      <p>Antes de cargar, se guarda sola una copia «Antes de cargar…» para poder volver atrás.</p>
+      <p>Antes de cargar, se guarda sola una copia «Antes de cargar…» para poder volver atrás. Después de cargar, la app vuelve a leer la consola, reenvía lo que no haya llegado y lo indica en el registro de la vista del servidor.</p>
       <figure><img src="img/escenas.jpg" alt="Escenas" loading="lazy"></figure>
       <div class="nota"><b>Ojo.</b> Son escenas de esta app. No son los snapshots internos de la XR18 ni los archivos de X AIR Edit.</div>
     </section>
@@ -361,6 +373,17 @@
       </details>
       <details><summary>Algo pita y no encuentro qué</summary>
         <p>Abre <b>Acoples</b>, activa Main LR y las mezclas de cuñas en modo <i>Proponer</i>. El detector señalará la salida y la frecuencia. Mientras tanto, baja un poco esa salida.</p>
+      </details>
+      <details><summary>Acopla antes de llegar al volumen que necesito</summary>
+        <p>El detector de acoples gana unos pocos dB. Lo que da margen de verdad es la colocación, por este orden:</p>
+        <ul>
+          <li><b>Micrófono cerca de la boca.</b> Cada vez que se reduce la distancia a la mitad se ganan unos 6 dB. Un micrófono de diadema para quien predica da mucho más margen que uno de atril a un palmo.</li>
+          <li><b>Altavoces por delante de los micrófonos</b>, elevados y apuntando a la gente, no a paredes ni al techo. La parte trasera del micrófono, la que capta menos, hacia el altavoz o el monitor más cercano.</li>
+          <li><b>Solo los micrófonos que se usan, abiertos.</b> Cada vez que se duplica el número de micrófonos abiertos se pierden unos 3 dB. Durante la predicación, silencia las voces con un grupo de mute.</li>
+          <li><b>Cuidado con los monitores de suelo</b>: muchas veces el acople sale por ahí. Activa esa mezcla en el detector para comprobarlo.</li>
+          <li><b>Sala sin tratar</b>: cortinas gruesas o paneles en la pared de detrás de quien habla y en la que reciben los altavoces ayudan mucho. Con la sala llena hay más margen que en la prueba con la sala vacía.</li>
+          <li>Subir el equipo o la salida de la consola es lo mismo para el acople: cuenta la ganancia total. Si al fondo no se entiende, mejor un altavoz de refuerzo más cerca de esas filas que subir los principales.</li>
+        </ul>
       </details>
       <details><summary>No aparecen versiones nuevas</summary>
         <p>Hace falta internet en el PC y un token válido (ver <a href="#actualizar">Actualizaciones</a>). La vista del servidor muestra el motivo en <i>Actualizaciones</i>.</p>
