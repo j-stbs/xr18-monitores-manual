@@ -105,6 +105,7 @@
     <a href="#musicos">Para los músicos</a>
     <a href="#tecnico">Para el técnico</a>
     <a href="#editor">Editor de canal</a>
+    <a href="#salidas">Salidas y efectos</a>
     <a href="#herramientas">Herramientas</a>
     <a href="#acoples">Acoples</a>
     <a href="#escenas">Escenas</a>
@@ -235,7 +236,7 @@
         <tr><td><b>Entrada</b></td><td>Ganancia, 48V, polaridad, paso alto y un medidor grande. Deja los picos entre −18 y −6 dB.</td></tr>
         <tr><td><b>Gate</b></td><td>Puerta de ruido con su gráfica y el nivel en vivo.</td></tr>
         <tr><td><b>EQ</b></td><td>4 bandas: arrastra los puntos de colores. <b>Analizador</b> muestra el espectro del canal y marca las resonancias. <b>EQ 1 / EQ 2</b> guarda dos ecualizaciones por canal, por ejemplo «Voz principal» y «Ana» con el mismo micrófono.</td></tr>
-        <tr><td><b>Compresor</b></td><td>Umbral, ratio, ataque, relajación… con gráfica de transferencia.</td></tr>
+        <tr><td><b>Compresor</b></td><td>Umbral, ratio, ataque, relajación… con gráfica de transferencia. También detección, señal de control (sidechain) con su filtro, e <b>inserción de un efecto</b> en el canal (por ejemplo un de-esser en la voz).</td></tr>
         <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voz cantada, coros, voz hablada) y pulsa <i>Escuchar</i> mientras cantan o hablan. Propone paso alto, EQ y compresor, y eliges si va a <b>EQ 1</b> o <b>EQ 2</b>. Aplicas lo que quieras y se puede deshacer. Más abajo, <a href="#asistente-habla">el asistente con voz hablada</a>.</td></tr>
         <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si va a Main LR.</td></tr>
       </table>
@@ -254,6 +255,34 @@
         <figure><img src="img/eq-resonancias.jpg" alt="Resonancias detectadas en la EQ" loading="lazy"><figcaption>Resonancias detectadas: «Cortar −5 dB» coloca una banda estrecha.</figcaption></figure>
         <figure><img src="img/dca.jpg" alt="Página de DCA" loading="lazy"><figcaption>DCA en la capa Principal.</figcaption></figure>
       </div>
+    </section>
+
+    <section id="salidas">
+      <div class="eti">Técnico</div>
+      <h2>Salidas y efectos</h2>
+      <p>Lo mismo que en X AIR Edit para las salidas y los efectos de la consola, sin salir de la app.</p>
+      <h3>Editor de salidas (Main LR y mezclas 1–6)</h3>
+      <p>Toca el nombre de <b>Main LR</b> o de una mezcla en la capa Principal, o usa <b>Herramientas → Salidas</b>. Cambia de salida con ‹ › o <kbd>←</kbd> <kbd>→</kbd>. A la izquierda quedan su fader, su medidor, M y S; arriba, el nombre y el color de la mezcla.</p>
+      <table class="tabla">
+        <tr><th>Pestaña</th><th>Qué hay</th></tr>
+        <tr><td><b>EQ</b></td><td><b>Paramétrica</b> de 6 bandas con curva y <b>Analizador</b> (lo que sale por esa salida). Las bandas que puso el <a href="#acoples">detector de acoples</a> se marcan como muescas. O bien <b>Gráfica</b> o <b>TrueEQ</b> de 31 bandas: arrastra cada barra; doble clic la deja a 0 dB. TrueEQ corrige la interacción entre bandas vecinas, así que la curva sale como la dibujas.</td></tr>
+        <tr><td><b>Compresor</b></td><td>El mismo que en los canales: útil como limitador en el Main o en los in-ears.</td></tr>
+        <tr><td><b>Inserción</b></td><td>Pone un efecto (FX 1–4) en medio de la salida, por ejemplo un GEQ de la consola o un limitador. <b>Abrir el efecto</b> lleva a sus ajustes.</td></tr>
+      </table>
+      <figure><img src="img/salidas.jpg" alt="Editor de salidas con la EQ paramétrica y el analizador" loading="lazy"><figcaption>EQ de una mezcla con el analizador: se ve qué zona sobra antes de tocar.</figcaption></figure>
+      <div class="nota"><b>Detector de acoples.</b> Solo puede poner muescas en salidas con la EQ <b>paramétrica</b>. Si pasas una salida a gráfica o TrueEQ, esa salida queda sin protección automática.</div>
+      <h3>Efectos (FX 1–4)</h3>
+      <p>Toca el nombre de un retorno o de un envío de FX, o usa <b>Herramientas → Efectos</b>. Arriba eliges FX 1–4 (con la abreviatura de cada efecto) y su nombre.</p>
+      <ul>
+        <li><b>Efecto</b>: los 61 tipos de la XR18 (reverbs, retardos, modulación, ecualizadores, dinámica…). Al cambiarlo, la consola pone los ajustes de fábrica de ese efecto; la app pide confirmación.</li>
+        <li><b>Ajustes</b>: cada parámetro con su nombre y su unidad (ms, Hz, dB, %). En los ecualizadores gráficos, barras de 31 bandas como en las salidas.</li>
+        <li><b>Envío (master)</b> y <b>Envío ON</b>: el volumen general que llega al efecto. Cuánto manda cada canal se ajusta eligiendo «FX 1 · …» (el efecto que sea) en el selector de capas de arriba.</li>
+        <li>El fader de la izquierda es el <b>retorno</b>: lo que se oye del efecto en la mezcla.</li>
+        <li>Si el efecto está <b>insertado</b> en un canal o una salida, lo avisa: entonces ya no sirve como envío.</li>
+      </ul>
+      <figure><img src="img/efectos.jpg" alt="Editor de efectos" loading="lazy"><figcaption>FX 1 con una reverb de sala: tipo, envío, retorno y sus ajustes.</figcaption></figure>
+      <p>Las escenas guardan también el procesado de las salidas y los efectos (partes «Procesado de las salidas» y «Efectos»).</p>
+      <div class="nota"><b>Antes de usarlo en un servicio</b>, ejecuta las pruebas con la consola: comprueban que cada ajuste de los efectos tiene el formato que espera tu XR18.</div>
     </section>
 
     <section id="herramientas">
@@ -310,7 +339,8 @@
         <li>Main LR;</li>
         <li>mezclas de monitores;</li>
         <li>procesado de canales;</li>
-        <li>EQ de salidas;</li>
+        <li>procesado de las salidas (EQ, EQ gráfica, compresor e inserción);</li>
+        <li>efectos (tipo y ajustes de FX 1–4);</li>
         <li>ganancia y 48V (desmarcado por defecto, por seguridad);</li>
         <li>el ruteo Ultranet;</li>
         <li>los grupos de la app.</li>
