@@ -218,12 +218,14 @@
         <li>El selector de arriba elige qué controlan los faders: <b>Principal (LR)</b>, cada <b>Mezcla 1–6</b> o cada <b>FX 1–4</b>. Así ajustas también la mezcla de un músico desde la mesa.</li>
         <li>Los canales van por <b>páginas</b>: cambia con ‹ ›, deslizando, con las flechas del teclado o tocando el nombre de un grupo. <b>Todos</b> muestra toda la mesa en una sola pantalla.</li>
         <li>Cada tira tiene <b>M</b> (mute), <b>S</b> (solo) y panorama. En la capa Principal están además los buses, los envíos de FX y los <b>DCA</b>.</li>
-        <li><b>Grupos de mute</b>: botones 1–4 junto a las páginas. Un canal silenciado por un grupo se ve atenuado.</li>
+        <li><b>Grupos de mute</b>: botones 1–4 junto a las páginas. Toca <b>Mute</b>, a su izquierda, para poner nombre a cada grupo y elegir qué canales calla: cada canal es un botón que se marca o desmarca. Un canal silenciado por un grupo se ve atenuado.</li>
+        <li><b>DCA</b>: toca el nombre de un DCA para cambiar su nombre y color y elegir qué canales controla, igual, con un botón por canal.</li>
         <li><b>Aviso de saturación</b>: si un canal o una salida llega al máximo, aparece un <b>⚠</b> en la tira y en su página durante 15 segundos.</li>
         <li><b>Compacta</b> estrecha las tiras para que quepan más, y ⛶ pone la página a pantalla completa.</li>
         <li>Faders y mandos solo se mueven <b>tocándolos o arrastrándolos</b>. La rueda del ratón y el deslizamiento con dos dedos en el trackpad no cambian nada, para evitar toques sin querer.</li>
       </ul>
       <figure><img src="img/alerta-mute.jpg" alt="Aviso de saturación y grupos de mute" loading="lazy"><figcaption>Saturación (⚠ en Caja) y grupo de mute activo.</figcaption></figure>
+      <figure><img src="img/dca-canales.jpg" alt="Canales de un DCA" loading="lazy"><figcaption>Al tocar un DCA: nombre, color y un botón por canal. Los grupos de mute (botón «Mute») funcionan igual.</figcaption></figure>
     </section>
 
     <section id="editor">
@@ -275,12 +277,15 @@
       <p>Toca el nombre de un retorno o de un envío de FX, o usa <b>Herramientas → Efectos</b>. Arriba eliges FX 1–4 (con la abreviatura de cada efecto) y su nombre.</p>
       <ul>
         <li><b>Efecto</b>: los 61 tipos de la XR18 (reverbs, retardos, modulación, ecualizadores, dinámica…). Al cambiarlo, la consola pone los ajustes de fábrica de ese efecto; la app pide confirmación.</li>
-        <li><b>Ajustes</b>: cada parámetro con su nombre y su unidad (ms, Hz, dB, %). En los ecualizadores gráficos, barras de 31 bandas como en las salidas.</li>
+        <li><b>El aparato</b>: cada efecto se ve como el frente de un equipo de rack. Las <b>perillas</b> se giran arrastrando arriba o abajo y muestran su valor con unidad (ms, Hz, dB, %); los interruptores llevan un LED.</li>
+        <li><b>¿Está funcionando?</b> Los LED <b>Entrada</b> y <b>Salida</b> se encienden cuando entra señal al efecto y cuando sale de él, con sus medidores a los lados.</li>
+        <li><b>La pantalla</b> dibuja lo que hace el efecto: la cola de la reverb (predelay y decaimiento), los ecos del retardo bajando con la realimentación, la onda de la modulación a su velocidad, el rotor del Leslie o los semitonos del pitch. En los demás muestra la entrada y la salida de los últimos segundos; en compresores y de-esser, cuánto baja la salida respecto a la entrada.</li>
+        <li>En los ecualizadores gráficos, barras de 31 bandas como en las salidas.</li>
         <li><b>Envío (master)</b> y <b>Envío ON</b>: el volumen general que llega al efecto. Cuánto manda cada canal se ajusta eligiendo «FX 1 · …» (el efecto que sea) en el selector de capas de arriba.</li>
         <li>El fader de la izquierda es el <b>retorno</b>: lo que se oye del efecto en la mezcla.</li>
-        <li>Si el efecto está <b>insertado</b> en un canal o una salida, lo avisa: entonces ya no sirve como envío.</li>
+        <li>Si el efecto está <b>insertado</b> en un canal o una salida, lo avisa (y el aparato lo indica con «Insertado»): entonces ya no sirve como envío.</li>
       </ul>
-      <figure><img src="img/efectos.jpg" alt="Editor de efectos" loading="lazy"><figcaption>FX 1 con una reverb de sala: tipo, envío, retorno y sus ajustes.</figcaption></figure>
+      <figure><img src="img/efectos.jpg" alt="Editor de efectos" loading="lazy"><figcaption>FX 1 con una reverb de sala: la pantalla dibuja la cola y los LED muestran que entra y sale señal.</figcaption></figure>
       <p>Las escenas guardan también el procesado de las salidas y los efectos (partes «Procesado de las salidas» y «Efectos»).</p>
       <div class="nota"><b>Antes de usarlo en un servicio</b>, ejecuta las pruebas con la consola: comprueban que cada ajuste de los efectos tiene el formato que espera tu XR18.</div>
     </section>
