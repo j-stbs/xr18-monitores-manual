@@ -235,14 +235,39 @@
       <figure><img src="img/editor-pc.jpg" alt="Editor de canal con EQ y analizador" loading="lazy"><figcaption>EQ con el analizador detrás. Los picos en rojo se pueden cortar con un toque.</figcaption></figure>
       <table class="tabla">
         <tr><th>Pestaña</th><th>Qué hay</th></tr>
-        <tr><td><b>Entrada</b></td><td>Ganancia, 48V, polaridad, paso alto y un medidor grande. Deja los picos entre −18 y −6 dB.</td></tr>
+        <tr><td><b>Entrada</b></td><td>Ganancia, 48V, polaridad, paso alto y un medidor grande. Deja los picos entre −18 y −6 dB. <b>Asistente de ganancia para este canal</b> mide mientras canta o toca fuerte y propone la ganancia.</td></tr>
         <tr><td><b>Gate</b></td><td>Puerta de ruido con su gráfica y el nivel en vivo.</td></tr>
         <tr><td><b>EQ</b></td><td>4 bandas: arrastra los puntos de colores. <b>Analizador</b> muestra el espectro del canal y marca las resonancias. <b>EQ 1 / EQ 2</b> guarda dos ecualizaciones por canal, por ejemplo «Voz principal» y «Ana» con el mismo micrófono.</td></tr>
         <tr><td><b>Compresor</b></td><td>Umbral, ratio, ataque, relajación… con gráfica de transferencia. También detección, señal de control (sidechain) con su filtro, e <b>inserción de un efecto</b> en el canal (por ejemplo un de-esser en la voz).</td></tr>
-        <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voz cantada, coros, voz hablada) y pulsa <i>Escuchar</i> mientras cantan o hablan. Propone paso alto, EQ y compresor, y eliges si va a <b>EQ 1</b> o <b>EQ 2</b>. Aplicas lo que quieras y se puede deshacer. Más abajo, <a href="#asistente-habla">el asistente con voz hablada</a>.</td></tr>
+        <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voces, batería o instrumentos; <a href="#asistente-instrumentos">ver la lista</a>) y pulsa <i>Escuchar</i> mientras cantan, hablan o tocan. Propone paso alto, EQ y compresor, y eliges si va a <b>EQ 1</b> o <b>EQ 2</b>. Aplicas lo que quieras y se puede deshacer. Más abajo, <a href="#asistente-guion">el guion y las indicaciones en vivo</a>. Más abajo, <a href="#asistente-habla">el asistente con voz hablada</a>.</td></tr>
         <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si va a Main LR.</td></tr>
       </table>
       <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre (hasta 16 letras) y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
+      <h3 id="asistente-instrumentos">Perfiles: voces e instrumentos</h3>
+      <p>El perfil se elige solo según el nombre del canal (por ejemplo <i>Kick</i> o <i>Bombo</i> → Bombo; <i>Keys</i> → Teclado; <i>Pastor</i> o <i>Speech</i> → Voz hablada). Si eliges otro, se recuerda para ese canal. Cada perfil parte de lo típico de ese instrumento y lo ajusta con lo que mide; es un punto de partida, y conviene escuchar antes de aplicar.</p>
+      <table class="tabla">
+        <tr><th>Perfil</th><th>Qué propone</th></tr>
+        <tr><td><b>Voz cantada, Coros, Voz hablada</b></td><td>Paso alto según la voz, quitar barro, resonancia, presencia o inteligibilidad, compresor. Con voz hablada, además, la sala (<a href="#asistente-habla">ver más abajo</a>).</td></tr>
+        <tr><td><b>Bombo</b></td><td>Paso alto a 30 Hz, quitar el sonido «a caja» (250–500 Hz), ataque o «click» (3–5 kHz), compresor que deja pasar el golpe, puerta desmarcada.</td></tr>
+        <tr><td><b>Caja</b></td><td>Paso alto a 80 Hz, cuerpo (200 Hz), resonancia o «ring», chasquido (4–5 kHz), compresor y puerta desmarcada.</td></tr>
+        <tr><td><b>Tom</b></td><td>Paso alto a 60 Hz, quitar el sonido «a caja» (300–700 Hz), ataque, compresor y puerta desmarcada.</td></tr>
+        <tr><td><b>Overheads / platos</b></td><td>Paso alto a 180 Hz, quitar barro, resonancia, brillo de los platos. Compresor desmarcado.</td></tr>
+        <tr><td><b>Bajo</b></td><td>Paso alto a 35 Hz, quitar barro (180–350 Hz), definición de las notas (900 Hz), compresor.</td></tr>
+        <tr><td><b>Guitarra eléctrica</b></td><td>Paso alto a 90 Hz, quitar barro, resonancia, chisporroteo de agudos (realzar o suavizar). Compresor desmarcado.</td></tr>
+        <tr><td><b>Guitarra acústica</b></td><td>Paso alto a 90 Hz, quitar el retumbe de la caja (100–250 Hz, donde suelen salir los acoples), resonancia, brillo de las cuerdas, compresor.</td></tr>
+        <tr><td><b>Teclado / piano</b></td><td>Paso alto a 40 Hz, quitar barro, resonancia, presencia. Compresor desmarcado.</td></tr>
+        <tr><td><b>Viento</b> (saxo, trompeta, flauta)</td><td>Paso alto a 120 Hz, quitar barro, resonancia, presencia, aire, compresor.</td></tr>
+      </table>
+      <p>En la batería, la <b>puerta</b> baja el sangrado de los demás tambores entre golpes. Llega desmarcada porque hay que probarla: si se come golpes suaves, baja su umbral en la pestaña Gate. Si entre golpes llega casi tanto sangrado como golpe, no se propone.</p>
+      <figure><img src="img/asistente-bombo.jpg" alt="Asistente con el perfil Bombo" loading="lazy"><figcaption>Perfil Bombo, elegido por el nombre del canal: qué tocar, la propuesta (paso alto, quitar el sonido «a caja», compresor) y la puerta desmarcada.</figcaption></figure>
+      <h3 id="asistente-guion">Guion e indicaciones en vivo</h3>
+      <ul>
+        <li><b>Qué decir o cantar</b>: antes de escuchar, el asistente muestra las frases que debe decir la persona (con voz hablada: cuatro frases cortas, con P y B para los golpes de aire, con S para las sibilantes, y una pausa entre ellas) o qué cantar (una estrofa y el estribillo; con coros, el estribillo juntos y una nota larga). Con instrumentos, qué tocar: en la batería, golpes sueltos y luego un ritmo; en el bajo, notas largas y la línea más fuerte; en guitarras y teclado, acordes y la parte más fuerte. Léeselas o enséñale la pantalla.</li>
+        <li><b>Cuenta atrás</b>: al pulsar <i>Escuchar</i> cuenta 3, 2, 1 y empieza. La frase que toca se ilumina mientras escucha, como un apuntador.</li>
+        <li><b>Indicaciones en vivo</b>: antes de empezar, si llega señal por el canal. Durante la escucha, si <b>satura</b> (que se aleje o baja la ganancia), si <b>no llega voz</b> o sonido (¿micrófono o cable conectado?, ¿canal correcto?), si <b>llega flojo</b> (que se acerque) o si va bien; con voz hablada, cuántas pausas ha detectado.</li>
+        <li><b>Calidad de la toma</b>: al terminar dice si fue buena o si conviene repetir (saturó, poca señal, floja o pocas pausas). <b>Ajustar ganancia</b> abre el asistente de ganancia solo para ese canal.</li>
+      </ul>
+      <figure><img src="img/asistente-guion.jpg" alt="Asistente escuchando con el guion" loading="lazy"><figcaption>Escuchando voz hablada: la frase que toca, iluminada, y la indicación en vivo («Bien, sigue así · Pausas: 2»).</figcaption></figure>
       <h3 id="asistente-habla">Asistente con voz hablada (predicación, avisos)</h3>
       <p>Con el perfil <b>Voz hablada</b>, el asistente busca sobre todo que se <b>entienda</b> lo que se dice. Escucha 12 segundos: pide a la persona que hable con normalidad, con pausas entre frases y sin música de fondo.</p>
       <ul>
@@ -267,10 +292,12 @@
       <p>Toca el nombre de <b>Main LR</b> o de una mezcla en la capa Principal, o usa <b>Herramientas → Salidas</b>. Cambia de salida con ‹ › o <kbd>←</kbd> <kbd>→</kbd>. A la izquierda quedan su fader, su medidor, M y S; arriba, el nombre y el color de la mezcla.</p>
       <table class="tabla">
         <tr><th>Pestaña</th><th>Qué hay</th></tr>
+        <tr><td><b>Envíos</b></td><td>Solo en las mezclas 1–6: cuánto manda cada canal, el aux y los retornos de FX a esa mezcla, con su medidor. Es lo mismo que ajusta el músico desde su móvil; si la mezcla es estéreo, también el panorama. «MUTE» señala un canal silenciado, que no llega a ninguna mezcla.</td></tr>
         <tr><td><b>EQ</b></td><td><b>Paramétrica</b> de 6 bandas con curva y <b>Analizador</b> (lo que sale por esa salida). Las bandas que puso el <a href="#acoples">detector de acoples</a> se marcan como muescas. O bien <b>Gráfica</b> o <b>TrueEQ</b> de 31 bandas: arrastra cada barra; doble clic la deja a 0 dB. TrueEQ corrige la interacción entre bandas vecinas, así que la curva sale como la dibujas.</td></tr>
         <tr><td><b>Compresor</b></td><td>El mismo que en los canales: útil como limitador en el Main o en los in-ears.</td></tr>
         <tr><td><b>Inserción</b></td><td>Pone un efecto (FX 1–4) en medio de la salida, por ejemplo un GEQ de la consola o un limitador. <b>Abrir el efecto</b> lleva a sus ajustes.</td></tr>
       </table>
+      <figure><img src="img/envios.jpg" alt="Pestaña Envíos de una mezcla" loading="lazy"><figcaption>Envíos de una mezcla estéreo: el nivel y el panorama de cada canal, con su medidor.</figcaption></figure>
       <figure><img src="img/salidas.jpg" alt="Editor de salidas con la EQ paramétrica y el analizador" loading="lazy"><figcaption>EQ de una mezcla con el analizador: se ve qué zona sobra antes de tocar.</figcaption></figure>
       <div class="nota"><b>Detector de acoples.</b> Solo puede poner muescas en salidas con la EQ <b>paramétrica</b>. Si pasas una salida a gráfica o TrueEQ, esa salida queda sin protección automática.</div>
       <h3>Efectos (FX 1–4)</h3>
@@ -281,7 +308,7 @@
         <li><b>¿Está funcionando?</b> Los LED <b>Entrada</b> y <b>Salida</b> se encienden cuando entra señal al efecto y cuando sale de él, con sus medidores a los lados.</li>
         <li><b>La pantalla</b> dibuja lo que hace el efecto: la cola de la reverb (predelay y decaimiento), los ecos del retardo bajando con la realimentación, la onda de la modulación a su velocidad, el rotor del Leslie o los semitonos del pitch. En los demás muestra la entrada y la salida de los últimos segundos; en compresores y de-esser, cuánto baja la salida respecto a la entrada.</li>
         <li>En los ecualizadores gráficos, barras de 31 bandas como en las salidas.</li>
-        <li><b>Envío (master)</b> y <b>Envío ON</b>: el volumen general que llega al efecto. Cuánto manda cada canal se ajusta eligiendo «FX 1 · …» (el efecto que sea) en el selector de capas de arriba.</li>
+        <li><b>Envío (master)</b> y <b>Envío ON</b>: el volumen general que llega al efecto. Debajo del aparato, <b>cuánto manda cada canal</b> a ese efecto (también se ajusta eligiendo «FX 1 · …» en el selector de capas de arriba).</li>
         <li>El fader de la izquierda es el <b>retorno</b>: lo que se oye del efecto en la mezcla.</li>
         <li>Si el efecto está <b>insertado</b> en un canal o una salida, lo avisa (y el aparato lo indica con «Insertado»): entonces ya no sirve como envío.</li>
       </ul>
