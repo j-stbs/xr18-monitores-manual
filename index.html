@@ -243,6 +243,9 @@
         <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si va a Main LR.</td></tr>
       </table>
       <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre (hasta 16 letras) y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
+      <h3 id="copiar-canal">Copiar ajustes a otros canales</h3>
+      <p>Con <b>Copiar a…</b> (en el móvil, el icono ⧉ de la cabecera) pasas el <b>paso alto</b>, el <b>gate</b>, la <b>EQ</b> o el <b>compresor</b> de un canal a otros: por ejemplo, ajustas VOX 1 y lo copias a VOX 2, 3 y 4, y luego retocas cada uno. Los canales con el mismo nombre llegan marcados. No se copian la ganancia ni el phantom, porque dependen de cada micrófono. Cada canal de destino se puede deshacer desde el mismo diálogo o desde su asistente.</p>
+      <figure><img src="img/copiar-canal.jpg" alt="Copiar ajustes de un canal a otros" loading="lazy"><figcaption>Copiar paso alto, EQ y compresor de Coro 1 a Coro 2 (marcado por el nombre) y a Voz.</figcaption></figure>
       <h3 id="asistente-instrumentos">Perfiles: voces e instrumentos</h3>
       <p>El perfil se elige solo según el nombre del canal (por ejemplo <i>Kick</i> o <i>Bombo</i> → Bombo; <i>Keys</i> → Teclado; <i>Pastor</i> o <i>Speech</i> → Voz hablada). Si eliges otro, se recuerda para ese canal. Cada perfil parte de lo típico de ese instrumento y lo ajusta con lo que mide; es un punto de partida, y conviene escuchar antes de aplicar.</p>
       <table class="tabla">
@@ -356,10 +359,21 @@
         <li><b>Situación</b>: <i>Prueba de sonido</i> (sin música, más sensible) o <i>En vivo</i> (más exigente).</li>
         <li><b>Modo</b>: <i>Proponer</i> (confirmas cada corte) o <i>Automático</i>.</li>
         <li><b>Antes del servicio</b>: sin música, sube poco a poco una salida hasta que acople. El detector corta y tú sigues subiendo. Repite salida por salida.</li>
+        <li>O usa el <a href="#ringout">ring-out guiado</a>, que sube el fader por ti.</li>
         <li>Para tras <b>3 o 4 cortes</b> por salida y después trabaja unos <b>6 dB por debajo</b> del punto de acople. Más cortes ganan muy poco y dejan la voz hueca; justo en el límite, la voz suena metálica aunque no llegue a pitar.</li>
         <li>Desactiva las mezclas de in-ears: no acoplan por el aire, y así las demás se revisan más a menudo.</li>
         <li>No abras el analizador (RTA) en la app oficial mientras el detector está activo: los dos se pelean por él.</li>
       </ul>
+      <h3 id="ringout">Ring-out guiado</h3>
+      <p>Cada salida tiene un botón <b>Ring-out</b>. Úsalo en la prueba de sonido, <b>sin música y sin que nadie hable</b>, con los micrófonos abiertos como en el culto y los monitores en su sitio.</p>
+      <ol>
+        <li>La app sube sola el fader de esa salida, 1 dB cada poco, como mucho 12 dB por encima de su nivel.</li>
+        <li>Cuando acopla, corta con una muesca estrecha y baja el fader 4 dB para que deje de pitar. Luego sigue subiendo.</li>
+        <li>Para al llegar al tope, tras <b>4 muescas</b> o si ya no puede cortar más (sin bandas libres o con la muesca al máximo).</li>
+        <li>Al final te dice dónde acopló, cuánto volumen has ganado y cuánto margen queda sobre tu nivel de antes. El fader vuelve a tu nivel, o a 6 dB bajo el acople si tu nivel estaba demasiado cerca. También puedes dejarlo 6 dB bajo lo probado.</li>
+      </ol>
+      <p>Si tocas el fader durante la subida, sigues tú a mano: el detector sigue cortando y pulsas <b>Terminar</b> cuando tengas el volumen que necesitas. Si el detector estaba apagado, se enciende solo para el ring-out y se apaga al acabar. No funciona en salidas con la EQ gráfica.</p>
+      <figure><img src="img/ringout.jpg" alt="Resultado del ring-out guiado" loading="lazy"><figcaption>Ring-out de la cuña de voz: tres acoples cortados (uno necesitó una muesca más honda) y 8 dB más de volumen antes de acoplar.</figcaption></figure>
     </section>
 
     <section id="escenas">
