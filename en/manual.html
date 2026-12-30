@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide · XR18 Monitors</title>
+<meta name="description" content="XR18 Monitors guide: each musician controls their in-ear mix from a phone; the engineer gets the whole desk in the browser.">
+<link rel="alternate" hreflang="es" href="https://j-stbs.github.io/xr18-monitores-manual/manual.html">
+<meta property="og:title" content="XR18 Monitors · User guide">
+<meta property="og:description" content="Every musician, their own in-ear mix. On their own phone.">
+<meta property="og:image" content="https://j-stbs.github.io/xr18-monitores-manual/img/en/portada.jpg">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+
+<header class="hero">
+  <p class="volver"><a href="./">← XR18 Monitors</a> · <a href="../manual.html" lang="es" hreflang="es">Español</a></p>
+  <h1>User guide</h1>
+  <p class="lead">Installation, the musicians’ view and what the engineer can do. The <a href="../manual.html" style="color:inherit">Spanish manual</a> goes into more detail on every tool.</p>
+  <div class="atajos">
+    <a class="pri" href="#musicians">I’m a musician</a>
+    <a href="#engineer">I’m the engineer</a>
+    <a href="#install">Install it</a>
+    <a href="#trouble">Something isn’t working</a>
+  </div>
+</header>
+
+<div class="doc">
+  <nav class="indice" id="indice">
+    <b>Contents</b>
+    <a href="#what">What it is</a>
+    <a href="#install">Installation</a>
+    <a href="#day">On the day</a>
+    <a href="#musicians">For musicians</a>
+    <a href="#engineer">For the engineer</a>
+    <a href="#tools">Tools</a>
+    <a href="#server">Server and updates</a>
+    <a href="#trouble">Troubleshooting</a>
+  </nav>
+
+  <main>
+    <section id="what">
+      <div class="eti">Getting started</div>
+      <h2>What it is and what you need</h2>
+      <p><b>XR18 Monitors</b> gives each musician control over what they hear and leaves the rest of the desk to the engineer:</p>
+      <ul>
+        <li><b>Musicians</b> open a page on their phone and move their own in-ear mix. The server won’t let them touch the PA, the names, the processing or anyone else’s mix.</li>
+        <li><b>The engineer</b> enters a PIN and gets the whole desk: mix, EQ, dynamics, sends and scenes, plus tools for live work.</li>
+      </ul>
+      <table class="tabla">
+        <tr><th>Equipment</th><th>What for</th></tr>
+        <tr><td><b>Behringer XR18</b></td><td>The console. In-ears or wedges go on its Aux outputs.</td></tr>
+        <tr><td><b>A computer</b> with Windows 10 or 11</td><td>The bridge between the console and the phones. It starts with Windows. A modest laptop is enough. A Mac works too, started by hand.</td></tr>
+        <tr><td><b>Wi-Fi router</b></td><td>Wired to the console. The XR18’s own Wi-Fi takes 4 devices at most, including the computer.</td></tr>
+        <tr><td>Phones and tablets</td><td>Any modern browser. Nothing to install.</td></tr>
+      </table>
+    </section>
+
+    <section id="install">
+      <div class="eti">Just once</div>
+      <h2>Installation</h2>
+      <h3>Windows</h3>
+      <p>The installer speaks Spanish for now. These are its steps:</p>
+      <ol class="pasos">
+        <li><b>Download</b> <code>XR18Web-Windows-…zip</code> from the <i>Releases</i> page on GitHub (while the repository is private, you need access).</li>
+        <li><b>Extract all of it</b>: right-click → <i>Extract All…</i>. Don’t run it from inside the ZIP.</li>
+        <li>Double-click <b>Instalar.cmd</b> and accept the administrator prompt. If Windows says “Windows protected your PC”, choose <i>More info → Run anyway</i>.</li>
+        <li>Answer its questions:
+          <ul>
+            <li><b>PIN del técnico</b>: the engineer’s PIN, 4 to 8 digits. Use 6 or more, not 1234 or a date.</li>
+            <li><b>Nombre en la red</b>: the network name. The default, <code>mezcla</code>, gives you <code>mezcla.local</code>; type <code>mix</code> to use <code>mix.local</code>.</li>
+            <li><b>Token de GitHub</b>: only for a private repository. Otherwise press Enter.</li>
+            <li><b>Evitar el reposo</b>: keeps the computer awake. Say yes (<code>s</code>): if it sleeps, the phones freeze.</li>
+            <li><b>Abrir la vista del servidor al iniciar sesión</b>: opens the server view when you sign in.</li>
+          </ul>
+        </li>
+        <li>When it finishes, the <a href="#server">server view</a> opens with the address and QR code.</li>
+      </ol>
+      <h3>Mac</h3>
+      <p>With <a href="https://nodejs.org">Node.js</a> 18 or later, open Terminal in the app’s folder and run <code>caffeinate -i npm start</code>. The first time, it creates <code>config.json</code> with a random 6-digit PIN and shows it in Terminal.</p>
+    </section>
+
+    <section id="day">
+      <div class="eti">Every service or gig</div>
+      <h2>On the day</h2>
+      <ol class="pasos">
+        <li><b>Turn on the XR18</b> and the router.</li>
+        <li><b>Turn on the computer.</b> On Windows there’s nothing to open: the server starts and finds the console.</li>
+        <li>Check that the <b>server view</b> shows the console as connected.</li>
+        <li>Musicians join the same Wi-Fi and open <code>mezcla.local/</code>, or scan the QR code.</li>
+        <li>The engineer opens <code>mezcla.local/tecnico</code> and enters the PIN.</li>
+      </ol>
+      <p>If the computer goes off, the console <b>keeps playing</b> with the last mix. You only lose control from the phones until it’s back.</p>
+    </section>
+
+    <section id="musicians">
+      <div class="eti">Musicians</div>
+      <h2>Your mix, on your phone</h2>
+      <h3>Joining</h3>
+      <ol>
+        <li>Connect the phone to the <b>band’s Wi-Fi</b>. If it warns that there’s no internet, stay connected.</li>
+        <li>Open <code>mezcla.local/</code> in the browser, with the slash at the end, or the numeric address you’re given. The QR code works too.</li>
+        <li><b>Choose your mix.</b> It stays tied to your phone, and next time you go straight in.</li>
+      </ol>
+      <p>If a mix says <b>“In use by another phone”</b>, tap it and ask for permission. Its owner and the engineer get a request, and you’re in as soon as either accepts. A mix is freed after 12 hours without its phone.</p>
+      <div class="moviles">
+        <figure><img src="../img/en/musico-elegir.jpg" alt="Choosing a mix" loading="lazy"><figcaption>Choose your mix.</figcaption></figure>
+        <figure><img src="../img/en/musico-lista.jpg" alt="A musician’s mix on the phone" loading="lazy"><figcaption>One row per channel. Your master volume is at the bottom.</figcaption></figure>
+        <figure><img src="../img/en/mi-mezcla.jpg" alt="My mix panel with saved mixes" loading="lazy"><figcaption>Your saved mixes.</figcaption></figure>
+      </div>
+      <h3>Adjusting</h3>
+      <ul>
+        <li><b>Drag</b> a fader to change that channel in <em>your</em> ears. An accidental tap changes nothing.</li>
+        <li><b>Double-tap</b> a fader to set it to 0 dB. It asks first.</li>
+        <li>The bottom fader is your <b>master volume</b>.</li>
+        <li>Tap <b>★</b> to keep a channel at the top.</li>
+        <li>Tap a group’s name to fold it. On a tablet, or with the phone sideways, channels appear as vertical strips; <b>Compact</b> fits more of them.</li>
+      </ul>
+      <h3>Saving and undoing</h3>
+      <ul>
+        <li><b>↶</b> undoes your last change. Tap again to go further back.</li>
+        <li>In <b>My mix</b>, type a name and press <b>Save</b>. Each mix holds up to 8.</li>
+        <li><b>Load</b> brings the channels back. Your master volume isn’t saved, so loading never makes everything suddenly louder.</li>
+        <li><b>Change mix</b> and the language button are there too.</li>
+      </ul>
+      <figure><img src="../img/en/musico-tablet.jpg" alt="The musician’s view on a tablet" loading="lazy"><figcaption>On a tablet: strips in pages.</figcaption></figure>
+      <div class="nota"><b>Tip.</b> On an iPhone, Share → <i>Add to Home Screen</i> gives you an icon that opens your mix full screen.</div>
+    </section>
+
+    <section id="engineer">
+      <div class="eti">Engineer</div>
+      <h2>The whole desk, with a PIN</h2>
+      <figure><img src="../img/en/tecnico-pc.jpg" alt="The engineer’s view" loading="lazy"><figcaption>Layers for the main mix, each monitor mix and the effects.</figcaption></figure>
+      <ul>
+        <li>The selector at the top switches between <b>Main (LR)</b>, each monitor mix and the effects sends.</li>
+        <li><b>S</b> is solo and <b>M</b> is mute. The gear next to <b>Mute</b> sets up mute groups.</li>
+        <li>Tap a channel’s <b>name</b> to open its editor: input, gate, EQ with analyzer, compressor, assistant and assignments.</li>
+        <li>On a monitor mix, <b>What the musician sees</b> decides which channels appear on that musician’s phone and whether the mix is offered. Hidden channels keep playing but can’t be moved.</li>
+      </ul>
+      <figure><img src="../img/en/editor-pc.jpg" alt="Channel editor" loading="lazy"><figcaption>EQ with the live analyzer. Each channel keeps two EQs to compare.</figcaption></figure>
+    </section>
+
+    <section id="tools">
+      <div class="eti">Engineer</div>
+      <h2>Tools</h2>
+      <figure><img src="../img/en/herramientas.jpg" alt="Tools menu" loading="lazy"></figure>
+      <h3>Devices</h3>
+      <p>Who’s connected and in which mix. Assign a mix to a phone with its selector, <b>release</b> the mix of a phone that’s gone, or turn off <b>Each phone, only its own mix</b> to let anyone choose any mix.</p>
+      <figure><img src="../img/en/dispositivos.jpg" alt="Connected devices" loading="lazy"></figure>
+      <h3>Messages</h3>
+      <p>Send a text or a quick phrase to everyone, one mix or one phone. It fills their screen, and you see who has read it.</p>
+      <h3>Gain assistant</h3>
+      <p>Ask everyone to play as in the loudest moment of a song and press <b>Start</b>. It suggests a gain for each input so peaks land at −12 or −18 dB. Only the channels you tick are changed.</p>
+      <h3>History and undo</h3>
+      <p>Every change, who made it, and a button to undo it.</p>
+      <h3>Scenes</h3>
+      <p>Save the whole console and load all of it or only some parts. Before loading, a copy of the current state is saved automatically.</p>
+      <figure><img src="../img/en/escenas.jpg" alt="Scenes" loading="lazy"></figure>
+      <h3>Routing</h3>
+      <p>Which input feeds each channel, and what goes to USB, Ultranet, the Aux outputs, Main and headphones. The app asks before changing anything that has signal.</p>
+      <h3 id="recording">USB recording</h3>
+      <p>On a Mac connected to the console by USB, <b>Record</b> prepares the routing, saves one WAV file per channel and puts the routing back. For other computers and programs, follow the steps on that screen.</p>
+      <figure><img src="../img/en/grabar.jpg" alt="USB recording" loading="lazy"></figure>
+      <h3>Feedback</h3>
+      <p>Watches the main and monitor outputs, finds the ringing frequency and suggests a narrow cut, or makes it for you in <b>Auto</b>. <b>Ring-out</b> raises an output little by little during soundcheck to find how much headroom it has. It gains a few dB; microphone and speaker placement gains more.</p>
+    </section>
+
+    <section id="server">
+      <div class="eti">The computer</div>
+      <h2>Server view and updates</h2>
+      <ul>
+        <li>Open <b>Monitores XR18 - Servidor</b> on the desktop, or <code>mezcla.local/servidor</code> with the PIN from another device. It shows the address, the QR codes, the console’s status, the connected devices and a log (the log is in Spanish).</li>
+        <li>With internet, it checks GitHub every 6 hours. <b>Nothing installs by itself</b>: press <i>Update now</i> when there’s no service.</li>
+        <li>If the new version doesn’t start, it goes back to the previous one.</li>
+        <li>Use it on a network you trust and don’t expose it to the internet: traffic isn’t encrypted.</li>
+      </ul>
+    </section>
+
+    <section id="trouble">
+      <div class="eti">Help</div>
+      <h2>Troubleshooting</h2>
+      <details><summary>The phone won’t open “mezcla.local”</summary><ul><li>Check that it’s on the <b>same Wi-Fi as the computer</b>, not on mobile data.</li><li>Type the final slash: <code>mezcla.local/</code>. Without it, some browsers search instead.</li><li>Some Android phones don’t support <code>.local</code> names: use the numeric address or the QR code.</li></ul></details>
+      <details><summary>The server can’t find the console</summary><p>Check that the XR18 is on and that the computer is on the same network, by cable or Wi-Fi.</p></details>
+      <details><summary>The phones freeze</summary><p>The computer went to sleep or lost its connection. Run the installer again and accept the option that keeps it awake. A network cable helps too.</p></details>
+      <details><summary>My mix is on another phone (I changed phones)</summary><p>Ask for permission from the list, or have the engineer release it in <i>Tools → Devices</i>. Clearing the browser’s data or using a private window also counts as another phone.</p></details>
+      <details><summary>Forgot the PIN, or “too many attempts”</summary><p>To set a new PIN on Windows, run <b>Instalar.cmd</b> again; on a Mac, change <code>pinTecnico</code> in <code>config.json</code> and restart. After several wrong PINs the server stops accepting them from that device, for 30 seconds at first and up to 15 minutes if it goes on.</p></details>
+      <details><summary>The app shows the wrong language</summary><p>Musicians: <b>My mix</b> → <b>English</b> or <b>Español</b>. Engineer: the last item in <b>Tools</b>. Channel and mix names stay as they are on the console.</p></details>
+      <details><summary>Uninstalling</summary><p><i>Settings → Apps → Monitores XR18 → Uninstall</i>. Your settings and scenes are only deleted if you confirm it.</p></details>
+    </section>
+  </main>
+</div>
+
+<footer>
+  XR18 Monitors · User guide · Version 1.1 · © 2026<br>
+  Made for the XR18, not affiliated with Behringer. Guide, video and music created with help from Claude.
+</footer>
+
+<script>
+  // Highlights the visible section in the index.
+  const enlaces = [...document.querySelectorAll('#indice a')];
+  const obs = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) enlaces.forEach((a) => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach((s) => obs.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de uso · Monitores XR18</title>
+<meta name="description" content="Manual de Monitores XR18: cada músico controla su mezcla de in-ears desde el móvil; el técnico, la mesa completa desde el navegador.">
+<link rel="alternate" hreflang="en" href="https://j-stbs.github.io/xr18-monitores-manual/en/manual.html">
+<meta property="og:title" content="Monitores XR18 · Manual de uso">
+<meta property="og:description" content="Cada músico, su propia mezcla de in-ears. Desde su móvil.">
+<meta property="og:image" content="https://j-stbs.github.io/xr18-monitores-manual/img/portada.jpg">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<header class="hero">
+  <p class="volver"><a href="./">← Monitores XR18</a> · <a href="en/manual.html" lang="en" hreflang="en">English</a></p>
+  <h1>Manual de uso</h1>
+  <p class="lead">Instalación, la vista de los músicos y todo lo que puede hacer el técnico.</p>
+  <div class="atajos">
+    <a class="pri" href="#musicos">Soy músico</a>
+    <a href="#tecnico">Soy el técnico</a>
+    <a href="#instalar">Instalar en Windows</a>
+    <a href="#problemas">Algo no funciona</a>
+  </div>
+</header>
+
+<div class="doc">
+  <nav class="indice" id="indice">
+    <b>Contenido</b>
+    <a href="#que-es">Qué es</a>
+    <a href="#instalar">Instalación</a>
+    <a href="#servicio">El día del servicio</a>
+    <a href="#musicos">Para los músicos</a>
+    <a href="#tecnico">Para el técnico</a>
+    <a href="#editor">Editor de canal</a>
+    <a href="#salidas">Salidas y efectos</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#acoples">Acoples</a>
+    <a href="#escenas">Escenas</a>
+    <a href="#servidor">Vista del servidor</a>
+    <a href="#actualizar">Actualizaciones</a>
+    <a href="#problemas">Problemas frecuentes</a>
+    <a href="#desinstalar">Desinstalar</a>
+  </nav>
+
+  <main>
+    <!-- ====================================================== -->
+    <section id="que-es">
+      <div class="eti">Para empezar</div>
+      <h2>Qué es y qué necesitas</h2>
+      <p><b>Monitores XR18</b> da a cada músico el control de lo que oye y deja el resto de la mesa en manos del técnico:</p>
+      <ul>
+        <li><b>Músicos</b>: cada uno abre una página en su móvil y mueve su mezcla de in-ears. No pueden tocar el PA, los nombres ni el procesado: el servidor lo impide. Tampoco la mezcla de otro: cada una queda unida al móvil que la eligió.</li>
+        <li><b>Técnico</b>: con un PIN, tiene la mesa completa (mezcla, EQ, dinámica, envíos, escenas) y herramientas pensadas para el servicio en vivo.</li>
+      </ul>
+      <h3>Lo que hace falta</h3>
+      <table class="tabla">
+        <tr><th>Equipo</th><th>Para qué</th></tr>
+        <tr><td>Consola <b>Behringer XR18</b></td><td>La mesa. Los in-ears o monitores van en sus salidas Aux.</td></tr>
+        <tr><td><b>PC con Windows 10 u 11</b></td><td>Hace de puente entre la consola y los móviles. Arranca solo con Windows. Vale un portátil modesto.</td></tr>
+        <tr><td><b>Router Wi-Fi</b></td><td>Conectado a la consola por cable. La Wi-Fi propia de la XR18 admite 4 equipos como máximo, contando el PC: solo sirve para grupos de hasta 3 dispositivos.</td></tr>
+        <tr><td>Móviles y tabletas</td><td>Cualquier navegador moderno (Safari, Chrome…). No hay que instalar nada.</td></tr>
+      </table>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="instalar">
+      <div class="eti">Una sola vez</div>
+      <h2>Instalación en Windows</h2>
+      <ol class="pasos">
+        <li><b>Descarga el paquete</b> <code>XR18Web-Windows-…zip</code> de la página <i>Releases</i> del repositorio de GitHub (mientras el repositorio sea privado, hace falta tener acceso).</li>
+        <li><b>Descomprímelo entero</b>: clic derecho → <i>Extraer todo…</i>. No lo ejecutes desde dentro del ZIP.</li>
+        <li>Doble clic en <b>Instalar.cmd</b> y acepta el aviso de permisos de administrador. Si Windows dice «Windows protegió su PC», pulsa <i>Más información → Ejecutar de todas formas</i>.</li>
+        <li>Responde a las preguntas:
+          <ul>
+            <li><b>PIN del técnico</b>: de 4 a 8 cifras. Mejor 6 o más, y que no sea 1234 ni una fecha.</li>
+            <li><b>Nombre en la red</b>: por defecto <code>mezcla</code>, así se entra con <code>mezcla.local</code>.</li>
+            <li><b>Token de GitHub</b>: solo si el repositorio es privado (ver <a href="#actualizar">Actualizaciones</a>). Si no, pulsa Enter.</li>
+            <li><b>Evitar el reposo</b>: di que sí. Si el PC se duerme, las pantallas de los músicos se congelan.</li>
+            <li><b>Abrir la vista del servidor al iniciar sesión</b>: recomendado si el PC se usa solo para esto.</li>
+          </ul>
+        </li>
+        <li>Al terminar se abre la <a href="#servidor">vista del servidor</a> con la dirección y el código QR. Listo.</li>
+      </ol>
+      <h3>Qué queda instalado</h3>
+      <ul>
+        <li>Un <b>servicio que arranca con Windows</b>, incluso antes de iniciar sesión. Si se cae, se vuelve a levantar solo.</li>
+        <li>La app en <code>C:\Program Files\XR18Web</code>. La configuración, las escenas y el registro van en <code>C:\ProgramData\XR18Web</code>.</li>
+        <li>Una regla del cortafuegos que solo deja entrar a equipos de la red local.</li>
+        <li>El acceso directo <b>Monitores XR18 - Servidor</b> en el escritorio y en el menú Inicio.</li>
+      </ul>
+      <div class="nota"><b>Para cambiar el PIN</b> o añadir el token más tarde, vuelve a ejecutar <b>Instalar.cmd</b>. Se conservan la configuración, las escenas y los grupos.</div>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="servicio">
+      <div class="eti">Cada domingo</div>
+      <h2>El día del servicio</h2>
+      <ol class="pasos">
+        <li><b>Enciende la XR18.</b> Espera a que su Wi-Fi esté disponible.</li>
+        <li><b>Enciende el PC.</b> No hace falta abrir nada: el servidor arranca solo y busca la consola.</li>
+        <li>Mira la <b>vista del servidor</b>: en <i>Consola</i> debe poner <b>Conectada</b>.</li>
+        <li>Los músicos se conectan a la misma Wi-Fi y entran en <code>mezcla.local/</code> o escanean el QR.</li>
+        <li>El técnico entra en <code>mezcla.local/tecnico</code> con su PIN.</li>
+      </ol>
+      <p>Si apagas el PC durante el servicio, la consola <b>sigue sonando</b> con la última mezcla. Solo se pierde el control desde los móviles hasta que vuelva.</p>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="musicos">
+      <div class="eti">Músicos</div>
+      <h2>Tu mezcla, desde tu móvil</h2>
+      <h3>Entrar</h3>
+      <ol>
+        <li>Conecta el móvil a la <b>Wi-Fi del grupo</b> (la del router o la de la consola). Si el móvil avisa de que esa red no tiene internet, pulsa «Mantener conexión».</li>
+        <li>Abre el navegador y escribe <code>mezcla.local/</code> con la barra final, o la dirección con números que te den (por ejemplo <code>192.168.1.105</code>). También puedes escanear el QR de la vista del servidor.</li>
+        <li><b>Elige tu mezcla</b> (Batería, Bajo, Voz…). Queda unida a tu móvil, y la próxima vez entras directamente.</li>
+      </ol>
+      <div class="moviles">
+        <figure><img src="img/musico-elegir.jpg" alt="Pantalla para elegir la mezcla" loading="lazy"><figcaption>Elige tu mezcla.</figcaption></figure>
+        <figure><img src="img/musico-lista.jpg" alt="Mezcla del músico en el móvil" loading="lazy"><figcaption>Una fila por canal. Abajo, tu volumen general.</figcaption></figure>
+        <figure><img src="img/musico-mensaje.jpg" alt="Mensaje del técnico en pantalla completa" loading="lazy"><figcaption>Un aviso del técnico.</figcaption></figure>
+      </div>
+      <p>Si pone <b>«La tiene otro móvil»</b>, tócala y pulsa <b>Pedir permiso</b>. Al dueño y al técnico les sale un aviso; cuando uno de los dos acepta, entras. Si pasan 12 horas sin que su móvil se conecte, la mezcla queda libre.</p>
+      <h3 id="mi-mezcla">Guardar tu mezcla y deshacer</h3>
+      <div class="moviles">
+        <figure><img src="img/mi-mezcla.jpg" alt="Panel Mi mezcla con las mezclas guardadas" loading="lazy"><figcaption>Tus mezclas guardadas.</figcaption></figure>
+      </div>
+      <ul>
+        <li><b>↶</b> deshace tu último cambio. Púlsalo varias veces para volver más atrás.</li>
+        <li>En <b>Mi mezcla</b>, escribe un nombre («Domingo», «Ensayo») y pulsa <b>Guardar</b>. Caben 8 por mezcla.</li>
+        <li><b>Cargar</b> deja los canales como los guardaste. Tu volumen general no se guarda, para que cargar una mezcla no te suba todo de golpe. Si no te gusta, pulsa <b>Deshacer</b>.</li>
+        <li>Ahí están también <b>Cambiar de mezcla</b> y el idioma (<b>English</b>).</li>
+      </ul>
+      <h3>Ajustar</h3>
+      <ul>
+        <li><b>Arrastra</b> el fader de cada canal para subirlo o bajarlo en <em>tus</em> oídos. Un toque accidental no cambia nada.</li>
+        <li><b>Doble toque</b> en un fader: te pregunta si llevarlo a 0 dB. Pulsa <b>Sí, a 0 dB</b> o <b>Cancelar</b> (o toca fuera).</li>
+        <li>El fader de abajo es tu <b>volumen general</b>: sube o baja todo a la vez.</li>
+        <li>Toca la <b>★</b> de un canal para tenerlo siempre arriba, en «Mis canales» (tu voz, tu instrumento).</li>
+        <li>Ves los canales que el técnico deja visibles para tu mezcla. Si falta uno que necesitas, pídeselo.</li>
+        <li>Toca el nombre de un grupo (Batería, Voces…) para plegarlo o desplegarlo. Un grupo plegado se ve de otro color, con el número de canales que guarda.</li>
+        <li>En tableta, o con el móvil en horizontal, los canales salen como tiras verticales por páginas. Pasa de página con ‹ ›, deslizando o pulsando <b>Todos</b>.</li>
+        <li><b>Compacta</b> tiene tres pasos: tiras más estrechas, luego <b>2 filas</b> (todos tus canales a la vez en la pantalla) y vuelta a la vista normal.</li>
+      </ul>
+      <figure><img src="img/musico-tablet.jpg" alt="Vista del músico en tableta" loading="lazy"><figcaption>En tableta: tiras por páginas, con <b>Todos</b> para verlas todas a la vez.</figcaption></figure>
+      <div class="nota"><b>Truco.</b> En iPhone, pulsa Compartir → <i>Añadir a pantalla de inicio</i>: tendrás un icono que abre tu mezcla directamente y a pantalla completa.</div>
+      <h3>Mensajes del técnico</h3>
+      <p>Si el técnico te escribe («Siguiente canción», «Revisa tu volumen»…), el aviso ocupa toda la pantalla y el móvil vibra. Pulsa <b>Entendido</b> y el técnico verá que lo leíste.</p>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="tecnico">
+      <div class="eti">Técnico</div>
+      <h2>La mesa completa, con PIN</h2>
+      <p>Entra en <code>mezcla.local/tecnico</code> desde una tableta, un portátil o el móvil, y escribe el PIN que elegiste al instalar.</p>
+      <figure><img src="img/tecnico-pc.jpg" alt="Vista del técnico en el ordenador" loading="lazy"><figcaption>Vista del técnico: capas arriba, páginas de canales, grupos de mute y Main LR a la derecha.</figcaption></figure>
+      <h3>Capas y páginas</h3>
+      <ul>
+        <li>El selector de arriba elige qué controlan los faders: <b>Principal (LR)</b>, cada <b>Mezcla 1–6</b> o cada <b>FX 1–4</b>. Así ajustas también la mezcla de un músico desde la mesa.</li>
+        <li>Los canales van por <b>páginas</b>: cambia con ‹ ›, deslizando, con las flechas del teclado o tocando el nombre de un grupo. <b>Todos</b> muestra toda la mesa en una sola pantalla.</li>
+        <li>Cada tira tiene panorama, <b>S</b> (solo) y, debajo, <b>M</b> (mute), cada uno a todo el ancho para acertar con el dedo. <b>Doble toque</b> en un fader pregunta si llevarlo a 0 dB. En la capa Principal están además los buses, los envíos de FX y los <b>DCA</b>.</li>
+        <li><b>Grupos de mute</b>: botones 1–4 junto a las páginas. Toca <b>⚙ Mute</b>, a su izquierda, para poner nombre a cada grupo y elegir qué canales calla: cada canal es un botón que se marca o desmarca. Un canal silenciado por un grupo se ve atenuado.</li>
+        <li><b>DCA</b>: toca el nombre de un DCA para cambiar su nombre y color y elegir qué canales controla, igual, con un botón por canal.</li>
+        <li><b>Aviso de saturación</b>: si un canal o una salida llega al máximo, aparece un <b>⚠</b> en la tira y en su página durante 15 segundos.</li>
+        <li><b>Compacta</b> estrecha las tiras para que quepan más; un segundo toque pasa a <b>2 filas</b>, con toda la mesa en pantalla en dos filas, y un tercero vuelve a la vista normal. ⛶ pone la página a pantalla completa.</li>
+        <li>Un grupo plegado (Canales, Retornos y FX…) se ve de otro color y con el número de tiras que guarda.</li>
+        <li>Faders y mandos solo se mueven <b>tocándolos o arrastrándolos</b>. La rueda del ratón y el deslizamiento con dos dedos en el trackpad no cambian nada, para evitar toques sin querer.</li>
+      </ul>
+      <figure><img src="img/alerta-mute.jpg" alt="Aviso de saturación y grupos de mute" loading="lazy"><figcaption>Saturación (⚠ en Caja) y grupo de mute activo.</figcaption></figure>
+      <figure><img src="img/dca-canales.jpg" alt="Canales de un DCA" loading="lazy"><figcaption>Al tocar un DCA: nombre, color y un botón por canal. Los grupos de mute (botón «Mute») funcionan igual.</figcaption></figure>
+    </section>
+
+    <section id="editor">
+      <div class="eti">Técnico</div>
+      <h2>Editor de canal</h2>
+      <p>Toca el <b>nombre</b> de un canal para abrir su editor. A la izquierda queda siempre el fader de ese canal y abajo la <b>barra de canales</b>, para saltar a otro sin cerrar. También puedes usar ‹ › en la cabecera o <kbd>←</kbd> <kbd>→</kbd>.</p>
+      <figure><img src="img/editor-pc.jpg" alt="Editor de canal con EQ y analizador" loading="lazy"><figcaption>EQ con el analizador detrás. Los picos en rojo se pueden cortar con un toque.</figcaption></figure>
+      <table class="tabla">
+        <tr><th>Pestaña</th><th>Qué hay</th></tr>
+        <tr><td><b>Entrada</b></td><td>Ganancia, 48V, polaridad, paso alto y un medidor grande. Deja los picos entre −18 y −6 dB. <b>Asistente de ganancia para este canal</b> mide mientras canta o toca fuerte y propone la ganancia.</td></tr>
+        <tr><td><b>Gate</b></td><td>Puerta de ruido con su gráfica y el nivel en vivo.</td></tr>
+        <tr><td><b>EQ</b></td><td>4 bandas: arrastra los puntos de colores. <b>Analizador</b> muestra el espectro del canal y marca las resonancias. <b>EQ 1 / EQ 2</b> guarda dos ecualizaciones por canal, por ejemplo «Voz principal» y «Ana» con el mismo micrófono.</td></tr>
+        <tr><td><b>Compresor</b></td><td>Umbral, ratio, ataque, relajación… con gráfica de transferencia. También detección, señal de control (sidechain) con su filtro, e <b>inserción de un efecto</b> en el canal (por ejemplo un de-esser en la voz).</td></tr>
+        <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voces, batería o instrumentos; <a href="#asistente-instrumentos">ver la lista</a>) y pulsa <i>Escuchar</i> mientras cantan, hablan o tocan. Propone paso alto, EQ y compresor, y eliges si va a <b>EQ 1</b> o <b>EQ 2</b>. Aplicas lo que quieras y se puede deshacer. Más abajo, <a href="#asistente-guion">el guion y las indicaciones en vivo</a>. Más abajo, <a href="#asistente-habla">el asistente con voz hablada</a>.</td></tr>
+        <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si va a Main LR.</td></tr>
+      </table>
+      <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre (hasta 16 letras) y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
+      <h3 id="copiar-canal">Copiar ajustes a otros canales</h3>
+      <p>Con <b>Copiar a…</b> (en el móvil, el icono ⧉ de la cabecera) pasas el <b>paso alto</b>, el <b>gate</b>, la <b>EQ</b> o el <b>compresor</b> de un canal a otros: por ejemplo, ajustas VOX 1 y lo copias a VOX 2, 3 y 4, y luego retocas cada uno. Los canales con el mismo nombre llegan marcados. No se copian la ganancia ni el phantom, porque dependen de cada micrófono. Cada canal de destino se puede deshacer desde el mismo diálogo o desde su asistente.</p>
+      <figure><img src="img/copiar-canal.jpg" alt="Copiar ajustes de un canal a otros" loading="lazy"><figcaption>Copiar paso alto, EQ y compresor de Coro 1 a Coro 2 (marcado por el nombre) y a Voz.</figcaption></figure>
+      <h3 id="asistente-instrumentos">Perfiles: voces e instrumentos</h3>
+      <p>El perfil se elige solo según el nombre del canal (por ejemplo <i>Kick</i> o <i>Bombo</i> → Bombo; <i>Keys</i> → Teclado; <i>Pastor</i> o <i>Speech</i> → Voz hablada). Si eliges otro, se recuerda para ese canal. Cada perfil parte de lo típico de ese instrumento y lo ajusta con lo que mide; es un punto de partida, y conviene escuchar antes de aplicar.</p>
+      <table class="tabla">
+        <tr><th>Perfil</th><th>Qué propone</th></tr>
+        <tr><td><b>Voz cantada, Coros, Voz hablada</b></td><td>Paso alto según la voz, quitar barro, resonancia, presencia o inteligibilidad, compresor. Con voz hablada, además, la sala (<a href="#asistente-habla">ver más abajo</a>).</td></tr>
+        <tr><td><b>Bombo</b></td><td>Paso alto a 30 Hz, quitar el sonido «a caja» (250–500 Hz), ataque o «click» (3–5 kHz), compresor que deja pasar el golpe, puerta desmarcada.</td></tr>
+        <tr><td><b>Caja</b></td><td>Paso alto a 80 Hz, cuerpo (200 Hz), resonancia o «ring», chasquido (4–5 kHz), compresor y puerta desmarcada.</td></tr>
+        <tr><td><b>Tom</b></td><td>Paso alto a 60 Hz, quitar el sonido «a caja» (300–700 Hz), ataque, compresor y puerta desmarcada.</td></tr>
+        <tr><td><b>Overheads / platos</b></td><td>Paso alto a 180 Hz, quitar barro, resonancia, brillo de los platos. Compresor desmarcado.</td></tr>
+        <tr><td><b>Bajo</b></td><td>Paso alto a 35 Hz, quitar barro (180–350 Hz), definición de las notas (900 Hz), compresor.</td></tr>
+        <tr><td><b>Guitarra eléctrica</b></td><td>Paso alto a 90 Hz, quitar barro, resonancia, chisporroteo de agudos (realzar o suavizar). Compresor desmarcado.</td></tr>
+        <tr><td><b>Guitarra acústica</b></td><td>Paso alto a 90 Hz, quitar el retumbe de la caja (100–250 Hz, donde suelen salir los acoples), resonancia, brillo de las cuerdas, compresor.</td></tr>
+        <tr><td><b>Teclado / piano</b></td><td>Paso alto a 40 Hz, quitar barro, resonancia, presencia. Compresor desmarcado.</td></tr>
+        <tr><td><b>Viento</b> (saxo, trompeta, flauta)</td><td>Paso alto a 120 Hz, quitar barro, resonancia, presencia, aire, compresor.</td></tr>
+      </table>
+      <p>En la batería, la <b>puerta</b> baja el sangrado de los demás tambores entre golpes. Llega desmarcada porque hay que probarla: si se come golpes suaves, baja su umbral en la pestaña Gate. Si entre golpes llega casi tanto sangrado como golpe, no se propone.</p>
+      <figure><img src="img/asistente-bombo.jpg" alt="Asistente con el perfil Bombo" loading="lazy"><figcaption>Perfil Bombo, elegido por el nombre del canal: qué tocar, la propuesta (paso alto, quitar el sonido «a caja», compresor) y la puerta desmarcada.</figcaption></figure>
+      <h3 id="asistente-guion">Guion e indicaciones en vivo</h3>
+      <ul>
+        <li><b>Qué decir o cantar</b>: antes de escuchar, el asistente muestra las frases que debe decir la persona (con voz hablada: cuatro frases cortas, con P y B para los golpes de aire, con S para las sibilantes, y una pausa entre ellas) o qué cantar (una estrofa y el estribillo; con coros, el estribillo juntos y una nota larga). Con instrumentos, qué tocar: en la batería, golpes sueltos y luego un ritmo; en el bajo, notas largas y la línea más fuerte; en guitarras y teclado, acordes y la parte más fuerte. Léeselas o enséñale la pantalla.</li>
+        <li><b>Cuenta atrás</b>: al pulsar <i>Escuchar</i> cuenta 3, 2, 1 y empieza. La frase que toca se ilumina mientras escucha, como un apuntador.</li>
+        <li><b>Indicaciones en vivo</b>: antes de empezar, si llega señal por el canal. Durante la escucha, si <b>satura</b> (que se aleje o baja la ganancia), si <b>no llega voz</b> o sonido (¿micrófono o cable conectado?, ¿canal correcto?), si <b>llega flojo</b> (que se acerque) o si va bien; con voz hablada, cuántas pausas ha detectado.</li>
+        <li><b>Calidad de la toma</b>: al terminar dice si fue buena o si conviene repetir (saturó, poca señal, floja o pocas pausas). <b>Ajustar ganancia</b> abre el asistente de ganancia solo para ese canal.</li>
+      </ul>
+      <figure><img src="img/asistente-guion.jpg" alt="Asistente escuchando con el guion" loading="lazy"><figcaption>Escuchando voz hablada: la frase que toca, iluminada, y la indicación en vivo («Bien, sigue así · Pausas: 2»).</figcaption></figure>
+      <h3 id="asistente-habla">Asistente con voz hablada (predicación, avisos)</h3>
+      <p>Con el perfil <b>Voz hablada</b>, el asistente busca sobre todo que se <b>entienda</b> lo que se dice. Escucha 12 segundos: pide a la persona que hable con normalidad, con pausas entre frases y sin música de fondo.</p>
+      <ul>
+        <li><b>Mide la sala</b> en las pausas: cuánto baja el sonido entre frases y lo rápido que se apaga. Muestra si la sala es <i>seca</i>, <i>con algo de reverberación</i> o <i>muy reverberante</i>, con una barra por banda (rojo: esa zona se emborrona).</li>
+        <li>Si la sala es reverberante, sube un poco el paso alto, quita más graves-medios («barro y sala»), refuerza la zona de 2–4 kHz y alarga la relajación del compresor.</li>
+        <li>El <b>paso alto</b> se coloca justo por debajo de donde empieza la voz, para quitar los golpes de aire de la P y la B. Si aún se oyen, súbelo de 10 en 10 Hz o pon un antipop.</li>
+        <li>Puede proponer un <b>expansor suave</b> que baja el canal entre palabras. Llega desmarcado: márcalo si quieres probarlo y, si corta finales de palabra, baja su umbral.</li>
+        <li>Si dice «Sala: no se pudo medir», faltaron pausas claras o había música. El resto de la propuesta sigue siendo válida.</li>
+      </ul>
+      <p><b>Aplicar en EQ 1 / EQ 2</b>: la curva (bandas y paso alto) va a la EQ que elijas. Si no es la que suena, se activa al aplicar y la otra queda guardada. El compresor y el expansor son del canal, los mismos para las dos. <b>Deshacer</b> deja todo como estaba, también la EQ que sonaba.</p>
+      <div class="dos">
+        <figure><img src="img/eq-resonancias.jpg" alt="Resonancias detectadas en la EQ" loading="lazy"><figcaption>Resonancias detectadas: «Cortar −5 dB» coloca una banda estrecha.</figcaption></figure>
+        <figure><img src="img/dca.jpg" alt="Página de DCA" loading="lazy"><figcaption>DCA en la capa Principal.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="salidas">
+      <div class="eti">Técnico</div>
+      <h2>Salidas y efectos</h2>
+      <p>Lo mismo que en X AIR Edit para las salidas y los efectos de la consola, sin salir de la app.</p>
+      <h3>Editor de salidas (Main LR y mezclas 1–6)</h3>
+      <p>Toca el nombre de <b>Main LR</b> o de una mezcla en la capa Principal, o usa <b>Herramientas → Salidas</b>. Cambia de salida con ‹ › o <kbd>←</kbd> <kbd>→</kbd>. A la izquierda quedan su fader, su medidor, M y S; arriba, el nombre y el color de la mezcla.</p>
+      <table class="tabla">
+        <tr><th>Pestaña</th><th>Qué hay</th></tr>
+        <tr><td><b>Envíos</b></td><td>Solo en las mezclas 1–6: cuánto manda cada canal, el aux y los retornos de FX a esa mezcla, con su medidor. Es lo mismo que ajusta el músico desde su móvil; si la mezcla es estéreo, también el panorama. «MUTE» señala un canal silenciado, que no llega a ninguna mezcla. Arriba, <a href="#que-ve">Qué ve el músico</a>.</td></tr>
+        <tr><td><b>EQ</b></td><td><b>Paramétrica</b> de 6 bandas con curva y <b>Analizador</b> (lo que sale por esa salida). Las bandas que puso el <a href="#acoples">detector de acoples</a> se marcan como muescas. O bien <b>Gráfica</b> o <b>TrueEQ</b> de 31 bandas: arrastra cada barra; doble clic la deja a 0 dB. TrueEQ corrige la interacción entre bandas vecinas, así que la curva sale como la dibujas.</td></tr>
+        <tr><td><b>Compresor</b></td><td>El mismo que en los canales: útil como limitador en el Main o en los in-ears.</td></tr>
+        <tr><td><b>Inserción</b></td><td>Pone un efecto (FX 1–4) en medio de la salida, por ejemplo un GEQ de la consola o un limitador. <b>Abrir el efecto</b> lleva a sus ajustes.</td></tr>
+      </table>
+      <figure><img src="img/envios.jpg" alt="Pestaña Envíos de una mezcla" loading="lazy"><figcaption>Envíos de una mezcla estéreo: el nivel y el panorama de cada canal, con su medidor.</figcaption></figure>
+      <figure><img src="img/salidas.jpg" alt="Editor de salidas con la EQ paramétrica y el analizador" loading="lazy"><figcaption>EQ de una mezcla con el analizador: se ve qué zona sobra antes de tocar.</figcaption></figure>
+      <h3 id="que-ve">Qué ve cada músico</h3>
+      <p>En la pestaña <b>Envíos</b> de cada mezcla, despliega <b>Qué ve el músico</b>:</p>
+      <ul>
+        <li><b>Se ofrece a los músicos</b>: si la mezcla aparece en la lista «Elige tu mezcla». Si la quitas, quien estaba en ella vuelve a esa lista. Útil para la mezcla del pastor o la de la grabación, que nadie debe tocar.</li>
+        <li><b>Un botón por canal</b> (y el aux y los retornos de FX): marcado, el músico lo ve; desmarcado, no le aparece. <b>Ver todos</b> y <b>Ocultar todos</b> para empezar rápido.</li>
+        <li>Se aplica al momento en los móviles conectados, sin recargar ni reiniciar nada. En la lista de envíos, los canales ocultos se ven atenuados.</li>
+        <li>Un canal oculto <b>sigue sonando</b> en la mezcla con el nivel que tenga; solo que el músico no lo ve. Tampoco puede moverlo: el servidor lo rechaza aunque alguien lo intente a mano.</li>
+        <li>En estéreo, el par enlazado (por ejemplo 5-6) se configura en la mezcla impar.</li>
+      </ul>
+      <p>Se guarda en el ordenador del servidor y entra en las <a href="#escenas">escenas</a> como parte de la app. Las claves <code>mezclas</code> y <code>canalesOcultos</code> de <code>config.json</code> solo dan los valores de partida la primera vez.</p>
+      <figure><img src="img/que-ve.jpg" alt="Qué ve el músico en la pestaña Envíos" loading="lazy"><figcaption>Mezcla 3: el músico ve 18 de 21 canales; Caja, Tom 2 y Over L no le aparecen y salen atenuados en los envíos.</figcaption></figure>
+      <div class="nota"><b>Detector de acoples.</b> Solo puede poner muescas en salidas con la EQ <b>paramétrica</b>. Si pasas una salida a gráfica o TrueEQ, esa salida queda sin protección automática.</div>
+      <h3>Efectos (FX 1–4)</h3>
+      <p>Toca el nombre de un retorno o de un envío de FX, o usa <b>Herramientas → Efectos</b>. Arriba eliges FX 1–4 (con la abreviatura de cada efecto) y su nombre.</p>
+      <ul>
+        <li><b>Efecto</b>: los 61 tipos de la XR18 (reverbs, retardos, modulación, ecualizadores, dinámica…). Al cambiarlo, la consola pone los ajustes de fábrica de ese efecto; la app pide confirmación.</li>
+        <li><b>El aparato</b>: cada efecto se ve como el frente de un equipo de rack. Las <b>perillas</b> se giran arrastrando arriba o abajo y muestran su valor con unidad (ms, Hz, dB, %); los interruptores llevan un LED.</li>
+        <li><b>¿Está funcionando?</b> Los LED <b>Entrada</b> y <b>Salida</b> se encienden cuando entra señal al efecto y cuando sale de él, con sus medidores a los lados.</li>
+        <li><b>La pantalla</b> dibuja lo que hace el efecto: la cola de la reverb (predelay y decaimiento), los ecos del retardo bajando con la realimentación, la onda de la modulación a su velocidad, el rotor del Leslie o los semitonos del pitch. En los demás muestra la entrada y la salida de los últimos segundos; en compresores y de-esser, cuánto baja la salida respecto a la entrada.</li>
+        <li>En los ecualizadores gráficos, barras de 31 bandas como en las salidas.</li>
+        <li><b>Envío (master)</b> y <b>Envío ON</b>: el volumen general que llega al efecto. Debajo del aparato, <b>cuánto manda cada canal</b> a ese efecto (también se ajusta eligiendo «FX 1 · …» en el selector de capas de arriba).</li>
+        <li>El fader de la izquierda es el <b>retorno</b>: lo que se oye del efecto en la mezcla.</li>
+        <li>Si el efecto está <b>insertado</b> en un canal o una salida, lo avisa (y el aparato lo indica con «Insertado»): entonces ya no sirve como envío.</li>
+      </ul>
+      <figure><img src="img/efectos.jpg" alt="Editor de efectos" loading="lazy"><figcaption>FX 1 con una reverb de sala: la pantalla dibuja la cola y los LED muestran que entra y sale señal.</figcaption></figure>
+      <p>Las escenas guardan también el procesado de las salidas y los efectos (partes «Procesado de las salidas» y «Efectos»).</p>
+      <div class="nota"><b>Antes de usarlo en un servicio</b>, ejecuta las pruebas con la consola: comprueban que cada ajuste de los efectos tiene el formato que espera tu XR18.</div>
+    </section>
+
+    <section id="herramientas">
+      <div class="eti">Técnico</div>
+      <h2>Herramientas para el directo</h2>
+      <p>En la cabecera, <b>Herramientas ▾</b> (☰ en el móvil). Están agrupadas: <b>En directo</b>, <b>Sonido</b>, <b>Consola</b> y <b>Aplicación</b>.</p>
+      <figure><img src="img/herramientas.jpg" alt="Menú Herramientas" loading="lazy"></figure>
+      <h3>Mensajes a músicos</h3>
+      <p>Escribe un texto o usa una frase rápida y elige a quién: todos, una mezcla o un dispositivo concreto. Verás quién lo ha leído.</p>
+      <figure><img src="img/mensajes.jpg" alt="Mensajes a los músicos" loading="lazy"></figure>
+      <h3>Dispositivos</h3>
+      <p>Quién está conectado, con qué equipo, en qué mezcla y desde cuándo. Desde aquí decides quién lleva cada mezcla:</p>
+      <ul>
+        <li><b>Cada móvil, solo su mezcla</b> viene activado: para entrar en una mezcla que ya tiene alguien hace falta su permiso o el tuyo. Si lo quitas, cualquiera puede elegir cualquier mezcla.</li>
+        <li>El desplegable de cada móvil le <b>asigna otra mezcla</b> al momento.</li>
+        <li><b>Liberar</b> deja libre la de un móvil que ya no está. Pasadas 12 horas se libera sola si otro la elige.</li>
+        <li>Cuando un músico pide entrar en una mezcla ocupada, te sale un aviso con <b>No</b> y <b>Permitir</b>.</li>
+      </ul>
+      <figure><img src="img/dispositivos.jpg" alt="Dispositivos conectados y sus mezclas" loading="lazy"></figure>
+      <h3>Asistente de ganancia</h3>
+      <p>Pide a todos que toquen o canten como en el momento más fuerte de una canción, pulsa <b>Empezar</b> y después <b>Parar</b>. El asistente propone la ganancia de cada entrada para que los picos queden en −12 dB (o −18 dB si quieres más margen). <b>Aplicar a los marcados</b> solo cambia los canales marcados, y se puede deshacer desde el Historial.</p>
+      <figure><img src="img/ganancia.jpg" alt="Asistente de ganancia" loading="lazy"></figure>
+      <h3>Historial y deshacer</h3>
+      <p>Cada cambio aparece con quién lo hizo (el técnico o la mezcla de un músico) y un botón <b>Deshacer</b>. Sirve para saber quién subió el volumen o para volver atrás tras un error.</p>
+      <figure><img src="img/historial.jpg" alt="Historial de cambios" loading="lazy"></figure>
+      <h3>Grupos</h3>
+      <p>Crea y nombra los grupos de canales (Batería, Voces…) que ven técnico y músicos, y los nombres de los 4 grupos de mute.</p>
+      <h3 id="ruteo">Ruteo: entradas, USB y salidas</h3>
+      <p><b>Herramientas → Ruteo</b> elige qué entra en cada canal y qué sale por cada salida, como la página In/Out de X AIR Edit. Tiene cinco pestañas:</p>
+      <ul>
+        <li><b>Entradas</b>: qué conector toma cada canal. Si un cable va a otro conector, se cambia aquí. También puedes hacer que un canal tome un <b>retorno USB</b>, para ensayar con una grabación. Si el canal tiene señal, la app pregunta antes.</li>
+        <li><b>USB</b>: qué manda la consola al ordenador por cada canal USB. Para grabar, usa <a href="#grabar">Grabar por USB</a>.</li>
+        <li><b>Ultranet</b>: las 16 salidas del puerto Ultranet (abajo).</li>
+        <li><b>Salidas Aux</b>: las 6 salidas de monitores. De fábrica, cada una saca su Mezcla. Si un músico no se oye, mira aquí que su salida tenga su mezcla.</li>
+        <li><b>Main y auriculares</b>: qué sale por el Main y por los auriculares.</li>
+      </ul>
+      <figure><img src="img/ruteo.jpg" alt="Ruteo, pestaña Entradas" loading="lazy"><figcaption>Pestaña Entradas: el conector de cada canal y su nivel.</figcaption></figure>
+      <div class="nota"><b>Antes de usarla en un servicio</b>, ejecuta las pruebas con la consola. «Línea 17/18» y «Apagada» están por confirmar.</div>
+      <h3 id="grabar">Grabar por USB</h3>
+      <p><b>Herramientas → Grabar por USB</b> graba cada canal en un archivo separado, más el Main L/R.</p>
+      <p><b>En el Mac de la app</b>, con la consola conectada por USB: elige <b>Después de la EQ</b> o <b>Sin procesar</b> (para mezclar después) y pulsa <b>Grabar</b>. La app prepara la consola, graba y al terminar la deja como estaba. No cambia lo que se oye en la sala ni en los monitores. Mientras graba, el tiempo aparece en la cabecera: tócalo para volver y pulsa <b>Detener</b>.</p>
+      <p>Los archivos quedan en la carpeta <b>grabaciones</b>. Si hubo chasquidos, usa la carpeta terminada en <b>reparada</b>. La primera vez, el Mac pide permiso de micrófono; la app tiene que estar abierta desde Terminal.</p>
+      <figure><img src="img/grabar.jpg" alt="Grabar por USB" loading="lazy"></figure>
+      <p><b>Con otro programa u otro ordenador</b>, abre los pasos uno a uno: conectar, preparar la consola, comprobar la señal, grabar y devolver el ruteo. Pon el programa a la misma frecuencia que la consola (normalmente 48 kHz) y el buffer en 1024 o más.</p>
+      <div class="nota">Haz una grabación corta de prueba antes de un servicio.</div>
+      <h3 id="ultranet">Ultranet (Midas DN4816-O)</h3>
+      <p>La XR18 tiene un puerto <b>ULTRANET</b> con 16 salidas digitales. Con una <b>Midas DN4816-O</b> conectada por cable de red, se convierten en 16 salidas XLR junto al escenario; también sirven para mezcladores personales P16. <b>Herramientas → Ruteo → Ultranet</b> elige qué sale por cada una:</p>
+      <ul>
+        <li><b>Fuente</b>: un canal, una mezcla, el Main, los retornos de FX o el USB. La salida 1 de la tabla es la salida XLR 1 de la caja.</li>
+        <li><b>Punto</b>: para un canal, dónde se toma la señal (entrada, antes o después de la EQ, antes o después del fader; «con mute» se calla al silenciar el canal).</li>
+        <li><b>Preajuste in-ears</b>: Mezclas 1–6 en las salidas 1–6 y Main L/R en la 7 y la 8. Conecta ahí los transmisores de in-ears: lo que cada músico ajusta en su móvil sale igual.</li>
+        <li>Cada salida tiene su medidor, para ver que llega señal.</li>
+      </ul>
+      <p>No añade mezclas: siguen siendo las 6 de la consola. El ruteo se guarda en las escenas, en la parte «Ruteo».</p>
+      <figure><img src="img/ultranet.jpg" alt="Ruteo Ultranet" loading="lazy"><figcaption>Preajuste in-ears: las mezclas salen por las salidas 1–6 de la DN4816-O.</figcaption></figure>
+      <div class="nota"><b>Antes de usarla en un servicio</b>, ejecuta las pruebas con la consola: comprueban que la lista de fuentes coincide con tu XR18.</div>
+    </section>
+
+    <section id="acoples">
+      <div class="eti">Técnico</div>
+      <h2>Detector de acoples</h2>
+      <p>El botón <b>Acoples</b> funciona como un <i>feedback destroyer</i> en cada salida (Main LR y Mezclas 1–6). Cuando algo empieza a pitar, encuentra la frecuencia y coloca un corte estrecho en la EQ de esa salida. Nunca toca las bandas que tú ya has ajustado.</p>
+      <figure><img src="img/acoples.jpg" alt="Detector de acoples" loading="lazy"><figcaption>Una fila por salida. Las bandas naranjas son cortes del detector; toca una para quitarla.</figcaption></figure>
+      <ul>
+        <li><b>Situación</b>: <i>Prueba de sonido</i> (sin música, más sensible) o <i>En vivo</i> (más exigente).</li>
+        <li><b>Modo</b>: <i>Proponer</i> (confirmas cada corte) o <i>Automático</i>.</li>
+        <li><b>Antes del servicio</b>: sin música, sube poco a poco una salida hasta que acople. El detector corta y tú sigues subiendo. Repite salida por salida.</li>
+        <li>O usa el <a href="#ringout">ring-out guiado</a>, que sube el fader por ti.</li>
+        <li>Para tras <b>3 o 4 cortes</b> por salida y después trabaja unos <b>6 dB por debajo</b> del punto de acople. Más cortes ganan muy poco y dejan la voz hueca; justo en el límite, la voz suena metálica aunque no llegue a pitar.</li>
+        <li>Desactiva las mezclas de in-ears: no acoplan por el aire, y así las demás se revisan más a menudo.</li>
+        <li>No abras el analizador (RTA) en la app oficial mientras el detector está activo: los dos se pelean por él.</li>
+      </ul>
+      <h3 id="ringout">Ring-out guiado</h3>
+      <p>Cada salida tiene un botón <b>Ring-out</b>. Úsalo en la prueba de sonido, <b>sin música y sin que nadie hable</b>, con los micrófonos abiertos como en el culto y los monitores en su sitio.</p>
+      <ol>
+        <li>La app sube sola el fader de esa salida, 1 dB cada poco, como mucho 12 dB por encima de su nivel.</li>
+        <li>Cuando acopla, corta con una muesca estrecha y baja el fader 4 dB para que deje de pitar. Luego sigue subiendo.</li>
+        <li>Para al llegar al tope, tras <b>4 muescas</b> o si ya no puede cortar más (sin bandas libres o con la muesca al máximo).</li>
+        <li>Al final te dice dónde acopló, cuánto volumen has ganado y cuánto margen queda sobre tu nivel de antes. El fader vuelve a tu nivel, o a 6 dB bajo el acople si tu nivel estaba demasiado cerca. También puedes dejarlo 6 dB bajo lo probado.</li>
+      </ol>
+      <p>Si tocas el fader durante la subida, sigues tú a mano: el detector sigue cortando y pulsas <b>Terminar</b> cuando tengas el volumen que necesitas. Si el detector estaba apagado, se enciende solo para el ring-out y se apaga al acabar. No funciona en salidas con la EQ gráfica.</p>
+      <figure><img src="img/ringout.jpg" alt="Resultado del ring-out guiado" loading="lazy"><figcaption>Ring-out de la cuña de voz: tres acoples cortados (uno necesitó una muesca más honda) y 8 dB más de volumen antes de acoplar.</figcaption></figure>
+    </section>
+
+    <section id="escenas">
+      <div class="eti">Técnico</div>
+      <h2>Escenas</h2>
+      <p><b>Herramientas → Escenas</b> guarda la mezcla completa con un nombre («Culto domingo 11:00»). Puedes descargarla como archivo, subirla en otro momento y cargarla eligiendo qué partes aplicar:</p>
+      <ul>
+        <li>nombres y colores;</li>
+        <li>Main LR;</li>
+        <li>mezclas de monitores;</li>
+        <li>procesado de canales;</li>
+        <li>procesado de las salidas (EQ, EQ gráfica, compresor e inserción);</li>
+        <li>efectos (tipo y ajustes de FX 1–4);</li>
+        <li>ganancia y 48V (desmarcado por defecto, por seguridad);</li>
+        <li>el ruteo: entradas, USB, Ultranet y salidas (desmarcado por defecto, porque puede dejar canales o salidas en silencio);</li>
+        <li>los grupos de la app y qué ve cada músico.</li>
+      </ul>
+      <p>Antes de cargar, se guarda sola una copia «Antes de cargar…» para poder volver atrás. Se conservan las 5 copias más recientes y las anteriores se borran solas; las escenas que guardas tú no se borran nunca. Después de cargar, la app vuelve a leer la consola, reenvía lo que no haya llegado y lo indica en el registro de la vista del servidor.</p>
+      <figure><img src="img/escenas.jpg" alt="Escenas" loading="lazy"></figure>
+      <div class="nota"><b>Ojo.</b> Son escenas de esta app. No son los snapshots internos de la XR18 ni los archivos de X AIR Edit.</div>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="servidor">
+      <div class="eti">El PC</div>
+      <h2>Vista del servidor</h2>
+      <p>Ábrela con el acceso <b>Monitores XR18 - Servidor</b> del escritorio. Desde otro equipo, entra en <code>mezcla.local/servidor</code> con el PIN del técnico.</p>
+      <figure><img src="img/servidor.jpg" alt="Vista del servidor" loading="lazy"></figure>
+      <ul>
+        <li><b>Para entrar</b>: la dirección en grande y un QR para músicos y otro para el técnico. Ponla en una pantalla visible o imprime el QR.</li>
+        <li><b>Consola</b>: si está conectada, su IP y su firmware.</li>
+        <li><b>Dispositivos conectados</b>: cada móvil con su mezcla.</li>
+        <li><b>Servicio</b>: versión, tiempo en marcha, puerto y si arranca solo. <b>Reiniciar servidor</b> lo reinicia en unos segundos.</li>
+        <li><b>Registro</b>: lo que va pasando, útil si algo falla.</li>
+      </ul>
+    </section>
+
+    <section id="actualizar">
+      <div class="eti">Mantenimiento</div>
+      <h2>Actualizaciones</h2>
+      <p>Cuando el PC tiene internet, el servidor mira cada 6 horas si hay una versión nueva en GitHub. Si la hay, aparece <b>«Nueva versión disponible en GitHub»</b> en la vista del técnico y en la del servidor, con la lista de cambios.</p>
+      <figure><img src="img/aviso-version.jpg" alt="Aviso de nueva versión" loading="lazy"><figcaption>El aviso, en una esquina para no tapar la mesa.</figcaption></figure>
+      <ul>
+        <li><b>Nunca se instala sola.</b> Pulsa <i>Actualizar ahora</i> cuando no haya servicio. Tarda unos segundos y todas las pantallas se recargan solas.</li>
+        <li>Si la versión nueva no consigue arrancar, el servidor <b>vuelve solo a la anterior</b> y avisa.</li>
+        <li>En la Wi-Fi de la consola no hay internet. Las versiones nuevas se ven cuando el PC tiene internet por otra vía, por ejemplo un cable a la red de la iglesia.</li>
+      </ul>
+      <h3>Token de GitHub (solo si el repositorio es privado)</h3>
+      <p>Mientras el código esté en un repositorio privado, el PC necesita un permiso de solo lectura para ver las versiones:</p>
+      <ol>
+        <li>En GitHub, con la cuenta que tiene acceso: <i>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</i>.</li>
+        <li>En <i>Repository access</i>, elige <b>Only select repositories</b> y marca el repositorio de Monitores XR18.</li>
+        <li>En <i>Permissions → Contents</i>, elige <b>Read-only</b>. No hace falta ningún otro permiso.</li>
+        <li>Copia el token (empieza por <code>github_pat_</code>), vuelve a ejecutar <b>Instalar.cmd</b> y pégalo cuando lo pida.</li>
+      </ol>
+      <p>Cuando caduque, la vista del servidor lo dirá: crea otro y repite el paso 4.</p>
+    </section>
+
+    <!-- ====================================================== -->
+    <section id="problemas">
+      <div class="eti">Ayuda</div>
+      <h2>Problemas frecuentes</h2>
+      <details><summary>El móvil no abre «mezcla.local»</summary>
+        <ul>
+          <li>Comprueba que el móvil está en la <b>misma Wi-Fi que la consola y el PC</b>, no en otra de la iglesia ni con datos móviles. Si avisa «sin internet», elige mantener la conexión.</li>
+          <li>Escribe la barra final: <code>mezcla.local/</code>. Sin ella, algunos navegadores hacen una búsqueda.</li>
+          <li>En algunos Android los nombres <code>.local</code> no funcionan. Usa la dirección con números o el QR de la vista del servidor.</li>
+        </ul>
+      </details>
+      <details><summary>La vista del servidor dice «Buscando la consola…»</summary>
+        <ul>
+          <li>¿Está encendida la XR18? ¿El PC está conectado a su Wi-Fi o a su misma red por cable?</li>
+          <li>Si usas un router, la consola y el PC tienen que estar en la misma red.</li>
+          <li>Mira el <b>Registro</b> de la vista del servidor.</li>
+        </ul>
+      </details>
+      <details><summary>Las pantallas de los músicos se quedan congeladas</summary>
+        <p>El PC ha entrado en reposo o se ha desconectado de la Wi-Fi. Vuelve a ejecutar el instalador y acepta «evitar el reposo». Conectar el PC por cable también ayuda.</p>
+      </details>
+      <details><summary>He olvidado el PIN del técnico</summary>
+        <p>Vuelve a ejecutar <b>Instalar.cmd</b> en el PC y escribe un PIN nuevo. Las escenas y la configuración se conservan.</p>
+      </details>
+      <details><summary>Dice «Demasiados intentos» al poner el PIN</summary>
+        <p>Tras varios PIN equivocados, el servidor deja de aceptarlos desde ese equipo: 30 segundos la primera vez, y más si se insiste (hasta 15 minutos). Espera, o entra desde otro equipo.</p>
+      </details>
+      <details><summary>Mi mezcla la tiene otro móvil (cambié de teléfono)</summary>
+        <p>Tócala y pulsa <b>Pedir permiso</b>, o que el técnico la libere en <i>Herramientas → Dispositivos</i>. También pasa si borras los datos del navegador o si entras en modo privado: para el servidor es otro móvil.</p>
+      </details>
+      <details><summary>La página solo dice «Dirección no permitida»</summary>
+        <p>Por seguridad, el servidor solo responde a su nombre en la red y a direcciones con números. Si le has puesto otro nombre en tu router, añádelo en <code>config.json</code>: <code>"hostsPermitidos": ["monitores.miiglesia.lan"]</code>.</p>
+      </details>
+      <details><summary>La dirección lleva «:8099»</summary>
+        <p>Otro programa del PC usa el puerto 80, así que el servidor usa el 8099 y lo avisa en la vista del servidor. Funciona igual: escribe la dirección tal como aparece allí.</p>
+      </details>
+      <details><summary>Algo pita y no encuentro qué</summary>
+        <p>Abre <b>Acoples</b>, activa Main LR y las mezclas de cuñas en modo <i>Proponer</i>. El detector señalará la salida y la frecuencia. Mientras tanto, baja un poco esa salida.</p>
+      </details>
+      <details><summary>Acopla antes de llegar al volumen que necesito</summary>
+        <p>El detector de acoples gana unos pocos dB. Lo que da margen de verdad es la colocación, por este orden:</p>
+        <ul>
+          <li><b>Micrófono cerca de la boca.</b> Cada vez que se reduce la distancia a la mitad se ganan unos 6 dB. Un micrófono de diadema para quien predica da mucho más margen que uno de atril a un palmo.</li>
+          <li><b>Altavoces por delante de los micrófonos</b>, elevados y apuntando a la gente, no a paredes ni al techo. La parte trasera del micrófono, la que capta menos, hacia el altavoz o el monitor más cercano.</li>
+          <li><b>Solo los micrófonos que se usan, abiertos.</b> Cada vez que se duplica el número de micrófonos abiertos se pierden unos 3 dB. Durante la predicación, silencia las voces con un grupo de mute.</li>
+          <li><b>Cuidado con los monitores de suelo</b>: muchas veces el acople sale por ahí. Activa esa mezcla en el detector para comprobarlo.</li>
+          <li><b>Sala sin tratar</b>: cortinas gruesas o paneles en la pared de detrás de quien habla y en la que reciben los altavoces ayudan mucho. Con la sala llena hay más margen que en la prueba con la sala vacía.</li>
+          <li>Subir el equipo o la salida de la consola es lo mismo para el acople: cuenta la ganancia total. Si al fondo no se entiende, mejor un altavoz de refuerzo más cerca de esas filas que subir los principales.</li>
+        </ul>
+      </details>
+      <details><summary>No aparecen versiones nuevas</summary>
+        <p>Hace falta internet en el PC y, si el repositorio es privado, un token válido (ver <a href="#actualizar">Actualizaciones</a>). La vista del servidor muestra el motivo en <i>Actualizaciones</i>.</p>
+      </details>
+    </section>
+
+    <section id="desinstalar">
+      <div class="eti">Si hace falta</div>
+      <h2>Desinstalar</h2>
+      <p>Ve a <i>Configuración → Aplicaciones → Monitores XR18 → Desinstalar</i>, o ejecuta <b>Desinstalar.cmd</b>. Quita el servicio, el cortafuegos y los accesos. La configuración y las escenas solo se borran si lo confirmas.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Monitores XR18 · Manual de uso · Versión 1.1 · © 2026<br>
+  Hecho para la XR18, sin relación oficial con Behringer. Manual, video y música creados con la ayuda de Claude.
+</footer>
+
+<script>
+  // Marca en el índice la sección visible.
+  const enlaces = [...document.querySelectorAll('#indice a')];
+  const obs = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) enlaces.forEach((a) => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach((s) => obs.observe(s));
+</script>
+</body>
+</html>
