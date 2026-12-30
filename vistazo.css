@@ -1,0 +1,36 @@
+/* Vistazo de las herramientas propias: escenas fijas que avanzan al desplazarse (vistazo.js) */
+.vistazo { margin-top: 100px; background: #0c0c0d; color: #f3f0e8; }
+.vistazo .vtit { padding-top: 110px; text-align: center; } .vistazo .vtit h2 { font-size: clamp(38px, 6.4vw, 84px); line-height: 1.02; max-width: 13em; margin-inline: auto; }
+.vistazo .vtit p { margin: 22px auto 0; max-width: 34em; font-size: clamp(18px, 1.7vw, 21px); color: #b5b0a5; }
+.esc { padding-block: 70px; } .esc .tx h3 { font-size: clamp(32px, 4.3vw, 58px); line-height: 1.05; } .esc .tx p { margin-top: 18px; max-width: 26em; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: #b5b0a5; }
+.esc .cu { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 60px; align-items: center; }
+.esc .vi { position: relative; height: min(66vh, 600px); }
+.vistazo .mas { padding-block: 10px 110px; } .vistazo .mas p { max-width: 44em; margin-inline: auto; text-align: center; color: #b5b0a5; } .vistazo .mas a { color: #f0a489; }
+.puntos { display: none; }
+
+/* Con movimiento: todas las escenas en el mismo sitio, dentro de un carril alto */
+.vistazo.mov .carril { height: calc(var(--n) * 95vh + 40vh); } .vistazo.mov .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.vistazo.mov .esc { position: absolute; inset: 0; padding: 0; display: grid; align-items: center; visibility: hidden; will-change: opacity, transform; }
+.vistazo.mov .puntos { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: grid; gap: 4px; z-index: 5; }
+.puntos button { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; } .puntos button::before { content: ""; width: 8px; height: 8px; border-radius: 9px; background: rgba(255,255,255,.28); transition: height .3s, background .3s; } .puntos button[aria-current="true"]::before { height: 22px; background: #f0a489; } .puntos button:focus-visible { outline: 2px solid #f0a489; border-radius: 8px; }
+
+/* Lienzo de cada dibujo: 640 × 500, escalado entero */
+.li { position: absolute; left: 50%; top: 50%; width: 640px; height: 500px; margin: -250px 0 0 -320px; font: 600 21px/1.2 var(--sans); color: #f1f2f4; transform-origin: 50% 50%; will-change: transform; } .li * { box-sizing: border-box; }
+.li canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pa { position: absolute; background: #17181b; border-radius: 28px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.1), 0 40px 90px rgba(0,0,0,.6); overflow: hidden; }
+.tel { position: absolute; width: 238px; height: 480px; border-radius: 40px; background: #101113; box-shadow: 0 0 0 7px #26272b, 0 0 0 8.5px #44464c, 0 40px 90px rgba(0,0,0,.7); overflow: hidden; padding: 20px 14px; }
+.tel .cab { font-size: 23px; padding: 2px 6px 12px; } .tel .cab small { display: block; font-size: 15px; font-weight: 500; color: #9a9ca3; }
+.cana { display: grid; grid-template-columns: 82px 1fr; gap: 11px; align-items: center; height: 52px; margin-bottom: 7px; padding: 6px; border-radius: 13px; background: #1c1d21; overflow: hidden; font-size: 15px; } .cana b { display: grid; place-items: center; height: 40px; border-radius: 9px; border-top: 3px solid var(--c); background: color-mix(in srgb, var(--c) 28%, #15161a); }
+.cana i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c) var(--v), #08090a var(--v)); }
+.te { position: absolute; border-radius: 14px; border-top: 4px solid var(--c); background: color-mix(in srgb, var(--c) 30%, #15161a); display: grid; place-items: center; font-size: 18px; }
+.men { position: absolute; inset: 0; background: #ff7a33; color: #1a0b02; display: grid; align-content: center; justify-items: center; text-align: center; padding: 20px; font-size: 38px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; } .men small { font-size: 16px; font-weight: 600; letter-spacing: 0; margin-bottom: 14px; } .men span { margin-top: 26px; font-size: 18px; letter-spacing: 0; padding: 13px 22px; border-radius: 99px; background: #1a0b02; color: #ff9d68; }
+.qu { position: absolute; left: 300px; width: 320px; height: 66px; border-radius: 18px; background: #1c1d21; display: flex; align-items: center; gap: 14px; padding: 0 20px; } .qu i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); } .qu span { margin-left: auto; font-size: 18px; font-weight: 500; color: #9a9ca3; } .qu.si span { color: #4be089; }
+.fg { position: absolute; left: 28px; right: 28px; height: 44px; display: grid; grid-template-columns: 104px 1fr 92px; gap: 16px; align-items: center; font-size: 19px; } .fg .ba { position: relative; height: 18px; border-radius: 5px; background: #08090a; overflow: hidden; } .fg .ba i { position: absolute; inset: 0; transform-origin: 0 50%; background: #2fc46f; } .fg em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: #ff9d68; }
+.zona { position: absolute; border-radius: 8px; background: rgba(47,196,111,.13); box-shadow: inset 0 0 0 2px rgba(75,224,137,.55); }
+.hi { position: absolute; left: 0; width: 440px; height: 88px; border-radius: 20px; background: #1c1d21; padding: 16px 20px; } .hi small { display: block; margin-top: 7px; font-size: 17px; font-weight: 500; color: #9a9ca3; } .hi span { position: absolute; right: 14px; top: 21px; height: 46px; padding: 0 18px; display: grid; place-items: center; border-radius: 13px; background: #2c2d32; font-size: 17px; }
+.fv { position: absolute; left: 490px; top: 20px; width: 130px; height: 460px; border-radius: 26px; background: #17181b; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.1); } .fv .ra { position: absolute; left: 61px; top: 74px; width: 9px; height: 316px; border-radius: 5px; background: #08090a; } .fv .re { position: absolute; left: 61px; width: 9px; bottom: 70px; border-radius: 5px; background: #ffcf2e; } .fv .ta { position: absolute; left: 33px; width: 64px; height: 38px; border-radius: 11px; background: linear-gradient(transparent 17px, #2a2b2f 17px 20px, transparent 20px), linear-gradient(#fff, #d3d4d9); box-shadow: 0 8px 18px rgba(0,0,0,.5); } .fv b, .fv em { position: absolute; left: 0; right: 0; text-align: center; font-size: 18px; font-style: normal; } .fv b { top: 24px; } .fv em { bottom: 20px; font-variant-numeric: tabular-nums; color: #b9bbc2; }
+
+@media (max-width: 860px) {
+  .esc .cu { grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: center; } .vistazo.mov .esc .cu { height: 100%; padding-block: 40px 56px; grid-template-rows: auto minmax(0, 1fr); } .vistazo.mov .esc .vi { height: 100%; } .esc .vi { height: 78vw; max-height: 480px; }
+  .esc .tx p { margin-top: 12px; } .vistazo.mov .puntos { right: auto; top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; } .puntos button[aria-current="true"]::before { height: 8px; width: 22px; } .vistazo .vtit { padding-top: 80px; } .esc { padding-block: 44px; }
+}

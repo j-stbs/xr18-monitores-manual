@@ -58,25 +58,25 @@
       <table class="tabla">
         <tr><th>Equipo</th><th>Para qué</th></tr>
         <tr><td>Consola <b>Behringer XR18</b></td><td>La mesa. Los in-ears o monitores van en sus salidas Aux.</td></tr>
-        <tr><td><b>PC con Windows 10 u 11</b></td><td>Hace de puente entre la consola y los móviles. Arranca solo con Windows. Vale un portátil modesto.</td></tr>
-        <tr><td><b>Router Wi-Fi</b></td><td>Conectado a la consola por cable. La Wi-Fi propia de la XR18 admite 4 equipos como máximo, contando el PC: solo sirve para grupos de hasta 3 dispositivos.</td></tr>
-        <tr><td>Móviles y tabletas</td><td>Cualquier navegador moderno (Safari, Chrome…). No hay que instalar nada.</td></tr>
+        <tr><td><b>Ordenador con Windows, Mac o Linux</b></td><td>Hace de puente entre la consola y los móviles. Es el único sitio donde se instala algo, y arranca solo. Windows 10 u 11, macOS 13.5 o posterior, o un Linux de 64 bits con systemd. Vale un portátil modesto.</td></tr>
+        <tr><td><b>Router Wi-Fi</b></td><td>Conectado a la consola por cable. Cuando la XR18 crea su propia Wi-Fi (modo <i>Access Point</i>), no deja que los equipos conectados se comuniquen entre sí: los móviles no llegarían al ordenador. Además, admite 4 equipos como máximo.</td></tr>
+        <tr><td>Móviles y tabletas</td><td>Los músicos entran desde el navegador (Safari, Chrome…).</td></tr>
       </table>
     </section>
 
     <!-- ====================================================== -->
     <section id="instalar">
       <div class="eti">Una sola vez</div>
-      <h2>Instalación en Windows</h2>
+      <h2>Instalación</h2>
+      <h3 id="windows">En Windows</h3>
       <ol class="pasos">
-        <li><b>Descarga el paquete</b> <code>XR18Web-Windows-…zip</code> de la página <i>Releases</i> del repositorio de GitHub (mientras el repositorio sea privado, hace falta tener acceso).</li>
+        <li><b>Descarga</b> <a href="https://github.com/j-stbs/xr18-monitores/releases/latest/download/XR18Web-Windows.zip"><code>XR18Web-Windows.zip</code></a>.</li>
         <li><b>Descomprímelo entero</b>: clic derecho → <i>Extraer todo…</i>. No lo ejecutes desde dentro del ZIP.</li>
         <li>Doble clic en <b>Instalar.cmd</b> y acepta el aviso de permisos de administrador. Si Windows dice «Windows protegió su PC», pulsa <i>Más información → Ejecutar de todas formas</i>.</li>
         <li>Responde a las preguntas:
           <ul>
             <li><b>PIN del técnico</b>: de 4 a 8 cifras. Mejor 6 o más, y que no sea 1234 ni una fecha.</li>
             <li><b>Nombre en la red</b>: por defecto <code>mezcla</code>, así se entra con <code>mezcla.local</code>.</li>
-            <li><b>Token de GitHub</b>: solo si el repositorio es privado (ver <a href="#actualizar">Actualizaciones</a>). Si no, pulsa Enter.</li>
             <li><b>Evitar el reposo</b>: di que sí. Si el PC se duerme, las pantallas de los músicos se congelan.</li>
             <li><b>Abrir la vista del servidor al iniciar sesión</b>: recomendado si el PC se usa solo para esto.</li>
           </ul>
@@ -90,7 +90,37 @@
         <li>Una regla del cortafuegos que solo deja entrar a equipos de la red local.</li>
         <li>El acceso directo <b>Monitores XR18 - Servidor</b> en el escritorio y en el menú Inicio.</li>
       </ul>
-      <div class="nota"><b>Para cambiar el PIN</b> o añadir el token más tarde, vuelve a ejecutar <b>Instalar.cmd</b>. Se conservan la configuración, las escenas y los grupos.</div>
+      <div class="nota"><b>Para cambiar el PIN</b>, vuelve a ejecutar <b>Instalar.cmd</b>. Se conservan la configuración, las escenas y los grupos.</div>
+      <h3 id="mac">En Mac</h3>
+      <ol class="pasos">
+        <li><b>Descarga</b> <a href="https://github.com/j-stbs/xr18-monitores/releases/latest/download/XR18Web-Mac.zip"><code>XR18Web-Mac.zip</code></a>, ábrelo y arrastra <b>Monitores XR18</b> a la carpeta Aplicaciones.</li>
+        <li><b>Ábrela desde Aplicaciones.</b> La primera vez macOS la bloquea, porque no lleva la firma de pago de Apple. Cierra el aviso sin moverla a la papelera, ve a <i>Ajustes del Sistema → Privacidad y seguridad</i>, baja hasta <i>Seguridad</i> y pulsa <b>Abrir igualmente</b>.</li>
+        <li>Escribe el <b>PIN del técnico</b> y el <b>nombre en la red</b>. Deja marcado que arranque al iniciar sesión si ese Mac se usa siempre para esto.</li>
+        <li>Si pregunta si puede buscar dispositivos en la <b>red local</b>, pulsa <b>Permitir</b>. Sin eso no encuentra la consola.</li>
+        <li>Se abre la <a href="#servidor">vista del servidor</a> con la dirección y el código QR. Listo.</li>
+      </ol>
+      <p>La app queda en la <b>barra de menús</b>, arriba a la derecha, con el dibujo de tres faders. Desde ahí se abre la vista del servidor, se copia la dirección para los músicos, se cambia el PIN o se para el servidor. Mientras funciona, el Mac no se duerme solo; no cierres la tapa.</p>
+      <h3 id="linux">En Linux</h3>
+      <p>Hace falta un sistema de 64 bits con systemd: Ubuntu 20.04, Debian 10, Fedora, Raspberry Pi OS de 64 bits o más nuevos. No hay que instalar Node.js, va incluido.</p>
+      <ol class="pasos">
+        <li><b>Descarga</b> <a href="https://github.com/j-stbs/xr18-monitores/releases/latest/download/XR18Web-Linux.tar.gz"><code>XR18Web-Linux.tar.gz</code></a>.</li>
+        <li><b>Abre una terminal</b> en la carpeta de la descarga y ejecuta:<pre><code>tar -xzf XR18Web-Linux.tar.gz
+cd XR18Web-Linux-*
+bash instalar.sh</code></pre></li>
+        <li>Escribe tu contraseña de administrador y responde: el <b>PIN del técnico</b>, el <b>nombre en la red</b> y si quieres <b>evitar el reposo</b> (di que sí).</li>
+        <li>Abre <code>http://localhost/servidor</code> en ese equipo. Es la <a href="#servidor">vista del servidor</a>, con la dirección y el código QR. También está en el menú de aplicaciones.</li>
+      </ol>
+      <p>Queda como un <b>servicio que arranca con el equipo</b>, sin iniciar sesión, y se vuelve a levantar solo si se cae. La app va en <code>/opt/xr18web</code> y la configuración, las escenas y el registro en <code>/var/lib/xr18web</code>. Si usas <code>ufw</code> o <code>firewalld</code>, el instalador deja entrar solo a la red local. El botón <b>Grabar</b> no funciona en Linux: para grabar por USB usa un programa como Ardour.</p>
+      <h3 id="probado">Qué está probado</h3>
+      <p>La conexión, las mezclas, los medidores, la EQ, las escenas y el ruteo se han probado con una XR18 real (firmware 1.16). Lo nuevo de la versión 1.1 se ha probado con un simulador de la consola, y la instalación en Linux, en máquinas de prueba con Ubuntu. <b>Falta por probar</b>:</p>
+      <ul>
+        <li>con una XR18 real: la mezcla unida a cada móvil, las mezclas guardadas y grabar desde la app;</li>
+        <li>muchos móviles a la vez en un directo largo;</li>
+        <li>el instalador de la 1.1 en Windows, y la app en un Mac con Intel;</li>
+        <li>Linux con una XR18 real, con escritorio o en una Raspberry Pi;</li>
+        <li>otras consolas de las series X AIR y M AIR.</li>
+      </ul>
+      <p>Pruébalo en un ensayo antes de usarlo en un directo y guarda una escena de tu consola. Se ofrece tal cual, sin garantía. Si algo falla, <a href="https://github.com/j-stbs/xr18-monitores/issues">avísanos en GitHub</a>.</p>
     </section>
 
     <!-- ====================================================== -->
@@ -98,8 +128,8 @@
       <div class="eti">Cada domingo</div>
       <h2>El día del servicio</h2>
       <ol class="pasos">
-        <li><b>Enciende la XR18.</b> Espera a que su Wi-Fi esté disponible.</li>
-        <li><b>Enciende el PC.</b> No hace falta abrir nada: el servidor arranca solo y busca la consola.</li>
+        <li><b>Enciende la XR18 y el router.</b> Espera a que la Wi-Fi del router esté disponible.</li>
+        <li><b>Enciende el ordenador.</b> El servidor arranca solo y busca la consola. En Mac arranca al iniciar sesión.</li>
         <li>Mira la <b>vista del servidor</b>: en <i>Consola</i> debe poner <b>Conectada</b>.</li>
         <li>Los músicos se conectan a la misma Wi-Fi y entran en <code>mezcla.local/</code> o escanean el QR.</li>
         <li>El técnico entra en <code>mezcla.local/tecnico</code> con su PIN.</li>
@@ -113,7 +143,7 @@
       <h2>Tu mezcla, desde tu móvil</h2>
       <h3>Entrar</h3>
       <ol>
-        <li>Conecta el móvil a la <b>Wi-Fi del grupo</b> (la del router o la de la consola). Si el móvil avisa de que esa red no tiene internet, pulsa «Mantener conexión».</li>
+        <li>Conecta el móvil a la <b>Wi-Fi del grupo</b>, la del router. Si el móvil avisa de que esa red no tiene internet, pulsa «Mantener conexión».</li>
         <li>Abre el navegador y escribe <code>mezcla.local/</code> con la barra final, o la dirección con números que te den (por ejemplo <code>192.168.1.105</code>). También puedes escanear el QR de la vista del servidor.</li>
         <li><b>Elige tu mezcla</b> (Batería, Bajo, Voz…). Queda unida a tu móvil, y la próxima vez entras directamente.</li>
       </ol>
@@ -314,7 +344,7 @@
       <h3 id="grabar">Grabar por USB</h3>
       <p><b>Herramientas → Grabar por USB</b> graba cada canal en un archivo separado, más el Main L/R.</p>
       <p><b>En el Mac de la app</b>, con la consola conectada por USB: elige <b>Después de la EQ</b> o <b>Sin procesar</b> (para mezclar después) y pulsa <b>Grabar</b>. La app prepara la consola, graba y al terminar la deja como estaba. No cambia lo que se oye en la sala ni en los monitores. Mientras graba, el tiempo aparece en la cabecera: tócalo para volver y pulsa <b>Detener</b>.</p>
-      <p>Los archivos quedan en la carpeta <b>grabaciones</b>. Si hubo chasquidos, usa la carpeta terminada en <b>reparada</b>. La primera vez, el Mac pide permiso de micrófono; la app tiene que estar abierta desde Terminal.</p>
+      <p>Los archivos quedan en la carpeta <b>grabaciones</b>. Si hubo chasquidos, usa la carpeta terminada en <b>reparada</b>. La primera vez, el Mac pide permiso de micrófono: acéptalo. Si no sale el aviso, actívalo en <i>Ajustes del Sistema → Privacidad y seguridad → Micrófono</i>. Avisa a las personas a las que vas a grabar.</p>
       <figure><img src="img/grabar.jpg" alt="Grabar por USB" loading="lazy"></figure>
       <p><b>Con otro programa u otro ordenador</b>, abre los pasos uno a uno: conectar, preparar la consola, comprobar la señal, grabar y devolver el ruteo. Pon el programa a la misma frecuencia que la consola (normalmente 48 kHz) y el buffer en 1024 o más.</p>
       <div class="nota">Haz una grabación corta de prueba antes de un servicio.</div>
@@ -400,17 +430,8 @@
       <ul>
         <li><b>Nunca se instala sola.</b> Pulsa <i>Actualizar ahora</i> cuando no haya servicio. Tarda unos segundos y todas las pantallas se recargan solas.</li>
         <li>Si la versión nueva no consigue arrancar, el servidor <b>vuelve solo a la anterior</b> y avisa.</li>
-        <li>En la Wi-Fi de la consola no hay internet. Las versiones nuevas se ven cuando el PC tiene internet por otra vía, por ejemplo un cable a la red de la iglesia.</li>
+        <li>Las versiones nuevas solo se ven cuando el equipo tiene internet, por ejemplo si el router está conectado a la red de la iglesia. Para mezclar no hace falta internet.</li>
       </ul>
-      <h3>Token de GitHub (solo si el repositorio es privado)</h3>
-      <p>Mientras el código esté en un repositorio privado, el PC necesita un permiso de solo lectura para ver las versiones:</p>
-      <ol>
-        <li>En GitHub, con la cuenta que tiene acceso: <i>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</i>.</li>
-        <li>En <i>Repository access</i>, elige <b>Only select repositories</b> y marca el repositorio de Monitores XR18.</li>
-        <li>En <i>Permissions → Contents</i>, elige <b>Read-only</b>. No hace falta ningún otro permiso.</li>
-        <li>Copia el token (empieza por <code>github_pat_</code>), vuelve a ejecutar <b>Instalar.cmd</b> y pégalo cuando lo pida.</li>
-      </ol>
-      <p>Cuando caduque, la vista del servidor lo dirá: crea otro y repite el paso 4.</p>
     </section>
 
     <!-- ====================================================== -->
@@ -426,16 +447,17 @@
       </details>
       <details><summary>La vista del servidor dice «Buscando la consola…»</summary>
         <ul>
-          <li>¿Está encendida la XR18? ¿El PC está conectado a su Wi-Fi o a su misma red por cable?</li>
-          <li>Si usas un router, la consola y el PC tienen que estar en la misma red.</li>
+          <li>¿Está encendida la XR18? ¿Está conectada por cable al router? ¿El equipo está en la red de ese router?</li>
+          <li>En Mac: <i>Ajustes del Sistema → Privacidad y seguridad → Red local</i>, con «Monitores XR18» activada.</li>
+          <li>La Wi-Fi que crea la propia XR18 no sirve: no deja que los móviles lleguen al ordenador. Usa la del router.</li>
           <li>Mira el <b>Registro</b> de la vista del servidor.</li>
         </ul>
       </details>
       <details><summary>Las pantallas de los músicos se quedan congeladas</summary>
-        <p>El PC ha entrado en reposo o se ha desconectado de la Wi-Fi. Vuelve a ejecutar el instalador y acepta «evitar el reposo». Conectar el PC por cable también ayuda.</p>
+        <p>El PC ha entrado en reposo o se ha desconectado de la Wi-Fi. En Windows, y en Linux vuelve a ejecutar el instalador y acepta «evitar el reposo». En Mac, no cierres la tapa. Conectar el PC por cable también ayuda.</p>
       </details>
       <details><summary>He olvidado el PIN del técnico</summary>
-        <p>Vuelve a ejecutar <b>Instalar.cmd</b> en el PC y escribe un PIN nuevo. Las escenas y la configuración se conservan.</p>
+        <p>En Windows, vuelve a ejecutar <b>Instalar.cmd</b> y escribe un PIN nuevo; en Linux, <code>bash instalar.sh</code>. En Mac, menú de la app → <b>Cambiar el PIN…</b> Las escenas y la configuración se conservan.</p>
       </details>
       <details><summary>Dice «Demasiados intentos» al poner el PIN</summary>
         <p>Tras varios PIN equivocados, el servidor deja de aceptarlos desde ese equipo: 30 segundos la primera vez, y más si se insiste (hasta 15 minutos). Espera, o entra desde otro equipo.</p>
@@ -464,7 +486,7 @@
         </ul>
       </details>
       <details><summary>No aparecen versiones nuevas</summary>
-        <p>Hace falta internet en el PC y, si el repositorio es privado, un token válido (ver <a href="#actualizar">Actualizaciones</a>). La vista del servidor muestra el motivo en <i>Actualizaciones</i>.</p>
+        <p>Hace falta internet en el equipo del servidor. La vista del servidor muestra el motivo en <i>Actualizaciones</i>.</p>
       </details>
     </section>
 
@@ -472,15 +494,18 @@
       <div class="eti">Si hace falta</div>
       <h2>Desinstalar</h2>
       <p>Ve a <i>Configuración → Aplicaciones → Monitores XR18 → Desinstalar</i>, o ejecuta <b>Desinstalar.cmd</b>. Quita el servicio, el cortafuegos y los accesos. La configuración y las escenas solo se borran si lo confirmas.</p>
+      <p><b>En Mac</b>: en el menú de la app, desmarca <i>Arrancar al iniciar sesión</i> y pulsa <i>Salir</i>. Después, arrastra la app a la papelera. Los datos y las grabaciones quedan en <code>~/Library/Application Support/XR18Web</code>.</p>
+      <p><b>En Linux</b>: <code>sudo bash /opt/xr18web/desinstalar.sh</code>. La configuración y las escenas solo se borran si lo confirmas.</p>
     </section>
   </main>
 </div>
 
 <footer>
   Monitores XR18 · Manual de uso · Versión 1.1 · © 2026<br>
-  Hecho para la XR18, sin relación oficial con Behringer. Manual, video y música creados con la ayuda de Claude.
+  Proyecto independiente, sin relación con Behringer. <a href="https://github.com/j-stbs/xr18-monitores/blob/main/AVISOS.md">Avisos legales y licencias</a>. Manual y video creados con la ayuda de Claude.
 </footer>
 
+<script src="zoom.js"></script>
 <script>
   // Marca en el índice la sección visible.
   const enlaces = [...document.querySelectorAll('#indice a')];

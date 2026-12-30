@@ -12,6 +12,7 @@ body { margin: 0; background: var(--marfil); color: var(--tinta); font: 18px/1.6
 a { color: var(--barro-o); text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; line-height: 1.12; }
 code, kbd { font: .88em var(--mono); background: var(--suave); padding: .12em .4em; border-radius: 6px; }
+pre { background: #1f1e1d; color: #f0eee6; border-radius: 12px; padding: 14px 18px; margin: 12px 0; overflow-x: auto; font-size: 16px; line-height: 1.6; } pre code { background: none; color: inherit; padding: 0; }
 kbd { border: 1px solid var(--linea); border-bottom-width: 2px; background: var(--papel); }
 
 .hero { max-width: 1180px; margin: 0 auto; padding: 72px 28px 40px; }

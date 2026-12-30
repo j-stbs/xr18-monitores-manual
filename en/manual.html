@@ -50,9 +50,9 @@
       <table class="tabla">
         <tr><th>Equipment</th><th>What for</th></tr>
         <tr><td><b>Behringer XR18</b></td><td>The console. In-ears or wedges go on its Aux outputs.</td></tr>
-        <tr><td><b>A computer</b> with Windows 10 or 11</td><td>The bridge between the console and the phones. It starts with Windows. A modest laptop is enough. A Mac works too, started by hand.</td></tr>
-        <tr><td><b>Wi-Fi router</b></td><td>Wired to the console. The XR18’s own Wi-Fi takes 4 devices at most, including the computer.</td></tr>
-        <tr><td>Phones and tablets</td><td>Any modern browser. Nothing to install.</td></tr>
+        <tr><td><b>A computer</b> running Windows, macOS or Linux</td><td>The bridge between the console and the phones. It’s the only place where anything is installed, and it starts by itself. Windows 10 or 11, macOS 13.5 or later, or a 64-bit Linux with systemd. A modest laptop is enough.</td></tr>
+        <tr><td><b>Wi-Fi router</b></td><td>Wired to the console. When the XR18 creates its own Wi-Fi (<i>Access Point</i> mode), it doesn’t let connected devices talk to each other, so the phones couldn’t reach the computer. It also takes 4 devices at most.</td></tr>
+        <tr><td>Phones and tablets</td><td>Musicians join from the browser (Safari, Chrome…).</td></tr>
       </table>
     </section>
 
@@ -62,22 +62,42 @@
       <h3>Windows</h3>
       <p>The installer speaks Spanish for now. These are its steps:</p>
       <ol class="pasos">
-        <li><b>Download</b> <code>XR18Web-Windows-…zip</code> from the <i>Releases</i> page on GitHub (while the repository is private, you need access).</li>
+        <li><b>Download</b> <a href="https://github.com/j-stbs/xr18-monitores/releases/latest/download/XR18Web-Windows.zip"><code>XR18Web-Windows.zip</code></a>.</li>
         <li><b>Extract all of it</b>: right-click → <i>Extract All…</i>. Don’t run it from inside the ZIP.</li>
         <li>Double-click <b>Instalar.cmd</b> and accept the administrator prompt. If Windows says “Windows protected your PC”, choose <i>More info → Run anyway</i>.</li>
         <li>Answer its questions:
           <ul>
             <li><b>PIN del técnico</b>: the engineer’s PIN, 4 to 8 digits. Use 6 or more, not 1234 or a date.</li>
             <li><b>Nombre en la red</b>: the network name. The default, <code>mezcla</code>, gives you <code>mezcla.local</code>; type <code>mix</code> to use <code>mix.local</code>.</li>
-            <li><b>Token de GitHub</b>: only for a private repository. Otherwise press Enter.</li>
             <li><b>Evitar el reposo</b>: keeps the computer awake. Say yes (<code>s</code>): if it sleeps, the phones freeze.</li>
             <li><b>Abrir la vista del servidor al iniciar sesión</b>: opens the server view when you sign in.</li>
           </ul>
         </li>
         <li>When it finishes, the <a href="#server">server view</a> opens with the address and QR code.</li>
       </ol>
-      <h3>Mac</h3>
-      <p>With <a href="https://nodejs.org">Node.js</a> 18 or later, open Terminal in the app’s folder and run <code>caffeinate -i npm start</code>. The first time, it creates <code>config.json</code> with a random 6-digit PIN and shows it in Terminal.</p>
+      <h3 id="mac">Mac</h3>
+      <ol class="pasos">
+        <li><b>Download</b> <a href="https://github.com/j-stbs/xr18-monitores/releases/latest/download/XR18Web-Mac.zip"><code>XR18Web-Mac.zip</code></a>, open it and drag <b>Monitores XR18</b> to your Applications folder.</li>
+        <li><b>Open it from Applications.</b> macOS blocks it the first time because it doesn’t carry Apple’s paid signature. Dismiss the warning without moving the app to the Trash, go to <i>System Settings → Privacy &amp; Security</i>, scroll to <i>Security</i> and click <b>Open Anyway</b>.</li>
+        <li>Enter the <b>engineer’s PIN</b> and the <b>network name</b>.</li>
+        <li>If it asks to find devices on your <b>local network</b>, click <b>Allow</b>. It can’t find the console without it.</li>
+        <li>The <a href="#server">server view</a> opens with the address and QR code.</li>
+      </ol>
+      <p>The app lives in the <b>menu bar</b> (three faders). It keeps the Mac awake while it runs; don’t close the lid. To uninstall, turn off <i>Start at login</i>, quit, and drag the app to the Trash.</p>
+      <h3 id="linux">Linux</h3>
+      <p>You need a 64-bit system with systemd: Ubuntu 20.04, Debian 10, Fedora, 64-bit Raspberry Pi OS or newer. Node.js is included.</p>
+      <ol class="pasos">
+        <li><b>Download</b> <a href="https://github.com/j-stbs/xr18-monitores/releases/latest/download/XR18Web-Linux.tar.gz"><code>XR18Web-Linux.tar.gz</code></a>.</li>
+        <li><b>Open a terminal</b> in the download folder and run:<pre><code>tar -xzf XR18Web-Linux.tar.gz
+cd XR18Web-Linux-*
+bash instalar.sh</code></pre></li>
+        <li>Type your administrator password, then enter the <b>engineer’s PIN</b>, the <b>network name</b> and whether to <b>keep the computer awake</b> (say yes).</li>
+        <li>Open <code>http://localhost/servidor</code> on that computer. It’s the <a href="#server">server view</a>, with the address and QR code, and it’s also in the applications menu.</li>
+      </ol>
+      <p>It runs as a <b>service that starts with the computer</b>, before anyone logs in, and restarts by itself if it crashes. The app is in <code>/opt/xr18web</code>; settings, scenes and the log are in <code>/var/lib/xr18web</code>. With <code>ufw</code> or <code>firewalld</code>, only the local network is let in. The <b>Record</b> button doesn’t work on Linux: use a program such as Ardour to record over USB. To uninstall: <code>sudo bash /opt/xr18web/desinstalar.sh</code>.</p>
+      <h3 id="tested">What has been tested</h3>
+      <p>Connection, mixes, meters, EQ, scenes and routing have been tested with a real XR18 (firmware 1.16). What’s new in version 1.1 has been tested with a console simulator, and the Linux installation on Ubuntu test machines. <b>Still untested</b>: mixes tied to phones, saved mixes and in-app recording with a real XR18; many phones at once in a long show; the 1.1 installer on Windows; the app on an Intel Mac; Linux with a real XR18, on a desktop system or on a Raspberry Pi; and other X AIR or M AIR consoles.</p>
+      <p>Try it at a rehearsal before a show, and save a scene on your console first. It’s provided as is, with no warranty. If something fails, <a href="https://github.com/j-stbs/xr18-monitores/issues">tell us on GitHub</a>.</p>
     </section>
 
     <section id="day">
@@ -85,7 +105,7 @@
       <h2>On the day</h2>
       <ol class="pasos">
         <li><b>Turn on the XR18</b> and the router.</li>
-        <li><b>Turn on the computer.</b> On Windows there’s nothing to open: the server starts and finds the console.</li>
+        <li><b>Turn on the computer.</b> The server starts by itself and finds the console. On a Mac, it starts when you log in.</li>
         <li>Check that the <b>server view</b> shows the console as connected.</li>
         <li>Musicians join the same Wi-Fi and open <code>mezcla.local/</code>, or scan the QR code.</li>
         <li>The engineer opens <code>mezcla.local/tecnico</code> and enters the PIN.</li>
@@ -159,7 +179,7 @@
       <h3>Routing</h3>
       <p>Which input feeds each channel, and what goes to USB, Ultranet, the Aux outputs, Main and headphones. The app asks before changing anything that has signal.</p>
       <h3 id="recording">USB recording</h3>
-      <p>On a Mac connected to the console by USB, <b>Record</b> prepares the routing, saves one WAV file per channel and puts the routing back. For other computers and programs, follow the steps on that screen.</p>
+      <p>On a Mac connected to the console by USB, <b>Record</b> prepares the routing, saves one WAV file per channel and puts the routing back. The first time, macOS asks for microphone access: allow it. Tell people before you record them. For other computers and programs, follow the steps on that screen.</p>
       <figure><img src="../img/en/grabar.jpg" alt="USB recording" loading="lazy"></figure>
       <h3>Feedback</h3>
       <p>Watches the main and monitor outputs, finds the ringing frequency and suggests a narrow cut, or makes it for you in <b>Auto</b>. <b>Ring-out</b> raises an output little by little during soundcheck to find how much headroom it has. It gains a few dB; microphone and speaker placement gains more.</p>
@@ -180,21 +200,22 @@
       <div class="eti">Help</div>
       <h2>Troubleshooting</h2>
       <details><summary>The phone won’t open “mezcla.local”</summary><ul><li>Check that it’s on the <b>same Wi-Fi as the computer</b>, not on mobile data.</li><li>Type the final slash: <code>mezcla.local/</code>. Without it, some browsers search instead.</li><li>Some Android phones don’t support <code>.local</code> names: use the numeric address or the QR code.</li></ul></details>
-      <details><summary>The server can’t find the console</summary><p>Check that the XR18 is on and that the computer is on the same network, by cable or Wi-Fi.</p></details>
-      <details><summary>The phones freeze</summary><p>The computer went to sleep or lost its connection. Run the installer again and accept the option that keeps it awake. A network cable helps too.</p></details>
+      <details><summary>The server can’t find the console</summary><p>Check that the XR18 is on and wired to the router, and that the computer is on that router’s network. The Wi-Fi the XR18 creates by itself won’t do. On a Mac, check <i>System Settings → Privacy &amp; Security → Local Network</i>.</p></details>
+      <details><summary>The phones freeze</summary><p>The computer went to sleep or lost its connection. On Windows or Linux, run the installer again and accept the option that keeps it awake. On a Mac, keep the lid open. A network cable helps too.</p></details>
       <details><summary>My mix is on another phone (I changed phones)</summary><p>Ask for permission from the list, or have the engineer release it in <i>Tools → Devices</i>. Clearing the browser’s data or using a private window also counts as another phone.</p></details>
-      <details><summary>Forgot the PIN, or “too many attempts”</summary><p>To set a new PIN on Windows, run <b>Instalar.cmd</b> again; on a Mac, change <code>pinTecnico</code> in <code>config.json</code> and restart. After several wrong PINs the server stops accepting them from that device, for 30 seconds at first and up to 15 minutes if it goes on.</p></details>
+      <details><summary>Forgot the PIN, or “too many attempts”</summary><p>To set a new PIN on Windows, run <b>Instalar.cmd</b> again; on Linux, run <code>bash instalar.sh</code> again; on a Mac, use <b>Change the PIN…</b> in the app’s menu. After several wrong PINs the server stops accepting them from that device, for 30 seconds at first and up to 15 minutes if it goes on.</p></details>
       <details><summary>The app shows the wrong language</summary><p>Musicians: <b>My mix</b> → <b>English</b> or <b>Español</b>. Engineer: the last item in <b>Tools</b>. Channel and mix names stay as they are on the console.</p></details>
-      <details><summary>Uninstalling</summary><p><i>Settings → Apps → Monitores XR18 → Uninstall</i>. Your settings and scenes are only deleted if you confirm it.</p></details>
+      <details><summary>Uninstalling</summary><p>On Windows: <i>Settings → Apps → Monitores XR18 → Uninstall</i>. On Linux: <code>sudo bash /opt/xr18web/desinstalar.sh</code>. On a Mac, quit the app and drag it to the Trash. Your settings and scenes are only deleted if you confirm it.</p></details>
     </section>
   </main>
 </div>
 
 <footer>
   XR18 Monitors · User guide · Version 1.1 · © 2026<br>
-  Made for the XR18, not affiliated with Behringer. Guide, video and music created with help from Claude.
+  Independent project, not affiliated with Behringer. <a href="https://github.com/j-stbs/xr18-monitores/blob/main/AVISOS.md">Legal notices and licenses</a>. Guide and video created with help from Claude.
 </footer>
 
+<script src="../zoom.js"></script>
 <script>
   // Highlights the visible section in the index.
   const enlaces = [...document.querySelectorAll('#indice a')];

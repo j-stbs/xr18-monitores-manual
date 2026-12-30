@@ -1,14 +1,15 @@
 // Demo con sonido de la portada (español e inglés, según <html lang>).
 {
+  const PISTAS = new URL('audio/', document.currentScript.src), BORDE = 0.25, VUELTA = 22.858; // ver herramientas/pistas-demo.mjs
   const $ = (id) => document.getElementById(id), en = document.documentElement.lang === 'en', L = (es, i) => (en ? i : es);
   const CAN = [['voz', L('Voz', 'Vocal'), '#3ddc5b'], ['guitarra', L('Guitarra', 'Guitar'), '#ffcf2e'], ['teclas', L('Teclas', 'Keys'), '#35d3ea'], ['bajo', L('Bajo', 'Bass'), '#3f86ff'], ['bateria', L('Batería', 'Drums'), '#ff4d4f'], ['claqueta', L('Claqueta', 'Click'), '#c9ccd3']];
   // Niveles en dB, en el orden de CAN. Cada uno oye lo suyo por delante; la claqueta nunca sale a la sala.
   const MEZ = {
-    voz: { t: L('Voz', 'Vocal'), c: '#3ddc5b', s: L('Mezcla 5', 'Mix 5'), v: [0, -16, -7, -18, -16, -24], g: 0, d: L('Su voz por delante, las teclas para afinar y la claqueta casi escondida.', 'Their voice up front, keys for pitch, and the click almost hidden.') },
-    bateria: { t: L('Batería', 'Drums'), c: '#ff4d4f', s: L('Mezcla 1', 'Mix 1'), v: [-14, -20, -18, -2, -9, -1], g: 0, d: L('Claqueta y bajo arriba. El resto, lo justo para seguir la canción.', 'Click and bass up. Everything else, just enough to follow the song.') },
-    bajo: { t: L('Bajo', 'Bass'), c: '#3f86ff', s: L('Mezcla 2', 'Mix 2'), v: [-14, -22, -14, 0, -3, -12], g: 0, d: L('Bajo y batería pegados. La voz, solo como referencia.', 'Bass and drums locked together. The vocal, just for reference.') },
-    teclas: { t: L('Teclas', 'Keys'), c: '#35d3ea', s: L('Mezcla 4', 'Mix 4'), v: [-6, -20, 0, -11, -15, -14], g: 0, d: L('Teclas delante y voz clara para acompañarla.', 'Keys in front and a clear vocal to play along with.') },
-    sala: { t: L('La sala', 'The room'), c: '#f3f0e8', s: L('Principal (PA)', 'Main (PA)'), v: [-2, -10, -9, -5, -4, -Infinity], g: 0, d: L('Lo que oye el público. Aquí los músicos no pueden mover nada: solo el técnico, con su PIN. La claqueta no sale.', 'What the audience hears. Musicians can’t move anything here: only the engineer can, with a PIN. No click in the room.') },
+    voz: { t: L('Voz', 'Vocal'), c: '#3ddc5b', s: L('Mezcla 5 de la XR18', 'XR18 mix 5'), v: [0, -16, -7, -18, -16, -24], g: 0, d: L('Su voz por delante, las teclas para afinar y la claqueta casi escondida.', 'Their voice up front, keys for pitch, and the click almost hidden.') },
+    bateria: { t: L('Batería', 'Drums'), c: '#ff4d4f', s: L('Mezcla 1 de la XR18', 'XR18 mix 1'), v: [-14, -20, -18, -2, -9, -1], g: 0, d: L('Claqueta y bajo arriba. El resto, lo justo para seguir la canción.', 'Click and bass up. Everything else, just enough to follow the song.') },
+    bajo: { t: L('Bajo', 'Bass'), c: '#3f86ff', s: L('Mezcla 2 de la XR18', 'XR18 mix 2'), v: [-14, -22, -14, 0, -3, -12], g: 0, d: L('Bajo y batería pegados. La voz, solo como referencia.', 'Bass and drums locked together. The vocal, just for reference.') },
+    teclas: { t: L('Teclas', 'Keys'), c: '#35d3ea', s: L('Mezcla 4 de la XR18', 'XR18 mix 4'), v: [-6, -20, 0, -11, -15, -14], g: 0, d: L('Teclas delante y voz clara para acompañarla.', 'Keys in front and a clear vocal to play along with.') },
+    sala: { t: L('La sala', 'The room'), c: '#f3f0e8', s: L('Principal de la XR18 (PA)', 'XR18 main (PA)'), v: [-2, -10, -9, -5, -4, -Infinity], g: 0, d: L('Lo que oye el público. Aquí los músicos no pueden mover nada: solo el técnico, con su PIN. La claqueta no sale.', 'What the audience hears. Musicians can’t move anything here: only the engineer can, with a PIN. No click in the room.') },
   };
   // La misma ley de fader que la consola.
   const aDb = (f) => f <= 0 ? -Infinity : f >= .5 ? f * 40 - 30 : f >= .25 ? f * 80 - 50 : f >= .0625 ? f * 160 - 70 : f * 480 - 90;
@@ -43,10 +44,10 @@
   }
   // Niveles: envolvente de cada pista, calculada una vez.
   const PASO = .04;
-  const envolvente = (p, SR) => { const n = Math.floor(PASO * SR), e = []; for (let i = 0; i < p.length; i += n) { let m = 0; for (let j = i; j < Math.min(p.length, i + n); j++) m = Math.max(m, Math.abs(p[j])); e.push(m); } return e; };
+  const envolvente = (b) => { const p = b.getChannelData(0), n = Math.floor(PASO * b.sampleRate), e = []; for (let i = Math.round(BORDE * b.sampleRate); i < p.length; i += n) { let m = 0; for (let j = i; j < Math.min(p.length, i + n); j++) m = Math.max(m, Math.abs(p[j])); e.push(m); } return e; };
   const nivel = new Array(filas.length).fill(0);
   function mide() {
-    const M = MEZ[yo], t = sonando ? (ctx.currentTime - ini) % (audio.N / audio.SR) : 0; let suma = 0, vivo = sonando;
+    const M = MEZ[yo], t = sonando ? Math.max(0, ctx.currentTime - ini) % VUELTA : 0; let suma = 0, vivo = sonando;
     filas.forEach((f, i) => {
       let x = 0;
       if (sonando) { if (f.id) { x = audio.env[f.id][Math.floor(t / PASO)] || 0; suma += (x * lin(M.v[i])) ** 2; } else x = Math.sqrt(suma) * lin(M.g); }
@@ -56,23 +57,32 @@
     });
     if (vivo) requestAnimationFrame(mide);
   }
-  async function empezar() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    ctx ||= new AC();
-    await ctx.resume();
-    if (!audio) {
-      audio = DemoAudio.crear(); audio.env = {}; gan = {};
-      general = ctx.createGain(); const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 12; general.connect(lim).connect(ctx.destination);
-      ini = ctx.currentTime + .05;
-      for (const [id, p] of Object.entries(audio.pistas)) {
-        audio.env[id] = envolvente(p, audio.SR);
-        const b = ctx.createBuffer(1, audio.N, audio.SR); b.copyToChannel(p, 0);
-        const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; gan[id] = ctx.createGain(); gan[id].gain.value = 0; s.connect(gan[id]).connect(general); s.start(ini);
-      }
-    }
-    sonando = true; pinta(); boton(); requestAnimationFrame(mide);
+  // Las pistas (1 MB) solo se descargan al pulsar «Oír». Llevan un poco de más a cada lado para que el bucle no corte.
+  async function cargar() {
+    const b = await Promise.all(CAN.map(async ([id]) => { const r = await fetch(new URL(id + '.m4a', PISTAS)); if (!r.ok) throw new Error(r.status); return ctx.decodeAudioData(await r.arrayBuffer()); }));
+    audio = { env: {} }; gan = {};
+    general = ctx.createGain(); const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 12; general.connect(lim).connect(ctx.destination);
+    ini = ctx.currentTime + .05;
+    CAN.forEach(([id], i) => {
+      audio.env[id] = envolvente(b[i]);
+      const s = ctx.createBufferSource(); s.buffer = b[i]; s.loop = true; s.loopStart = BORDE; s.loopEnd = BORDE + VUELTA; gan[id] = ctx.createGain(); gan[id].gain.value = 0; s.connect(gan[id]).connect(general); s.start(ini, BORDE);
+    });
   }
-  const boton = () => { $('oir').classList.toggle('on', sonando); $('oir').lastChild.textContent = sonando ? L('Parar', 'Stop') : L('Oír', 'Listen'); };
+  let cargando = false;
+  async function empezar() {
+    if (cargando) return;
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: que suene aunque esté en silencio
+    const AC = window.AudioContext || window.webkitAudioContext;
+    cargando = true;
+    try {
+      ctx ||= new AC();
+      const listo = ctx.resume(); if (!audio) { texto(L('Cargando…', 'Loading…')); await cargar(); } await listo;
+      sonando = true; pinta(); requestAnimationFrame(mide);
+    } catch { ctx?.suspend(); $('dice').textContent = L('No se pudo cargar la música. Comprueba la conexión y vuelve a pulsar «Oír».', 'The music could not be loaded. Check your connection and press Listen again.'); }
+    cargando = false; boton();
+  }
+  const texto = (t) => { $('oir').lastChild.textContent = t; };
+  const boton = () => { $('oir').classList.toggle('on', sonando); texto(sonando ? L('Parar', 'Stop') : L('Oír', 'Listen')); };
   const parar = () => { sonando = false; ctx?.suspend(); boton(); };
   $('oir').onclick = () => (sonando ? parar() : empezar());
   document.addEventListener('visibilitychange', () => { if (document.hidden && sonando) parar(); });
