@@ -3,6 +3,8 @@
 .vistazo .vtit { padding-top: 110px; text-align: center; } .vistazo .vtit h2 { font-size: clamp(38px, 6.4vw, 84px); line-height: 1.02; max-width: 13em; margin-inline: auto; }
 .vistazo .vtit p { margin: 22px auto 0; max-width: 34em; font-size: clamp(18px, 1.7vw, 21px); color: #b5b0a5; }
 .esc { padding-block: 70px; } .esc .tx h3 { font-size: clamp(32px, 4.3vw, 58px); line-height: 1.05; } .esc .tx p { margin-top: 18px; max-width: 26em; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: #b5b0a5; }
+.esc .guia { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; margin-top: 14px; color: #f0a489; font-size: clamp(16px, 1.4vw, 19px); font-weight: 600; text-decoration: none; } .esc .guia::after { content: "›"; font-size: 1.35em; line-height: 1; transform: translateY(-.06em); transition: transform .25s; }
+.esc .guia:hover { text-decoration: underline; text-underline-offset: 5px; } .esc .guia:hover::after { transform: translate(4px, -.06em); } .esc .guia:focus-visible { outline: 2px solid #f0a489; outline-offset: 4px; border-radius: 6px; }
 .esc .cu { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 60px; align-items: center; }
 .esc .vi { position: relative; height: min(66vh, 600px); }
 .vistazo .mas { padding-block: 10px 110px; } .vistazo .mas p { max-width: 44em; margin-inline: auto; text-align: center; color: #b5b0a5; } .vistazo .mas a { color: #f0a489; }
@@ -32,5 +34,5 @@
 
 @media (max-width: 860px) {
   .esc .cu { grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: center; } .vistazo.mov .esc .cu { height: 100%; padding-block: 40px 56px; grid-template-rows: auto minmax(0, 1fr); } .vistazo.mov .esc .vi { height: 100%; } .esc .vi { height: 78vw; max-height: 480px; }
-  .esc .tx p { margin-top: 12px; } .vistazo.mov .puntos { right: auto; top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; } .puntos button[aria-current="true"]::before { height: 8px; width: 22px; } .vistazo .vtit { padding-top: 80px; } .esc { padding-block: 44px; }
+  .esc .tx p { margin-top: 12px; } .esc .guia { margin-top: 4px; } .vistazo.mov .puntos { right: auto; top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; } .puntos button[aria-current="true"]::before { height: 8px; width: 22px; } .vistazo .vtit { padding-top: 80px; } .esc { padding-block: 44px; }
 }

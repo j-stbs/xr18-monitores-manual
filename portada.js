@@ -1,6 +1,6 @@
 // Demo con sonido de la portada (español e inglés, según <html lang>).
 {
-  const PISTAS = new URL('audio/', document.currentScript.src), BORDE = 0.25, VUELTA = 22.858; // ver herramientas/pistas-demo.mjs
+  const PISTAS = new URL('audio/', document.currentScript.src), BORDE = 0.25, VUELTA = 15.36; // ver herramientas/pistas-demo.mjs
   const $ = (id) => document.getElementById(id), en = document.documentElement.lang === 'en', L = (es, i) => (en ? i : es);
   const CAN = [['voz', L('Voz', 'Vocal'), '#3ddc5b'], ['guitarra', L('Guitarra', 'Guitar'), '#ffcf2e'], ['teclas', L('Teclas', 'Keys'), '#35d3ea'], ['bajo', L('Bajo', 'Bass'), '#3f86ff'], ['bateria', L('Batería', 'Drums'), '#ff4d4f'], ['claqueta', L('Claqueta', 'Click'), '#c9ccd3']];
   // Niveles en dB, en el orden de CAN. Cada uno oye lo suyo por delante; la claqueta nunca sale a la sala.
@@ -57,15 +57,15 @@
     });
     if (vivo) requestAnimationFrame(mide);
   }
-  // Las pistas (1 MB) solo se descargan al pulsar «Oír». Llevan un poco de más a cada lado para que el bucle no corte.
+  // Las pistas (0,7 MB) solo se descargan al pulsar «Oír». Llevan un poco de más a cada lado para que el bucle no corte.
   async function cargar() {
     const b = await Promise.all(CAN.map(async ([id]) => { const r = await fetch(new URL(id + '.m4a', PISTAS)); if (!r.ok) throw new Error(r.status); return ctx.decodeAudioData(await r.arrayBuffer()); }));
     audio = { env: {} }; gan = {};
     general = ctx.createGain(); const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 12; general.connect(lim).connect(ctx.destination);
-    ini = ctx.currentTime + .05;
+    ini = ctx.currentTime + .27; const previo = .22; // la voz empieza un poco antes del primer pulso
     CAN.forEach(([id], i) => {
       audio.env[id] = envolvente(b[i]);
-      const s = ctx.createBufferSource(); s.buffer = b[i]; s.loop = true; s.loopStart = BORDE; s.loopEnd = BORDE + VUELTA; gan[id] = ctx.createGain(); gan[id].gain.value = 0; s.connect(gan[id]).connect(general); s.start(ini, BORDE);
+      const s = ctx.createBufferSource(); s.buffer = b[i]; s.loop = true; s.loopStart = BORDE; s.loopEnd = BORDE + VUELTA; gan[id] = ctx.createGain(); gan[id].gain.value = 0; s.connect(gan[id]).connect(general); s.start(ini - previo, BORDE - previo);
     });
   }
   let cargando = false;

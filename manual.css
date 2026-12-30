@@ -7,7 +7,7 @@
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-padding-top: 24px; } /* sin desplazamiento suave: el manual es largo y los enlaces deben abrir directo en su sección */
 body { margin: 0; background: var(--marfil); color: var(--tinta); font: 18px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: var(--barro-o); text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; line-height: 1.12; }
@@ -40,10 +40,11 @@ p, li { color: #34332f; }
 ul, ol { padding-left: 1.3em; }
 li { margin: 6px 0; }
 li::marker { color: var(--barro); }
+.donde { background: var(--suave); border-radius: 10px; padding: 11px 16px; font-size: 16.5px; } .donde > b:first-child { color: var(--barro-o); margin-right: 6px; }
 .nota { background: var(--papel); border: 1px solid var(--linea); border-left: 4px solid var(--barro); border-radius: 12px; padding: 16px 20px; margin: 22px 0; font-size: 17px; }
 .nota b:first-child { color: var(--barro-o); }
 figure { margin: 28px 0; }
-figure img { width: 100%; display: block; border-radius: 16px; box-shadow: 0 18px 44px rgba(31,30,29,.14); background: #111; }
+figure img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 18px 44px rgba(31,30,29,.14); background: #111; }
 figcaption { font-size: 15px; color: var(--gris); margin-top: 10px; }
 .moviles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 22px; align-items: start; }
 .moviles img { border-radius: 26px; border: 6px solid #141413; }
