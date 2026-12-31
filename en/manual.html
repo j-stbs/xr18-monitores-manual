@@ -154,10 +154,14 @@ bash instalar.sh</code></pre></li>
       <ul>
         <li>The selector at the top switches between <b>Main (LR)</b>, each monitor mix and the effects sends.</li>
         <li><b>S</b> is solo and <b>M</b> is mute. The gear next to <b>Mute</b> sets up mute groups.</li>
-        <li>Tap a channel’s <b>name</b> to open its editor: input, gate, EQ with analyzer, compressor, assistant and assignments.</li>
+        <li>Tap a channel’s <b>name</b> to open its editor. The <b>Channel</b> tab shows everything at a glance, like the Channel tab in X AIR Edit: Main L/R, pan, DCA and mute groups, input, gate, EQ, compressor, and the sends to every mix and effect. The other tabs have the full settings and the assistant.</li>
         <li>Tap a mix’s <b>name</b> to open its editor: sends, EQ, compressor and <a href="#what-they-see">what the musician sees</a>.</li>
       </ul>
       <figure><img width="1400" height="800" src="../img/en/editor-pc.jpg" alt="Channel editor" loading="lazy"><figcaption>EQ with the live analyzer. Each channel keeps two EQs to compare.</figcaption></figure>
+      <h3 id="main-lr">Sending a channel to the room (Main L/R)</h3>
+      <p class="donde"><b>Where it is</b> Engineer’s view → tap the channel’s name → <b>Channel</b> tab → <b>Main L/R</b>.</p>
+      <p>Green means the channel plays in the room. Yellow means it doesn’t, even with its fader up. On the desk, those channels carry a <b>No Main</b> tag: tap it to go straight to the button. It doesn’t change what each musician hears in their own mix.</p>
+      <figure><img width="1400" height="875" src="../img/en/canal.jpg" alt="The Channel tab" loading="lazy"><figcaption>The Channel tab, with live gate and compressor reduction.</figcaption></figure>
       <h3 id="what-they-see">What each musician sees</h3>
       <p class="donde"><b>Where it is</b> Engineer’s view → tap the mix’s name → <b>Sends</b> tab → open <b>What the musician sees</b>.</p>
       <p>Remove the channels a musician doesn’t need from their phone. The list gets shorter, and there’s less to touch by mistake.</p>
@@ -240,7 +244,17 @@ bash instalar.sh</code></pre></li>
         <li>Don’t open the analyzer (RTA) in the official app while it’s running: both would compete for it.</li>
         <li>It only works on outputs that use the <b>parametric</b> EQ.</li>
       </ul>
-      <p id="ringout"><b>Ring-out</b> does the soundcheck part for you: it raises one output’s fader little by little, cuts each ring and tells you how much level you’ve gained. Expect a few dB; placing microphones and speakers well gains more.</p>
+      <h3 id="ringout">Ring-out assistant</h3>
+      <p class="donde"><b>Where it is</b> Engineer’s view → <b>Tools → Sound → Ring-out</b>, or the <b>Ring-out</b> button on each output in <b>Feedback</b>.</p>
+      <p>It finds the frequencies that feed back in a speaker and cuts them, so you can go louder without squealing. Do it at soundcheck, one output at a time. In-ears don’t need it.</p>
+      <ol>
+        <li><b>Output</b>. Choose which one to tune.</li>
+        <li><b>Prepare</b>. The app checks the output and lets you fix what’s missing. You confirm that the music has stopped, the microphones are open and people have been warned.</li>
+        <li><b>Listen</b>. The fader goes up 1 dB at a time, 12 dB at most. At each ring the app cuts that frequency, drops 4 dB and carries on. <b>Stop</b> halts it at once; so does closing the window. You can also raise the fader yourself.</li>
+        <li><b>Result</b>. How much level you gained, what was cut and where the fader is left. You can undo the cuts, repeat or move on to another output.</li>
+      </ol>
+      <figure><img width="1400" height="950" src="../img/en/ringout.jpg" alt="Ring-out assistant" loading="lazy"><figcaption>Step 3: a ring that has just been cut.</figcaption></figure>
+      <p>Expect a few dB; placing microphones and speakers well gains more.</p>
     </section>
 
     <section id="server">
@@ -259,6 +273,7 @@ bash instalar.sh</code></pre></li>
       <h2>Troubleshooting</h2>
       <details><summary>The phone won’t open “mezcla.local”</summary><ul><li>Check that it’s on the <b>same Wi-Fi as the computer</b>, not on mobile data.</li><li>Type the final slash: <code>mezcla.local/</code>. Without it, some browsers search instead.</li><li>Some Android phones don’t support <code>.local</code> names: use the numeric address or the QR code.</li></ul></details>
       <details><summary>The server can’t find the console</summary><p>Check that the XR18 is on and wired to the router, and that the computer is on that router’s network. The Wi-Fi the XR18 creates by itself won’t do. On a Mac, check <i>System Settings → Privacy &amp; Security → Local Network</i>.</p></details>
+      <details><summary>A channel has signal but can’t be heard in the room</summary><p>Look for the <b>No Main</b> tag on the desk. Tap it and turn on <a href="#main-lr">Main L/R</a>. If there’s no tag, check its <b>M</b>, the mute groups and the DCAs.</p></details>
       <details><summary>The phones freeze</summary><p>The computer went to sleep or lost its connection. On Windows or Linux, run the installer again and accept the option that keeps it awake. On a Mac, keep the lid open. A network cable helps too.</p></details>
       <details><summary>My mix is on another phone (I changed phones)</summary><p>Ask for permission from the list, or have the engineer release it in <i>Tools → Devices</i>. Clearing the browser’s data or using a private window also counts as another phone.</p></details>
       <details><summary>Forgot the PIN, or “too many attempts”</summary><p>To set a new PIN on Windows, run <b>Instalar.cmd</b> again; on Linux, run <code>bash instalar.sh</code> again; on a Mac, use <b>Change the PIN…</b> in the app’s menu. After several wrong PINs the server stops accepting them from that device, for 30 seconds at first and up to 15 minutes if it goes on.</p></details>

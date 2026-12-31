@@ -66,3 +66,4 @@ footer { border-top: 1px solid var(--linea); padding: 34px 28px 60px; text-align
   .dos { grid-template-columns: 1fr; }
   .hero { padding-top: 44px; }
 }
+.dos-img { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 22px; }

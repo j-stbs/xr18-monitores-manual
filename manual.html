@@ -209,13 +209,17 @@ bash instalar.sh</code></pre></li>
       <figure><img width="1800" height="1125" src="img/editor-pc.jpg" alt="Editor de canal con EQ y analizador" loading="lazy"><figcaption>EQ con el analizador detrás. Los picos en rojo se pueden cortar con un toque.</figcaption></figure>
       <table class="tabla">
         <tr><th>Pestaña</th><th>Qué hay</th></tr>
-        <tr><td><b>Entrada</b></td><td>Ganancia, 48V, polaridad, paso alto y un medidor grande. Deja los picos entre −18 y −6 dB. <b>Asistente de ganancia para este canal</b> mide mientras canta o toca fuerte y propone la ganancia.</td></tr>
+        <tr><td><b>Canal</b></td><td>Todo el canal de un vistazo, como la pestaña Channel de X AIR Edit: salida por el <b>Main L/R</b>, panorama, DCA y grupos de mute; entrada, gate, EQ y compresor con lo principal de cada uno; y los envíos a las 6 mezclas y a los 4 efectos. <b>Todo ›</b> abre la pestaña completa de cada bloque.</td></tr>
+        <tr><td><b>Entrada</b></td><td>Ganancia, 48V, polaridad, <b>estéreo</b> (enlaza dos canales vecinos), <b>retorno USB</b> con su ajuste, paso alto y un medidor grande. Deja los picos entre −18 y −6 dB. <b>Asistente de ganancia para este canal</b> mide mientras canta o toca fuerte y propone la ganancia.</td></tr>
         <tr><td><b>Gate</b></td><td>Puerta de ruido con su gráfica y el nivel en vivo.</td></tr>
         <tr><td><b>EQ</b></td><td>4 bandas: arrastra los puntos de colores. <b>Analizador</b> muestra el espectro del canal y marca las resonancias. <b>EQ 1 / EQ 2</b> guarda dos ecualizaciones por canal, por ejemplo «Voz principal» y «Ana» con el mismo micrófono.</td></tr>
         <tr><td><b>Compresor</b></td><td>Umbral, ratio, ataque, relajación… con gráfica de transferencia. También detección, señal de control (sidechain) con su filtro, e <b>inserción de un efecto</b> en el canal (por ejemplo un de-esser en la voz).</td></tr>
         <tr><td><b>Asistente ✦</b></td><td>Elige un perfil (voces, batería o instrumentos; <a href="#asistente-instrumentos">ver la lista</a>) y pulsa <i>Escuchar</i> mientras cantan, hablan o tocan. Propone paso alto, EQ y compresor, y eliges si va a <b>EQ 1</b> o <b>EQ 2</b>. Aplicas lo que quieras y se puede deshacer. Más abajo, <a href="#asistente-guion">el guion y las indicaciones en vivo</a>. Más abajo, <a href="#asistente-habla">el asistente con voz hablada</a>.</td></tr>
-        <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si va a Main LR.</td></tr>
+        <tr><td><b>Asignar</b></td><td>A qué DCA y grupos de mute pertenece el canal, y si sale por el Main L/R.</td></tr>
       </table>
+      <h3 id="main-lr">Que un canal salga por la sala (Main L/R)</h3>
+      <p>En la pestaña <b>Canal</b>, el botón grande <b>Main L/R</b> decide si el canal se oye en la sala. En verde, sale; en amarillo, no sale aunque su fader esté arriba. En la mesa, los canales que no salen llevan la etiqueta <b>Sin Main</b>: tócala para ir directo al botón. Los retornos de efectos y el Aux tienen el mismo botón al tocar su nombre. No cambia lo que oye cada músico en su mezcla.</p>
+      <figure><img width="1800" height="1125" src="img/canal.jpg" alt="Pestaña Canal del editor" loading="lazy"><figcaption>La pestaña Canal, con el Main L/R encendido y la reducción del gate y del compresor en vivo.</figcaption></figure>
       <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre (hasta 16 letras) y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
       <h3 id="copiar-canal">Copiar ajustes a otros canales</h3>
       <p>Con <b>Copiar a…</b> (en el móvil, el icono ⧉ de la cabecera) pasas el <b>paso alto</b>, el <b>gate</b>, la <b>EQ</b> o el <b>compresor</b> de un canal a otros: por ejemplo, ajustas VOX 1 y lo copias a VOX 2, 3 y 4, y luego retocas cada uno. Los canales con el mismo nombre llegan marcados. No se copian la ganancia ni el phantom, porque dependen de cada micrófono. Cada canal de destino se puede deshacer desde el mismo diálogo o desde su asistente.</p>
@@ -225,7 +229,7 @@ bash instalar.sh</code></pre></li>
       <table class="tabla">
         <tr><th>Perfil</th><th>Qué propone</th></tr>
         <tr><td><b>Voz cantada, Coros, Voz hablada</b></td><td>Paso alto según la voz, quitar barro, resonancia, presencia o inteligibilidad, compresor. Con voz hablada, además, la sala (<a href="#asistente-habla">ver más abajo</a>).</td></tr>
-        <tr><td><b>Bombo</b></td><td>Paso alto a 30 Hz, quitar el sonido «a caja» (250–500 Hz), ataque o «click» (3–5 kHz), compresor que deja pasar el golpe, puerta desmarcada.</td></tr>
+        <tr><td><b>Bombo</b></td><td><b>Con pegada</b> (el que sale por defecto): curva marcada, con el golpe grave realzado (4 a 8 dB hacia 50–80 Hz), un hueco hondo en el sonido «a caja» (8 a 12 dB), «click» de la maza (6 a 10 dB en 4 kHz) y compresor 5:1. <b>Suave</b>: corrige solo lo que sobra o falta. Los dos llevan una puerta desmarcada.</td></tr>
         <tr><td><b>Caja</b></td><td>Paso alto a 80 Hz, cuerpo (200 Hz), resonancia o «ring», chasquido (4–5 kHz), compresor y puerta desmarcada.</td></tr>
         <tr><td><b>Tom</b></td><td>Paso alto a 60 Hz, quitar el sonido «a caja» (300–700 Hz), ataque, compresor y puerta desmarcada.</td></tr>
         <tr><td><b>Overheads / platos</b></td><td>Paso alto a 180 Hz, quitar barro, resonancia, brillo de los platos. Compresor desmarcado.</td></tr>
@@ -236,7 +240,7 @@ bash instalar.sh</code></pre></li>
         <tr><td><b>Viento</b> (saxo, trompeta, flauta)</td><td>Paso alto a 120 Hz, quitar barro, resonancia, presencia, aire, compresor.</td></tr>
       </table>
       <p>En la batería, la <b>puerta</b> baja el sangrado de los demás tambores entre golpes. Llega desmarcada porque hay que probarla: si se come golpes suaves, baja su umbral en la pestaña Gate. Si entre golpes llega casi tanto sangrado como golpe, no se propone.</p>
-      <figure><img width="1400" height="950" src="img/asistente-bombo.jpg" alt="Asistente con el perfil Bombo" loading="lazy"><figcaption>Perfil Bombo, elegido por el nombre del canal: qué tocar, la propuesta (paso alto, quitar el sonido «a caja», compresor) y la puerta desmarcada.</figcaption></figure>
+      <figure><img width="1400" height="950" src="img/asistente-bombo.jpg" alt="Asistente con el perfil Bombo" loading="lazy"><figcaption>Perfil «Bombo (con pegada)», elegido por el nombre del canal: qué tocar y la curva propuesta en naranja.</figcaption></figure>
       <h3 id="asistente-guion">Guion e indicaciones en vivo</h3>
       <ul>
         <li><b>Qué decir o cantar</b>: antes de escuchar, el asistente muestra las frases que debe decir la persona (con voz hablada: cuatro frases cortas, con P y B para los golpes de aire, con S para las sibilantes, y una pausa entre ellas) o qué cantar (una estrofa y el estribillo; con coros, el estribillo juntos y una nota larga). Con instrumentos, qué tocar: en la batería, golpes sueltos y luego un ritmo; en el bajo, notas largas y la línea más fuerte; en guitarras y teclado, acordes y la parte más fuerte. Léeselas o enséñale la pantalla.</li>
@@ -396,21 +400,26 @@ bash instalar.sh</code></pre></li>
         <li><b>Situación</b>: <i>Prueba de sonido</i> (sin música, más sensible) o <i>En vivo</i> (más exigente).</li>
         <li><b>Modo</b>: <i>Proponer</i> (confirmas cada corte) o <i>Auto</i> (corta sin preguntar, y corta más si sigue pitando).</li>
         <li><b>Antes del servicio</b>: sin música, sube poco a poco una salida hasta que acople. El detector corta y tú sigues subiendo. Repite salida por salida.</li>
-        <li>O usa el <a href="#ringout">ring-out guiado</a>, que sube el fader por ti.</li>
+        <li>O usa el <a href="#ringout">asistente de ring-out</a>, que te lleva paso a paso y sube el fader por ti.</li>
         <li>Para tras <b>3 o 4 cortes</b> por salida y después trabaja unos <b>6 dB por debajo</b> del punto de acople. Más cortes ganan muy poco y dejan la voz hueca; justo en el límite, la voz suena metálica aunque no llegue a pitar.</li>
         <li>Desactiva las mezclas de in-ears: no acoplan por el aire, y así las demás se revisan más a menudo.</li>
         <li>No abras el analizador (RTA) en la app oficial mientras el detector está activo: los dos se pelean por él.</li>
       </ul>
-      <h3 id="ringout">Ring-out guiado</h3>
-      <p>Cada salida tiene un botón <b>Ring-out</b>. Úsalo en la prueba de sonido, <b>sin música y sin que nadie hable</b>, con los micrófonos abiertos como en el culto y los monitores en su sitio.</p>
+      <h3 id="ringout">Asistente de ring-out</h3>
+      <p class="donde"><b>Dónde está</b> Vista del técnico → <b>Herramientas → Sonido → Ring-out</b>. También en <b>Acoples</b>, con el botón <b>Ring-out</b> de cada salida.</p>
+      <p>Busca las frecuencias que acoplan en un altavoz y las corta, para poder subir más el volumen sin pitidos. Hazlo en la prueba de sonido, con una salida cada vez: el Main y cada monitor de suelo. Los in-ears no lo necesitan.</p>
       <ol>
-        <li>La app sube sola el fader de esa salida, 1 dB cada poco, como mucho 12 dB por encima de su nivel.</li>
-        <li>Cuando acopla, corta con una muesca estrecha y baja el fader 4 dB para que deje de pitar. Luego sigue subiendo.</li>
-        <li>Para al llegar al tope, tras <b>4 muescas</b> o si ya no puede cortar más (sin bandas libres o con la muesca al máximo).</li>
-        <li>Al final te dice dónde acopló, cuánto volumen has ganado y cuánto margen queda sobre tu nivel de antes. El fader vuelve a tu nivel, o a 6 dB bajo el acople si tu nivel estaba demasiado cerca. También puedes dejarlo 6 dB bajo lo probado.</li>
+        <li><b>Salida</b>. Elige cuál vas a afinar. Las que ya hiciste salen marcadas con la hora.</li>
+        <li><b>Preparar</b>. La app comprueba que la salida suena, que usa la EQ paramétrica, que le quedan bandas libres y que hay silencio; si algo falla, te deja arreglarlo ahí mismo. Tú confirmas que la música está parada, los micrófonos abiertos y la gente avisada. Eliges también quién sube el volumen: la app o tú.</li>
+        <li><b>Escuchar</b>. El fader sube 1 dB cada poco, como mucho 12 dB. En cada acople, la app corta esa frecuencia, baja 4 dB y sigue. El botón rojo <b>Parar</b> lo detiene al momento; cerrar la ventana también. Si mueves el fader, sigues tú a mano.</li>
+        <li><b>Resultado</b>. Cuánto volumen has ganado, qué cortó y en qué nivel queda el fader: el tuyo de antes, o 6 dB por debajo del acople si estabas demasiado cerca. Puedes cambiar ese nivel, quitar los cortes, repetir o pasar a otra salida.</li>
       </ol>
-      <p>Si tocas el fader durante la subida, sigues tú a mano: el detector sigue cortando y pulsas <b>Terminar</b> cuando tengas el volumen que necesitas. Si el detector estaba apagado, se enciende solo para el ring-out y se apaga al acabar. No funciona en salidas con la EQ gráfica.</p>
-      <figure><img width="1400" height="950" src="img/ringout.jpg" alt="Resultado del ring-out guiado" loading="lazy"><figcaption>Ring-out de la cuña de voz: tres acoples cortados (uno necesitó una muesca más honda) y 8 dB más de volumen antes de acoplar.</figcaption></figure>
+      <div class="dos-img">
+      <figure><img width="1400" height="950" src="img/ringout-preparar.jpg" alt="Paso 2 del ring-out: preparar la sala" loading="lazy"><figcaption>Paso 2: lo que comprueba la app y lo que confirmas tú. Aquí avisa de que todavía suena algo.</figcaption></figure>
+      <figure><img width="1400" height="950" src="img/ringout-escuchar.jpg" alt="Paso 3 del ring-out: buscando acoples" loading="lazy"><figcaption>Paso 3: un acople recién cortado.</figcaption></figure>
+      <figure><img width="1400" height="950" src="img/ringout.jpg" alt="Paso 4 del ring-out: resultado" loading="lazy"><figcaption>Paso 4: el resultado, con el nivel en que queda el fader.</figcaption></figure>
+      </div>
+      <p>Se detiene tras <b>4 cortes</b>: más ganan muy poco y dejan la voz hueca. Si necesitas más volumen, <a href="#problemas">recoloca micrófonos y altavoces</a>. Si el detector estaba apagado, se enciende solo para el ring-out y se apaga al acabar.</p>
     </section>
 
     <section id="escenas">
@@ -424,7 +433,7 @@ bash instalar.sh</code></pre></li>
         <li>procesado de canales;</li>
         <li>procesado de las salidas (EQ, EQ gráfica, compresor e inserción);</li>
         <li>efectos (tipo y ajustes de FX 1–4);</li>
-        <li>ganancia y 48V (desmarcado por defecto, por seguridad);</li>
+        <li>ganancia, 48V y ajuste de USB (desmarcado por defecto, por seguridad);</li>
         <li>el ruteo: entradas, USB, Ultranet y salidas (desmarcado por defecto, porque puede dejar canales o salidas en silencio);</li>
         <li>los grupos de la app y qué ve cada músico.</li>
       </ul>
@@ -437,7 +446,7 @@ bash instalar.sh</code></pre></li>
     <section id="servidor">
       <div class="eti">El PC</div>
       <h2>Vista del servidor</h2>
-      <p>Ábrela con el acceso <b>Monitores XR18 - Servidor</b> del escritorio. Desde otro equipo, entra en <code>mezcla.local/servidor</code> con el PIN del técnico.</p>
+      <p>Ábrela con el acceso <b>Monitores XR18 - Servidor</b> del escritorio. Desde otro equipo, entra en <code>mezcla.local/servidor</code> con el PIN del técnico. El botón <b>Vista del técnico</b> se abre en otra ventana: la del servidor sigue a la vista.</p>
       <figure><img width="1800" height="1125" src="img/servidor.jpg" alt="Vista del servidor" loading="lazy"></figure>
       <ul>
         <li><b>Para entrar</b>: la dirección en grande y un QR para músicos y otro para el técnico. Ponla en una pantalla visible o imprime el QR.</li>
@@ -496,6 +505,9 @@ bash instalar.sh</code></pre></li>
       </details>
       <details><summary>La dirección lleva «:8099»</summary>
         <p>Otro programa del PC usa el puerto 80, así que el servidor usa el 8099 y lo avisa en la vista del servidor. Funciona igual: escribe la dirección tal como aparece allí.</p>
+      </details>
+      <details><summary>Un canal tiene señal pero no se oye en la sala</summary>
+        <p>Mira si en la mesa lleva la etiqueta <b>Sin Main</b>. Tócala y enciende <a href="#main-lr">Main L/R</a>. Si no la lleva, comprueba su <b>M</b>, los grupos de mute y los DCA.</p>
       </details>
       <details><summary>Algo pita y no encuentro qué</summary>
         <p>Abre <b>Acoples</b>, activa Main LR y las mezclas de cuñas en modo <i>Proponer</i>. El detector señalará la salida y la frecuencia. Mientras tanto, baja un poco esa salida.</p>
