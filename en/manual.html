@@ -96,7 +96,7 @@ bash instalar.sh</code></pre></li>
       </ol>
       <p>It runs as a <b>service that starts with the computer</b>, before anyone logs in, and restarts by itself if it crashes. The app is in <code>/opt/xr18web</code>; settings, scenes and the log are in <code>/var/lib/xr18web</code>. With <code>ufw</code> or <code>firewalld</code>, only the local network is let in. The <b>Record</b> button doesn’t work on Linux: use a program such as Ardour to record over USB. To uninstall: <code>sudo bash /opt/xr18web/desinstalar.sh</code>.</p>
       <h3 id="tested">What has been tested</h3>
-      <p>Connection, mixes, meters, EQ, scenes and routing have been tested with a real XR18 (firmware 1.16). What’s new in version 1.1 has been tested with a console simulator, and the Linux installation on Ubuntu test machines. <b>Still untested</b>: mixes tied to phones, saved mixes and in-app recording with a real XR18; many phones at once in a long show; the 1.1 installer on Windows; the app on an Intel Mac; Linux with a real XR18, on a desktop system or on a Raspberry Pi; and other X AIR or M AIR consoles.</p>
+      <p>Connection, mixes, meters, EQ, scenes and routing have been tested with a real XR18 (firmware 1.16). What’s new from 1.1 to 1.3 has been tested with a console simulator, and the Windows and Linux installations on test machines. <b>Still untested</b>: mixes tied to phones, saved mixes, in-app recording, the Channel tab, the ring-out assistant and channel factory reset with a real XR18; many phones at once in a long show; the app on an Intel Mac; Linux with a real XR18, on a desktop system or on a Raspberry Pi; and other X AIR or M AIR consoles.</p>
       <p>Try it at a rehearsal before a show, and save a scene on your console first. It’s provided as is, with no warranty. If something fails, <a href="https://github.com/j-stbs/xr18-monitores/issues">tell us on GitHub</a>.</p>
     </section>
 
@@ -164,6 +164,10 @@ bash instalar.sh</code></pre></li>
       <p class="donde"><b>Where it is</b> Engineer’s view → tap the channel’s name → <b>Channel</b> tab → <b>Main L/R</b>.</p>
       <p>Green means the channel plays in the room. Yellow means it doesn’t, even with its fader up. On the desk, those channels carry a <b>No Main</b> tag: tap it to go straight to the button. It doesn’t change what each musician hears in their own mix.</p>
       <figure><img width="1400" height="875" src="../img/en/canal.jpg" alt="The Channel tab" loading="lazy"><figcaption>The Channel tab, with live gate and compressor reduction.</figcaption></figure>
+      <h3 id="factory">Returning a channel to factory settings</h3>
+      <p><b>Factory reset</b> (on small screens, the ↺ icon in the header) returns a channel to the values the mixer ships with. X AIR Edit has no such feature. Everything is selected; deselect whatever you want to keep, such as the name or the gain. The fader and sends go all the way down, so <b>the channel goes silent</b>: don't use it on a channel that's in use. The app checks that the mixer received every value, and you can <b>Undo</b>.</p>
+      <p>If the channel is stereo-linked, the two are unlinked first and the other one stays as it is. The gate's filter and key source and the automix aren't touched, because the app doesn't handle them.</p>
+      <figure><img width="1400" height="875" src="../img/en/fabrica.jpg" alt="Choosing which parts of the channel return to factory settings" loading="lazy"><figcaption>Everything selected, with the warning that the channel has signal.</figcaption></figure>
       <h3 id="what-they-see">What each musician sees</h3>
       <p class="donde"><b>Where it is</b> Engineer’s view → tap the mix’s name → <b>Sends</b> tab → open <b>What the musician sees</b>.</p>
       <p>Remove the channels a musician doesn’t need from their phone. The list gets shorter, and there’s less to touch by mistake.</p>
@@ -286,7 +290,7 @@ bash instalar.sh</code></pre></li>
 </div>
 
 <footer>
-  XR18 Monitors · User guide · Version 1.1 · © 2026<br>
+  XR18 Monitors · User guide · Version 1.3 · © 2026<br>
   Independent project, not affiliated with Behringer. <a href="https://github.com/j-stbs/xr18-monitores/blob/main/AVISOS.md">Legal notices and licenses</a>. Guide and video created with help from Claude.
 </footer>
 

@@ -112,11 +112,11 @@ bash instalar.sh</code></pre></li>
       </ol>
       <p>Queda como un <b>servicio que arranca con el equipo</b>, sin iniciar sesión, y se vuelve a levantar solo si se cae. La app va en <code>/opt/xr18web</code> y la configuración, las escenas y el registro en <code>/var/lib/xr18web</code>. Si usas <code>ufw</code> o <code>firewalld</code>, el instalador deja entrar solo a la red local. El botón <b>Grabar</b> no funciona en Linux: para grabar por USB usa un programa como Ardour.</p>
       <h3 id="probado">Qué está probado</h3>
-      <p>La conexión, las mezclas, los medidores, la EQ, las escenas y el ruteo se han probado con una XR18 real (firmware 1.16). Lo nuevo de la versión 1.1 se ha probado con un simulador de la consola, y la instalación en Linux, en máquinas de prueba con Ubuntu. <b>Falta por probar</b>:</p>
+      <p>La conexión, las mezclas, los medidores, la EQ, las escenas y el ruteo se han probado con una XR18 real (firmware 1.16). Lo nuevo de la 1.1 a la 1.3 se ha probado con un simulador de la consola, y la instalación en Linux, en máquinas de prueba con Ubuntu; la de Windows, en una máquina de prueba. <b>Falta por probar</b>:</p>
       <ul>
-        <li>con una XR18 real: la mezcla unida a cada móvil, las mezclas guardadas y grabar desde la app;</li>
+        <li>con una XR18 real: la mezcla unida a cada móvil, las mezclas guardadas, grabar desde la app, la pestaña Canal, el asistente de ring-out y devolver un canal a fábrica;</li>
         <li>muchos móviles a la vez en un directo largo;</li>
-        <li>el instalador de la 1.1 en Windows, y la app en un Mac con Intel;</li>
+        <li>la app en un Mac con Intel;</li>
         <li>Linux con una XR18 real, con escritorio o en una Raspberry Pi;</li>
         <li>otras consolas de las series X AIR y M AIR.</li>
       </ul>
@@ -224,8 +224,12 @@ bash instalar.sh</code></pre></li>
       <p>En la pestaña <b>Canal</b>, el botón grande <b>Main L/R</b> decide si el canal se oye en la sala. En verde, sale; en amarillo, no sale aunque su fader esté arriba. En la mesa, los canales que no salen llevan la etiqueta <b>Sin Main</b>: tócala para ir directo al botón. Los retornos de efectos y el Aux tienen el mismo botón al tocar su nombre. No cambia lo que oye cada músico en su mezcla.</p>
       <figure><img width="1800" height="1125" src="img/canal.jpg" alt="Pestaña Canal del editor" loading="lazy"><figcaption>La pestaña Canal, con el Main L/R encendido y la reducción del gate y del compresor en vivo.</figcaption></figure>
       <p>Los puntos verdes en las pestañas indican qué bloques están encendidos. El nombre (hasta 16 letras) y el color del canal se cambian en la cabecera del editor y se guardan en la consola.</p>
+      <h3 id="fabrica">Devolver un canal a fábrica</h3>
+      <p>Con <b>De fábrica</b> (en pantallas pequeñas, el icono ↺ de la cabecera) un canal vuelve a los valores con los que sale la consola. X AIR Edit no tiene esta función. Viene todo marcado; desmarca lo que quieras conservar, por ejemplo el nombre o la ganancia. El fader y los envíos bajan del todo, así que <b>el canal deja de sonar</b>: no lo uses con un canal que esté en uso. La app comprueba que la consola recibió cada valor y puedes <b>Deshacer</b>.</p>
+      <p>Si el canal va en estéreo con otro, primero se separan y el otro no cambia. No se tocan el filtro ni la fuente externa del gate, ni el automix, porque la app no los maneja.</p>
+      <figure><img width="1400" height="875" src="img/fabrica.jpg" alt="Elegir qué partes del canal vuelven a fábrica" loading="lazy"><figcaption>Todo marcado, con el aviso de que el canal tiene señal.</figcaption></figure>
       <h3 id="copiar-canal">Copiar ajustes a otros canales</h3>
-      <p>Con <b>Copiar a…</b> (en el móvil, el icono ⧉ de la cabecera) pasas el <b>paso alto</b>, el <b>gate</b>, la <b>EQ</b> o el <b>compresor</b> de un canal a otros: por ejemplo, ajustas VOX 1 y lo copias a VOX 2, 3 y 4, y luego retocas cada uno. Los canales con el mismo nombre llegan marcados. No se copian la ganancia ni el phantom, porque dependen de cada micrófono. Cada canal de destino se puede deshacer desde el mismo diálogo o desde su asistente.</p>
+      <p>Con <b>Copiar a…</b> (en pantallas pequeñas, el icono ⧉ de la cabecera) pasas el <b>paso alto</b>, el <b>gate</b>, la <b>EQ</b> o el <b>compresor</b> de un canal a otros: por ejemplo, ajustas VOX 1 y lo copias a VOX 2, 3 y 4, y luego retocas cada uno. Los canales con el mismo nombre llegan marcados. No se copian la ganancia ni el phantom, porque dependen de cada micrófono. Cada canal de destino se puede deshacer desde el mismo diálogo o desde su asistente.</p>
       <figure><img width="1400" height="950" src="img/copiar-canal.jpg" alt="Copiar ajustes de un canal a otros" loading="lazy"><figcaption>Copiar paso alto, EQ y compresor de Coro 1 a Coro 2 (marcado por el nombre) y a Voz.</figcaption></figure>
       <h3 id="asistente-instrumentos">Perfiles: voces e instrumentos</h3>
       <p>El perfil se elige solo según el nombre del canal (por ejemplo <i>Kick</i> o <i>Bombo</i> → Bombo; <i>Keys</i> → Teclado; <i>Pastor</i> o <i>Speech</i> → Voz hablada). Si eliges otro, se recuerda para ese canal. Cada perfil parte de lo típico de ese instrumento y lo ajusta con lo que mide; es un punto de partida, y conviene escuchar antes de aplicar.</p>
@@ -542,7 +546,7 @@ bash instalar.sh</code></pre></li>
 </div>
 
 <footer>
-  Monitores XR18 · Manual de uso · Versión 1.1 · © 2026<br>
+  Monitores XR18 · Manual de uso · Versión 1.3 · © 2026<br>
   Proyecto independiente, sin relación con Behringer. <a href="https://github.com/j-stbs/xr18-monitores/blob/main/AVISOS.md">Avisos legales y licencias</a>. Manual y video creados con la ayuda de Claude.
 </footer>
 

@@ -54,7 +54,6 @@ const FA = '-apple-system, system-ui, sans-serif';
 
 // ---- La XR18: frontal en z = 0, de cara al músico (+z). Modelo propio, sin logotipos de la marca
 const XR = new THREE.Group(); S.add(XR);
-const VERDE = col('#2be07a'), AMAR = col('#ffc53d'), ROJO = col('#ff4438');
 const plata = std('#c5c9d1', .22, 1), negro = std('#050507', .6, .2), oro = std('#e7c26a', .25, 1), goma = std('#0b0b0d', .85, .1), chapa = std('#1b1d22', .46, .7), focosE = [];
 pon(caja(13.7, 5.7, 5.4, .14), chapa, 0, 1.27, -2.75, XR);
 { const g = new THREE.PlaneGeometry(13.3, 5.4); // serigrafía del frontal
